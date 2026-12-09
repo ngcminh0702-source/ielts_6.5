@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Phòng Luyện Viết (Writing Lab) — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. CA 4 MISSION BAR & BAN A WRITING PLAYBOOK ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              CA 4 • Mục tiêu 30 Phút/Ngày (Ngày chẵn)
+            </span>
+            <span id="ca4-w-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim hôm nay: AI chấm ≥ Band 6.0 + Đủ từ tối thiểu (150/250 từ)
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Writing Lab — Lắp Ghép Khung 4 Đoạn &amp; Chấm 4 Tiêu Chí Giám Khảo</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Ca 4: <strong id="ca4-w-live-min" class="text-indigo-600 dark:text-indigo-400">0/30p</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Band TB: <strong id="ca4-w-avg-band" class="text-emerald-600 dark:text-emerald-400">—</strong>
+          </div>
+          <button onclick="toggleHistoryModal(true)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+            <span>Lịch sử (<span id="ca4-w-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Switcher (Task 1 vs Task 2) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchTaskMode('task1')" id="btn-mode-t1" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition">
+            <i class="fa-solid fa-chart-line mr-1.5"></i>Task 1: Biểu đồ / Map / Process (20p • ≥150 từ)
+          </button>
+          <button onclick="switchTaskMode('task2')" id="btn-mode-t2" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-scale-balanced mr-1.5"></i>Task 2: Luận học thuật PEEL (40p • ≥250 từ)
+          </button>
+        </div>
+        <button id="btn-ai-gen-prompt" onclick="aiGenerateWritingPrompt()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>AI Sinh đề mới</span>
+        </button>
+      </div>
+
+      <!-- Prompt Selector Pills -->
+      <div id="writing-prompt-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
+      <!-- Collapsible Ban A Modular Blueprint -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-cubes text-indigo-600 dark:text-indigo-400"></i>
+            Công thức Lắp ghép Module Writing Ban A (Task 1 Khung 4 Đoạn &amp; Task 2 Khung PEEL)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs">
+          <!-- Task 1 Blueprint -->
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-2">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-cyan-600 dark:text-cyan-400">Task 1 — Hệ 4 Khối Dữ Liệu (160–190 từ)</div>
+            <ul class="space-y-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <li><strong>1. Introduction (1 câu):</strong> Paraphrase đề bài (<code>The chart compares / illustrates... between X and Y</code>).</li>
+              <li><strong>2. Overview (2 câu — BẮT BUỘC):</strong> Nêu 2 xu hướng nổi bật nhất (cao nhất/thấp nhất, tăng mạnh nhất). <em>Không chèn số liệu chi tiết vào Overview!</em></li>
+              <li><strong>3. Body 1 (3–4 câu):</strong> Gom nhóm tăng/cao nhất. Dùng công thức <code>rose from A to B / by Δy</code> &amp; <code>twice as high as</code>.</li>
+              <li><strong>4. Body 2 (3–4 câu):</strong> Gom nhóm giảm/thấp hơn. Đối chiếu bằng <code>whereas / while / in contrast</code>.</li>
+            </ul>
+          </div>
+          <!-- Task 2 Blueprint -->
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-2">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Task 2 — Thuật toán 4 Đoạn PEEL (260–300 từ)</div>
+            <ul class="space-y-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <li><strong>1. Introduction (2 câu):</strong> Paraphrase chủ đề + <code>Thesis Statement</code> chốt rõ quan điểm ngay câu 2.</li>
+              <li><strong>2. Body 1 &amp; Body 2 (Mỗi đoạn đúng 4 câu PEEL):</strong> <code>P</code> (Luận điểm chính) &rarr; <code>E</code> (Giải thích cơ chế nhân quả) &rarr; <code>E</code> (Ví dụ cụ thể) &rarr; <code>L</code> (Chốt hệ quả về đề bài).</li>
+              <li><strong>3. Vũ khí ngữ pháp Band 6.5+:</strong> Cài 1 câu <code>Not only does...</code> (đảo ngữ), 1 câu <code>Although / Whereas</code> và 1 cụm <code>, which + V(ít)</code>.</li>
+              <li><strong>4. Conclusion (2 câu):</strong> Tóm tắt 2 ý chính + Khẳng định lại lập trường (không đưa luận điểm mới).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== 2. TWO-COLUMN WRITING STUDIO ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- LEFT COLUMN (5 cols): PROMPT, DATA/SIMON IDEAS & SENTENCE FRAMES -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Active Prompt Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="prompt-tag-badge" class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+              Task 1 • Line Graph
+            </span>
+            <span id="prompt-source-badge" class="text-[10px] font-mono text-slate-400">IELTS Advantage</span>
+          </div>
+
+          <h3 id="prompt-title" class="text-base font-extrabold leading-snug">Tiêu đề đề bài</h3>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2">
+            <p id="prompt-question-en" class="text-xs sm:text-sm font-semibold leading-relaxed text-slate-900 dark:text-white"></p>
+            <p id="prompt-question-vi" class="text-[11px] text-slate-500 dark:text-slate-400 italic pt-1.5 border-t border-slate-200/70 dark:border-slate-800"></p>
+          </div>
+
+          <!-- Task 1 Visual Data Table OR Task 2 Simon Ideas Bank -->
+          <div id="prompt-support-box" class="space-y-2.5"></div>
+
+          <!-- AI Brainstorm Outline Button -->
+          <button id="btn-ai-outline" onclick="aiBrainstormOutline()" class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-sitemap"></i>
+            <span>AI Lập Dàn ý 4 Đoạn Chuẩn Ban A (Trước khi viết)</span>
+          </button>
+          <div id="ai-outline-box" class="hidden p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50 text-xs leading-relaxed space-y-1.5"></div>
+        </div>
+
+        <!-- Click-to-Insert Academic Sentence Frames -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-500">
+              <i class="fa-solid fa-puzzle-piece text-indigo-500 mr-1"></i>Chèn nhanh Khung Câu Học Thuật
+            </h4>
+            <span class="text-[10px] text-slate-400">Chạm để chèn vào bài</span>
+          </div>
+          <div id="sentence-frames-box" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (7 cols): EXAM TIMER, EDITOR, PRE-CHECK & EXAMINER GRADING -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <!-- Editor Toolbar: Exam Timer + Word Count + Paragraphs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-xl">
+              <i class="fa-solid fa-stopwatch text-indigo-500 text-xs"></i>
+              <span id="w-timer-clock" class="font-mono font-extrabold text-sm text-indigo-600 dark:text-indigo-400">20:00</span>
+              <button id="w-timer-btn" onclick="toggleWritingTimer()" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">Bấm giờ</button>
+              <button onclick="resetWritingTimer()" class="text-slate-400 hover:text-slate-600 text-xs" title="Đặt lại"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span id="w-word-badge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 font-extrabold">
+                0 / 150 từ
+              </span>
+              <span id="w-para-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
+                0 đoạn
+              </span>
+              <button onclick="clearCurrentDraft()" class="text-slate-400 hover:text-rose-500 px-1.5" title="Xóa bản nháp">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Ban A Pre-Check Indicators -->
+          <div id="w-precheck-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono"></div>
+
+          <!-- Main Essay Textarea -->
+          <textarea id="essay-editor" rows="13" oninput="onEssayInput()" placeholder="Viết bài của bạn tại đây (tự động lưu nháp liên tục). Nhớ tách rõ 4 đoạn bằng phím Enter 2 lần để đạt điểm Coherence & Cohesion..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-850 border-2 border-slate-200 dark:border-slate-700 p-4 text-sm leading-7 focus:outline-none focus:border-indigo-500 resize-y"></textarea>
+
+          <!-- Submit & Grade Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-slate-400"><i class="fa-solid fa-floppy-disk mr-1 text-emerald-500"></i>Bản nháp tự động lưu cục bộ</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-grade-essay" onclick="gradeEssayWithExaminerAi()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-2 transition">
+                <i class="fa-solid fa-gavel"></i>
+                <span>Nộp bài &amp; Giám khảo AI chấm 4 Tiêu chí</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAMINER GRADING REPORT PANEL -->
+        <div id="examiner-report-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/40 p-4 sm:p-6 shadow-md space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== HISTORY MODAL ==================== -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>Lịch sử Bài viết &amp; Điểm số (Writing Log)
+        </h3>
+        <button onclick="toggleHistoryModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="history-list-body" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- CORE ENGINE -->
+  <script src="./core.js"></script>
+  <script>
+    // =========================================================================
+    // 1. KHO ĐỀ WRITING CHUẨN IELTS (6 TASK 1 + 6 TASK 2 — ĐỒNG BỘ SIMON & ADVANTAGE)
+    // =========================================================================
+    const WRITING_PROMPTS_BUILTIN = [
+      // ---------- TASK 1 (6 DẠNG ĐẦY ĐỦ) ----------
+      {
+        id: "t1_line",
+        taskType: "task1",
+        subType: "Line Graph (Xu hướng)",
+        source: "IELTS Advantage • Ch.7",
+        title: "Sản lượng Điện Tái tạo vs Than đá (2000–2025)",
+        questionEn: "The line graph compares electricity generation (in terawatt-hours) from coal, solar, and wind energy in a European country between 2000 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        questionVi: "Biểu đồ đường so sánh sản lượng điện (đơn vị TWh) từ than đá, điện mặt trời và điện gió ở một quốc gia châu Âu từ 2000 đến 2025. Tóm tắt các đặc điểm chính và so sánh khi cần thiết.",
+        tableHeaders: ["Nguồn điện (TWh)", "2000", "2005", "2010", "2015", "2020", "2025"],
+        tableRows: [
+          ["Coal (Than đá)", "180", "165", "140", "110", "75", "45"],
+          ["Wind (Điện gió)", "15", "30", "55", "95", "140", "190"],
+          ["Solar (Mặt trời)", "5", "10", "25", "50", "85", "135"]
+        ],
+        collocations: ["experienced a dramatic decline", "surged steadily", "overtook coal in...", "accounted for the largest share", "four times lower than"]
+      },
+      {
+        id: "t1_bar",
+        taskType: "task1",
+        subType: "Bar Chart (So sánh)",
+        source: "Complete IELTS 5.0–6.5",
+        title: "Cơ cấu Chi tiêu Hộ gia đình tại 3 Quốc gia (%)",
+        questionEn: "The bar chart shows the percentage of average household income spent on four categories (Housing, Food, Transport, and Healthcare) in Japan, Germany, and Vietnam in 2024. Summarize the information and make comparisons where relevant.",
+        questionVi: "Biểu đồ cột thể hiện tỷ lệ phần trăm thu nhập hộ gia đình chi cho 4 hạng mục (Nhà ở, Thực phẩm, Đi lại, Y tế) tại Nhật Bản, Đức và Việt Nam năm 2024.",
+        tableHeaders: ["Hạng mục (%)", "Japan", "Germany", "Vietnam"],
+        tableRows: [
+          ["Housing (Nhà ở)", "34%", "38%", "24%"],
+          ["Food (Thực phẩm)", "22%", "18%", "36%"],
+          ["Transport (Đi lại)", "16%", "19%", "15%"],
+          ["Healthcare (Y tế)", "14%", "12%", "10%"]
+        ],
+        collocations: ["allocated the highest proportion to", "in sharp contrast", "slightly higher than that of", "respectively", "constituted just over a third"]
+      },
+      {
+        id: "t1_pie",
+        taskType: "task1",
+        subType: "Pie Charts (Tỷ trọng)",
+        source: "Official Guide • Task 1",
+        title: "Tỷ lệ Sử dụng Phương tiện Đi làm (1995 vs 2025)",
+        questionEn: "The two pie charts compare the proportions of commuters using different modes of transport in a major metropolitan city in 1995 and 2025. Summarize the main features and make comparisons where relevant.",
+        questionVi: "Hai biểu đồ tròn so sánh tỷ trọng người đi làm sử dụng các loại phương tiện giao thông khác nhau tại một đô thị lớn vào năm 1995 và 2025.",
+        tableHeaders: ["Phương tiện", "Năm 1995", "Năm 2025"],
+        tableRows: [
+          ["Private Cars (Ô tô cá nhân)", "55%", "32%"],
+          ["Subway / Metro (Tàu điện ngầm)", "15%", "38%"],
+          ["Public Buses (Xe buýt)", "20%", "14%"],
+          ["Cycling & Walking (Đạp xe/Đi bộ)", "10%", "16%"]
+        ],
+        collocations: ["more than doubled", "witnessed a substantial drop", "became the dominant mode", "remained the least popular", "accounted for nearly two-fifths"]
+      },
+      {
+        id: "t1_table",
+        taskType: "task1",
+        subType: "Table (Bảng số liệu)",
+        source: "Cambridge Academic Style",
+        title: "Số lượng Sinh viên Đăng ký 5 Khối ngành (2015 vs 2025)",
+        questionEn: "The table compares the number of university students enrolled in five academic disciplines in 2015 and 2025, along with the percentage change. Summarize the main features and make comparisons where relevant.",
+        questionVi: "Bảng số liệu so sánh số lượng sinh viên đại học đăng ký vào 5 khối ngành học thuật năm 2015 và 2025 cùng tỷ lệ % thay đổi.",
+        tableHeaders: ["Khối ngành", "2015", "2025", "Thay đổi"],
+        tableRows: [
+          ["Computer Science & AI", "12,000", "30,000", "+150%"],
+          ["Food & Bio Engineering", "8,500", "11,900", "+40%"],
+          ["Business & Finance", "22,000", "23,100", "+5%"],
+          ["Civil Engineering", "14,000", "11,200", "-20%"],
+          ["History & Literature", "9,000", "6,300", "-30%"]
+        ],
+        collocations: ["experienced the sharpest surge", "remained relatively stable", "outnumbered", "a noticeable downward trend", "increased by 150%"]
+      },
+      {
+        id: "t1_map",
+        taskType: "task1",
+        subType: "Maps (Bản đồ — Bị động)",
+        source: "IELTS Advantage • Ch.9",
+        title: "Sự thay đổi của Thị trấn Ven biển (1995 vs Hiện tại)",
+        questionEn: "The maps illustrate the redevelopment of a coastal town called Greenfield between 1995 and the present day. Summarize the main changes and make comparisons where relevant.",
+        questionVi: "Hai bản đồ mô tả sự quy hoạch lại của thị trấn ven biển Greenfield từ năm 1995 đến hiện tại (trọng tâm dùng câu Bị động quá khứ/hiện tại hoàn thành).",
+        bulletSpecs: [
+          "Phía Bắc (North): Khu đất nông nghiệp (Farmland) năm 1995 đã bị phá bỏ để xây khu nhà ở sinh thái (Eco-housing complex) và trường đại học.",
+          "Trung tâm (Center): Con đường chính chạy Đông-Tây vẫn giữ nguyên nhưng được mở rộng thành đại lộ có làn xe đạp; nhà máy cũ (Old factory) bị phá dỡ nhường chỗ cho công viên công cộng.",
+          "Phía Đông (East): Ga xe lửa được mở rộng và xây thêm bãi đỗ xe liền kề (adjacent to).",
+          "Phía Nam ven biển (South Coast): Cảng cá nhỏ được cải tạo thành bến du thuyền (Marina) và khu đi bộ ven biển (Pedestrian promenade)."
+        ],
+        collocations: ["was demolished to make way for", "has been converted into", "underwent extensive renovation", "constructed adjacent to", "remained unchanged"]
+      },
+      {
+        id: "t1_process",
+        taskType: "task1",
+        subType: "Process (Quy trình — Bị động)",
+        source: "Complete IELTS • Writing Ref",
+        title: "Quy trình Tái chế Chai nhựa thành Vải sợi",
+        questionEn: "The diagram illustrates the linear process by which used plastic bottles are recycled into polyester clothing fabric. Summarize the main stages of the process.",
+        questionVi: "Sơ đồ mô tả quy trình tuyến tính tái chế chai nhựa đã qua sử dụng thành vải sợi polyester (dùng thì Hiện tại đơn bị động).",
+        bulletSpecs: [
+          "Bước 1 (Collection): Chai nhựa đã dùng được thu gom từ các thùng tái chế và chở bằng xe tải đến nhà máy xử lý.",
+          "Bước 2 (Sorting & Cleaning): Chai được phân loại bằng tay theo màu sắc, loại bỏ nắp/nhãn và rửa sạch tạp chất.",
+          "Bước 3 (Shredding): Chai sạch được đưa vào máy nghiền cắt nhỏ thành các mảnh nhựa (plastic flakes).",
+          "Bước 4 (Melting & Extruding): Các mảnh nhựa được nung chảy ở nhiệt độ cao rồi ép qua khuôn lỗ nhỏ tạo thành sợi nhựa mảnh.",
+          "Bước 5 (Spinning): Sợi nhựa sau khi làm nguội được kéo thành cuộn chỉ polyester.",
+          "Bước 6 (Weaving): Cuộn chỉ được dệt thành vải và phân phối tới các xưởng may trang phục."
+        ],
+        collocations: ["consists of six main stages", "are sorted by color", "subsequently", "is fed into a shredding machine", "melted at high temperatures", "the final stage involves"]
+      },
+
+      // ---------- TASK 2 (6 CHỦ ĐỀ TỦ SIMON IDEAS) ----------
+      {
+        id: "t2_opinion",
+        taskType: "task2",
+        subType: "Opinion (Agree / Disagree)",
+        source: "Simon Ideas • Education",
+        title: "Giáo dục Thực tiễn vs Lý thuyết Hàn lâm",
+        questionEn: "Some people believe that universities should focus primarily on providing practical skills for employment rather than teaching theoretical subjects. To what extent do you agree or disagree?",
+        questionVi: "Một số người tin rằng đại học nên tập trung chủ yếu vào kỹ năng thực tiễn cho việc làm hơn là dạy các môn lý thuyết. Bạn đồng ý hay không đồng ý ở mức độ nào?",
+        ideasPro: [
+          "Kỹ năng thực hành & đào tạo nghề (vocational training) giúp sinh viên sẵn sàng làm việc ngay sau khi tốt nghiệp.",
+          "Giảm chi phí đào tạo lại cho doanh nghiệp và hạ tỷ lệ thất nghiệp ở sinh viên mới ra trường."
+        ],
+        ideasCon: [
+          "Nền tảng lý thuyết (Toán, Lý, Khoa học cơ bản) tạo ra tư duy phản biện và khả năng tự học suốt đời khi công nghệ thay đổi.",
+          "Các đột phá khoa học lớn đều bắt nguồn từ nghiên cứu lý thuyết chuyên sâu."
+        ],
+        collocations: ["tertiary education", "employment prospects", "equip graduates with", "theoretical foundations", "foster critical thinking", "strike a balance between"]
+      },
+      {
+        id: "t2_discuss",
+        taskType: "task2",
+        subType: "Discussion (Both Views + Opinion)",
+        source: "Simon Ideas • Technology",
+        title: "AI & Tự động hóa: Đe dọa Việc làm hay Tăng Năng suất?",
+        questionEn: "Some people argue that artificial intelligence and automation will lead to massive unemployment, while others believe they will create better jobs and raise living standards. Discuss both views and give your own opinion.",
+        questionVi: "Một số người cho rằng AI và tự động hóa sẽ gây thất nghiệp hàng loạt, trong khi người khác tin rằng chúng sẽ tạo việc làm tốt hơn và nâng cao mức sống. Thảo luận cả 2 quan điểm và nêu ý kiến của bạn.",
+        ideasPro: [
+          "Tự động hóa thay thế lao động lặp đi lặp lại trong nhà máy và văn phòng, gây thất nghiệp cơ cấu (structural unemployment).",
+          "Gia tăng khoảng cách thu nhập (income disparity) giữa nhóm kỹ sư công nghệ cao và lao động phổ thông."
+        ],
+        ideasCon: [
+          "AI nâng cao năng suất lao động, giảm tai nạn trong môi trường nguy hiểm và mở ra ngành nghề mới (khoa học dữ liệu, bảo trì hệ thống).",
+          "Giải phóng con người khỏi việc nhàm chán để tập trung vào sáng tạo và nghiên cứu."
+        ],
+        collocations: ["industrial automation", "displace routine labor", "boost overall productivity", "digital literacy", "reskilling programs", "inevitable technological shift"]
+      },
+      {
+        id: "t2_probsol",
+        taskType: "task2",
+        subType: "Problem & Solution",
+        source: "IELTS Advantage • Urbanization",
+        title: "Tắc nghẽn Giao thông & Ô nhiễm Không khí Đô thị",
+        questionEn: "Traffic congestion and air pollution have become severe problems in many major cities worldwide. What are the main causes of these issues, and what measures can governments take to address them?",
+        questionVi: "Tắc nghẽn giao thông và ô nhiễm không khí đã trở thành vấn đề nghiêm trọng ở nhiều thành phố lớn. Nguyên nhân chính là gì và chính phủ có thể áp dụng những giải pháp nào?",
+        ideasPro: [
+          "Nguyên nhân 1: Đô thị hóa quá nhanh (rapid urbanization) và sự gia tăng xe cá nhân do hệ thống giao thông công cộng chưa đáng tin cậy.",
+          "Nguyên nhân 2: Quy hoạch đô thị thiếu đồng bộ, tập trung quá nhiều trường học và văn phòng ở vùng lõi."
+        ],
+        ideasCon: [
+          "Giải pháp 1: Đầu tư mạnh vào mạng lưới tàu điện ngầm (mass transit) và xe buýt điện, kết hợp trợ giá vé.",
+          "Giải pháp 2: Áp dụng phí tắc nghẽn (congestion charges) cho xe cá nhân giờ cao điểm và khuyến khích làm việc linh hoạt."
+        ],
+        collocations: ["ease traffic congestion", "curb carbon emissions", "reliable public transit", "act as an effective deterrent", "allocate funding to", "detrimental to respiratory health"]
+      },
+      {
+        id: "t2_advdis",
+        taskType: "task2",
+        subType: "Advantages & Disadvantages",
+        source: "Cambridge IELTS 17–19 Theme",
+        title: "Làm việc Từ xa (Remote Working) — Lợi hay Hại?",
+        questionEn: "In many countries, an increasing number of employees are working from home using digital technology instead of commuting to offices. Do the advantages of this trend outweigh the disadvantages?",
+        questionVi: "Tại nhiều quốc gia, ngày càng nhiều nhân viên làm việc tại nhà qua công nghệ số thay vì đến văn phòng. Lợi ích của xu hướng này có vượt trội hơn bất lợi không?",
+        ideasPro: [
+          "Tiết kiệm hàng giờ di chuyển (daily commute), giảm chi phí thuê văn phòng cho công ty và giảm khí thải giao thông.",
+          "Tăng tính linh hoạt giúp cân bằng công việc – cuộc sống (work-life balance)."
+        ],
+        ideasCon: [
+          "Gây cảm giác cô lập xã hội (social isolation), khó trao đổi nhanh và suy giảm văn hóa gắn kết đội nhóm.",
+          "Ranh giới giữa giờ làm và giờ nghỉ bị xóa nhòa, dễ dẫn đến kiệt sức (burnout)."
+        ],
+        collocations: ["eliminate daily commuting", "work-life balance", "social isolation", "blur the boundary between", "prevent employee burnout", "hybrid working model"]
+      },
+      {
+        id: "t2_twopart",
+        taskType: "task2",
+        subType: "Two-Part Question",
+        source: "Simon Ideas • Health",
+        title: "Lối sống Ít vận động & Béo phì trong Xã hội Hiện đại",
+        questionEn: "Despite advances in medical science, lifestyle-related diseases such as obesity and diabetes are rising globally. Why is this happening, and who should bear the primary responsibility for solving this issue?",
+        questionVi: "Bất chấp tiến bộ y học, các bệnh liên quan đến lối sống như béo phì và tiểu đường đang gia tăng toàn cầu. Tại sao điều này xảy ra và ai nên chịu trách nhiệm chính?",
+        ideasPro: [
+          "Nguyên nhân: Công việc văn phòng ngồi lâu (sedentary lifestyle) kết hợp với tiêu thụ quá mức đồ ăn nhanh giàu đường và phụ gia.",
+          "Chiến dịch quảng cáo thực phẩm chế biến sẵn nhắm mạnh vào giới trẻ."
+        ],
+        ideasCon: [
+          "Trách nhiệm cá nhân: Chủ động kiểm soát chế độ ăn uống (dietary habits) và tập thể dục hằng ngày.",
+          "Trách nhiệm chính phủ: Đánh thuế đồ uống có đường, bắt buộc ghi nhãn dinh dưỡng minh bạch và xây dựng công viên thể thao."
+        ],
+        collocations: ["sedentary lifestyle", "excessive consumption of", "nutritional labeling", "preventive healthcare", "shared responsibility", "curb the obesity epidemic"]
+      },
+      {
+        id: "t2_gov",
+        taskType: "task2",
+        subType: "Opinion / Resource Allocation",
+        source: "Simon Ideas • Environment & Gov",
+        title: "Đầu tư Năng lượng Tái tạo vs Cải thiện Y tế & Giáo dục",
+        questionEn: "Some people think governments should spend more money on developing renewable energy to combat climate change, while others argue that public funds should be prioritized for healthcare and education. Discuss both views and give your opinion.",
+        questionVi: "Một số người cho rằng chính phủ nên chi nhiều tiền hơn phát triển năng lượng tái tạo để chống biến đổi khí hậu, trong khi người khác cho rằng ngân sách nên ưu tiên cho y tế và giáo dục.",
+        ideasPro: [
+          "Biến đổi khí hậu gây tổn hại không thể đảo ngược (irreversible damage), trực tiếp đe dọa an ninh lương thực và sức khỏe cộng đồng.",
+          "Đầu tư điện mặt trời/gió tạo ra tăng trưởng xanh bền vững và giảm phụ thuộc nhiên liệu nhập khẩu."
+        ],
+        ideasCon: [
+          "Y tế và giáo dục là nhu cầu thiết yếu cấp bách, trực tiếp nâng cao chất lượng nguồn nhân lực và tuổi thọ người dân.",
+          "Cần phân bổ ngân sách cân bằng kết hợp thu hút vốn tư nhân (public-private partnerships) cho năng lượng xanh."
+        ],
+        collocations: ["allocate public funds", "mitigate climate change", "irreversible environmental damage", "vital public services", "sustainable development", "long-term prosperity"]
+      }
+    ];
+
+    const TASK1_FRAMES = [
+      { label: "Intro", text: "The given chart illustrates the changes in ... between ... and ... . " },
+      { label: "Overview", text: "Overall, it is immediately apparent that ... experienced an upward trend, whereas ... declined significantly. " },
+      { label: "So sánh gấp bội", text: "The figure for A was twice as high as that of B, standing at ... . " },
+      { label: "Tăng giảm Δy", text: "Between 2010 and 2020, ... rose substantially by ..., reaching a peak of ... . " },
+      { label: "Tỷ trọng %", text: "... accounted for the largest proportion at ..., followed closely by ... . " },
+      { label: "Bị động Map/Process", text: "In the subsequent stage, ... is demolished to make way for / is transferred into ... . " }
+    ];
+
+    const TASK2_FRAMES = [
+      { label: "Mở bài + Thesis", text: "In contemporary society, there is an ongoing debate regarding whether ... . While some argue that ..., I strongly believe that ... . " },
+      { label: "Topic (P)", text: "On the one hand, the primary reason why ... is that ... . " },
+      { label: "Explain (E)", text: "This is primarily because ..., which consequently leads to ... . " },
+      { label: "Example (E)", text: "For instance, empirical studies in major cities demonstrate that ... . " },
+      { label: "Đảo ngữ 7.0", text: "Not only does this measure reduce ..., but it also fosters ... . " },
+      { label: "Nhượng bộ", text: "Despite the substantial upfront cost, the long-term benefits far outweigh the drawbacks. " },
+      { label: "Kết bài", text: "In conclusion, although ..., it is imperative that governments and individuals collaborate to ... . " }
+    ];
+
+    // =========================================================================
+    // 2. STATE & INITIALIZATION
+    // =========================================================================
+    const DRAFT_KEY_PREFIX = "ielts_65_writing_draft_";
+    let currentTaskMode = "task1"; // "task1" | "task2"
+    let activePromptId = "t1_line";
+
+    let wTimerSec = 20 * 60;
+    let wTimerRunning = false;
+    let wTimerInterval = null;
+
+    function getAllPrompts() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.writing)) ? st.customPacks.writing : [];
+      return [...WRITING_PROMPTS_BUILTIN, ...extra];
+    }
+
+    function getActivePrompt() {
+      return getAllPrompts().find(p => p.id === activePromptId) || getAllPrompts()[0];
+    }
+
+    function getMinWords() {
+      return currentTaskMode === "task1" ? 150 : 250;
+    }
+
+    function countWords(text) {
+      const cleaned = String(text || "").trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function countParagraphs(text) {
+      return String(text || "")
+        .split(/\n\s*\n+/)
+        .map(p => p.trim())
+        .filter(p => p.length > 15).length;
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING (MODE, PILLS, PROMPT CARD, FRAMES, PRE-CHECK)
+    // =========================================================================
+    function updateCa4HeaderStats(summary = null) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const st = IELTS_CORE.getState();
+      const hist = st.writingHistory || [];
+
+      const ca4Min = Math.floor((s.shiftSeconds[4] || 0) / 60);
+      document.getElementById("ca4-w-live-min").innerText = `${ca4Min}/30p`;
+      document.getElementById("ca4-w-count").innerText = hist.length;
+
+      if (hist.length > 0) {
+        const avg = (hist.reduce((acc, item) => acc + (parseFloat(item.band) || 0), 0) / hist.length).toFixed(1);
+        document.getElementById("ca4-w-avg-band").innerText = `Band ${avg}`;
+      } else {
+        document.getElementById("ca4-w-avg-band").innerText = "—";
+      }
+
+      const pill = document.getElementById("ca4-w-kpi-pill");
+      if (s.shiftKpiPassed[4]) {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        pill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Đã đạt Aim Ca 4 hôm nay!`;
+      } else {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        pill.innerText = "Aim hôm nay: AI chấm ≥ Band 6.0 + Đủ từ tối thiểu (150/250 từ)";
+      }
+    }
+
+    function switchTaskMode(mode) {
+      currentTaskMode = mode;
+      document.getElementById("btn-mode-t1").className = mode === "task1"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition";
+      document.getElementById("btn-mode-t2").className = mode === "task2"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition";
+
+      const list = getAllPrompts().filter(p => p.taskType === mode);
+      if (list.length > 0 && !list.some(p => p.id === activePromptId)) {
+        activePromptId = list[0].id;
+      }
+      selectPrompt(activePromptId);
+    }
+
+    function renderPromptPills() {
+      const list = getAllPrompts().filter(p => p.taskType === currentTaskMode);
+      const hist = IELTS_CORE.getState().writingHistory || [];
+
+      document.getElementById("writing-prompt-pills").innerHTML = list.map((p, idx) => {
+        const active = p.id === activePromptId;
+        const bestEntry = hist.filter(h => h.promptId === p.id).sort((a, b) => (b.band || 0) - (a.band || 0))[0];
+        return `
+          <button onclick="selectPrompt('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+            active
+              ? "bg-indigo-600 text-white shadow-sm"
+              : bestEntry && bestEntry.band >= 6.0
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+          }">
+            <span>Đề ${idx + 1}: ${p.subType.split(" ")[0]}</span>
+            ${bestEntry ? `<span class="font-mono text-[10px] opacity-90">(${bestEntry.band})</span>` : ""}
+          </button>`;
+      }).join("");
+    }
+
+    function selectPrompt(promptId) {
+      activePromptId = promptId;
+      const p = getActivePrompt();
+      if (!p) return;
+
+      renderPromptPills();
+      resetWritingTimer();
+
+      document.getElementById("prompt-tag-badge").innerText = `${p.taskType.toUpperCase()} • ${p.subType}`;
+      document.getElementById("prompt-source-badge").innerText = p.source || "IELTS 6.5";
+      document.getElementById("prompt-title").innerText = p.title;
+      document.getElementById("prompt-question-en").innerText = p.questionEn;
+      document.getElementById("prompt-question-vi").innerText = p.questionVi || "";
+
+      // Render Task 1 Data Table / Bullet Specs OR Task 2 Simon Ideas
+      const supBox = document.getElementById("prompt-support-box");
+      let supHtml = "";
+
+      if (p.tableHeaders && p.tableRows) {
+        supHtml += `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>${p.tableHeaders.map(h => `<th class="px-2.5 py-2 font-bold">${h}</th>`).join("")}</tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                ${p.tableRows.map(row => `<tr>${row.map((cell, ci) => `<td class="px-2.5 py-2 ${ci === 0 ? 'font-sans font-semibold text-slate-800 dark:text-slate-100' : ''}">${cell}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (p.bulletSpecs) {
+        supHtml += `
+          <div class="p-3 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/25 border border-cyan-200 dark:border-cyan-800/50 text-xs space-y-1.5">
+            <div class="font-mono font-extrabold uppercase text-[10px] text-cyan-700 dark:text-cyan-400">Dữ liệu chi tiết sơ đồ / bản đồ:</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200 leading-relaxed">
+              ${p.bulletSpecs.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>`;
+      } else if (p.ideasPro || p.ideasCon) {
+        supHtml += `
+          <details class="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 p-3 text-xs">
+            <summary class="cursor-pointer font-extrabold text-amber-800 dark:text-amber-300 select-none">
+              <i class="fa-solid fa-lightbulb mr-1"></i>Xem Kho Ý tưởng Simon (2 Chiều lập luận)
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-amber-200/70 dark:border-amber-800/40 space-y-2 leading-relaxed">
+              <div><strong class="text-indigo-600 dark:text-indigo-400">Chiều 1 (Ủng hộ / Nguyên nhân):</strong>
+                <ul class="list-disc list-inside mt-0.5 space-y-0.5">${(p.ideasPro || []).map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div><strong class="text-emerald-600 dark:text-emerald-400">Chiều 2 (Phản biện / Giải pháp):</strong>
+                <ul class="list-disc list-inside mt-0.5 space-y-0.5">${(p.ideasCon || []).map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </details>`;
+      }
+
+      if (p.collocations && p.collocations.length) {
+        supHtml += `
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-mono font-bold uppercase text-slate-400">Collocations ăn điểm Band 6.5+ (chạm để chèn):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.collocations.map(col => `
+                <button type="button" onclick="insertAtCursor('${col.replace(/'/g, "\\'")} ')" class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-mono text-[11px] font-semibold transition">
+                  + ${col}
+                </button>`).join("")}
+            </div>
+          </div>`;
+      }
+      supBox.innerHTML = supHtml;
+
+      // Sentence frames
+      const frames = currentTaskMode === "task1" ? TASK1_FRAMES : TASK2_FRAMES;
+      document.getElementById("sentence-frames-box").innerHTML = frames.map(f => `
+        <button type="button" onclick="insertAtCursor('${f.text.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">
+          + ${f.label}
+        </button>`).join("");
+
+      // Hide old outline & report, restore saved draft
+      document.getElementById("ai-outline-box").classList.add("hidden");
+      document.getElementById("examiner-report-panel").classList.add("hidden");
+
+      const savedDraft = localStorage.getItem(DRAFT_KEY_PREFIX + p.id) || "";
+      document.getElementById("essay-editor").value = savedDraft;
+      onEssayInput();
+    }
+
+    function insertAtCursor(snippet) {
+      const ta = document.getElementById("essay-editor");
+      const start = ta.selectionStart || ta.value.length;
+      const end = ta.selectionEnd || ta.value.length;
+      ta.value = ta.value.substring(0, start) + snippet + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + snippet.length;
+      onEssayInput();
+    }
+
+    function clearCurrentDraft() {
+      const p = getActivePrompt();
+      if (!p) return;
+      document.getElementById("essay-editor").value = "";
+      localStorage.removeItem(DRAFT_KEY_PREFIX + p.id);
+      onEssayInput();
+      IELTS_CORE.showToast("Đã xóa bản nháp hiện tại.");
+    }
+
+    // =========================================================================
+    // 4. LIVE WORD COUNT & BAN A STRUCTURAL PRE-CHECK SCANNER
+    // =========================================================================
+    function onEssayInput() {
+      const p = getActivePrompt();
+      const text = document.getElementById("essay-editor").value;
+      if (p) localStorage.setItem(DRAFT_KEY_PREFIX + p.id, text);
+
+      const words = countWords(text);
+      const paras = countParagraphs(text);
+      const minW = getMinWords();
+      const lower = text.toLowerCase();
+
+      const wBadge = document.getElementById("w-word-badge");
+      wBadge.innerText = `${words} / ${minW} từ`;
+      wBadge.className = words >= minW
+        ? "px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold"
+        : words >= Math.round(minW * 0.6)
+          ? "px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 font-extrabold"
+          : "px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 font-extrabold";
+
+      document.getElementById("w-para-badge").innerText = `${paras} đoạn`;
+
+      // Automated heuristic Ban A checks
+      const hasEnoughWords = words >= minW;
+      const has4Paras = paras >= 4;
+      const hasOverviewOrConclusion = currentTaskMode === "task1"
+        ? /\b(overall|in general|it is clear|it is apparent|broadly speaking)\b/.test(lower)
+        : /\b(in conclusion|to conclude|to sum up|overall)\b/.test(lower);
+      const hasComplexLinkers = /\b(whereas|although|even though|despite|in spite of|however|nevertheless|consequently|furthermore|not only|unless|which)\b/.test(lower);
+
+      const checks = [
+        { ok: hasEnoughWords, label: `Độ dài ≥ ${minW} từ` },
+        { ok: has4Paras, label: "Cấu trúc ≥ 4 đoạn" },
+        { ok: hasOverviewOrConclusion, label: currentTaskMode === "task1" ? "Có từ khóa Overview" : "Có đoạn Kết bài" },
+        { ok: hasComplexLinkers, label: "Có từ nối câu phức" }
+      ];
+
+      document.getElementById("w-precheck-strip").innerHTML = checks.map(c => `
+        <div class="px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 ${
+          c.ok
+            ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold"
+            : "bg-slate-50 dark:bg-slate-850 border-slate-200 dark:border-slate-800 text-slate-400"
+        }">
+          <i class="fa-solid ${c.ok ? 'fa-circle-check text-emerald-500' : 'fa-circle text-[8px]'}"></i>
+          <span class="truncate">${c.label}</span>
+        </div>`).join("");
+    }
+
+    // =========================================================================
+    // 5. EXAM TIMER (20 MIN TASK 1 / 40 MIN TASK 2)
+    // =========================================================================
+    function resetWritingTimer() {
+      clearInterval(wTimerInterval);
+      wTimerRunning = false;
+      wTimerSec = (currentTaskMode === "task1" ? 20 : 40) * 60;
+      const btn = document.getElementById("w-timer-btn");
+      if (btn) btn.innerText = "Bấm giờ";
+      renderWritingTimerClock();
+    }
+
+    function toggleWritingTimer() {
+      const btn = document.getElementById("w-timer-btn");
+      if (wTimerRunning) {
+        clearInterval(wTimerInterval);
+        wTimerRunning = false;
+        if (btn) btn.innerText = "Tiếp tục";
+      } else {
+        wTimerRunning = true;
+        if (btn) btn.innerText = "Tạm dừng";
+        wTimerInterval = setInterval(() => {
+          if (wTimerSec > 0) {
+            wTimerSec--;
+            renderWritingTimerClock();
+          } else {
+            clearInterval(wTimerInterval);
+            wTimerRunning = false;
+            IELTS_CORE.showToast("Hết giờ thi Writing! Hãy bấm Nộp bài để Giám khảo AI chấm.", "info");
+          }
+        }, 1000);
+      }
+    }
+
+    function renderWritingTimerClock() {
+      const el = document.getElementById("w-timer-clock");
+      if (!el) return;
+      const m = String(Math.floor(wTimerSec / 60)).padStart(2, "0");
+      const s = String(wTimerSec % 60).padStart(2, "0");
+      el.innerText = `${m}:${s}`;
+      el.className = wTimerSec <= 180
+        ? "font-mono font-extrabold text-sm text-rose-600 animate-pulse"
+        : "font-mono font-extrabold text-sm text-indigo-600 dark:text-indigo-400";
+    }
+
+    // =========================================================================
+    // 6. EXAMINER-GRADE AI GRADING ENGINE (STRICT 4 CRITERIA RUBRICS)
+    // =========================================================================
+    async function gradeEssayWithExaminerAi() {
+      const p = getActivePrompt();
+      const essay = document.getElementById("essay-editor").value.trim();
+      const wc = countWords(essay);
+      const minW = getMinWords();
+
+      if (wc < 40) {
+        return IELTS_CORE.showToast("Bài viết quá ngắn (< 40 từ). Hãy viết hoàn chỉnh ít nhất 4 đoạn trước khi nộp!", "error");
+      }
+
+      clearInterval(wTimerInterval);
+      wTimerRunning = false;
+
+      const btn = document.getElementById("btn-grade-essay");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Giám khảo AI đang chấm 4 tiêu chí...</span>`;
+
+      const crit1Name = currentTaskMode === "task1" ? "Task Achievement (TA)" : "Task Response (TR)";
+      const dataSummary = p.tableRows
+        ? `\nDữ liệu gốc bảng số liệu:\n${p.tableHeaders.join(" | ")}\n${p.tableRows.map(r => r.join(" | ")).join("\n")}`
+        : (p.bulletSpecs ? `\nThông tin sơ đồ/bản đồ:\n- ${p.bulletSpecs.join("\n- ")}` : "");
+
+      const prompt = `Bạn là Giám khảo chấm thi IELTS Academic Writing chính thức, nghiêm khắc và chính xác (KHÔNG chấm lỏng tay).
+Chấm bài viết ${currentTaskMode === "task1" ? "Task 1" : "Task 2"} sau đây cho học viên tư duy Ban A mục tiêu 6.5.
+
+ĐỀ BÀI:
+"${p.questionEn}"${dataSummary}
+
+BÀI LÀM CỦA THÍ SINH (${wc} từ, yêu cầu tối thiểu ${minW} từ):
+"""
+${essay}
+"""
+
+QUY TẮC CHẤM ĐIỂM NGHIÊM NGẶT:
+1. Chấm điểm 4 tiêu chí theo thang 0.5 (4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0):
+   - ${crit1Name}: Nếu viết dưới ${minW} từ, trừ thẳng điểm. Nếu là Task 1 mà thiếu Overview rõ ràng -> tối đa 5.0. Nếu Task 2 không trả lời đủ các vế của đề -> tối đa 5.5.
+   - Coherence & Cohesion (CC): Đánh giá chia 4 đoạn, tính mạch lạc logic PEEL và cách dùng từ nối tự nhiên.
+   - Lexical Resource (LR): Đánh giá độ chính xác của Collocation, Paraphrase và lỗi chính tả.
+   - Grammatical Range & Accuracy (GRA): Đánh giá tỷ lệ câu không lỗi ngữ pháp, sự đa dạng câu phức (bị động, quan hệ, nhượng bộ, đảo ngữ).
+2. Điểm Overall = Trung bình 4 tiêu chí làm tròn tới 0.5 gần nhất (chuẩn quy tắc IELTS).
+3. Chỉ ra chính xác 3 đến 6 lỗi câu cụ thể trong bài thí sinh và viết lại câu sửa chuẩn.
+4. Gợi ý 3 đến 5 cặp nâng cấp từ vựng từ mức B1 lên Band 6.5–7.0 lấy từ chính bài viết.
+5. Viết lại 1 đoạn văn mẫu Band 7.0 (đoạn yếu nhất trong bài thí sinh hoặc Overview/Body tiêu biểu) để thí sinh đối chiếu.
+
+TRẢ VỀ DUY NHẤT 1 OBJECT JSON THUẦN TÚY (không markdown ngoài JSON) THEO CẤU TRÚC:
+{
+  "overallBand": 6.0,
+  "criteria": {
+    "c1": { "name": "${crit1Name}", "score": 6.0, "commentVi": "Nhận xét cụ thể bằng tiếng Việt" },
+    "c2": { "name": "Coherence & Cohesion (CC)", "score": 6.0, "commentVi": "Nhận xét cụ thể bằng tiếng Việt" },
+    "c3": { "name": "Lexical Resource (LR)", "score": 6.0, "commentVi": "Nhận xét cụ thể bằng tiếng Việt" },
+    "c4": { "name": "Grammatical Range & Accuracy (GRA)", "score": 6.0, "commentVi": "Nhận xét cụ thể bằng tiếng Việt" }
+  },
+  "sentenceFixes": [
+    { "original": "câu gốc có lỗi trong bài thí sinh", "errorType": "Ngữ pháp / Collocation / Giới từ / Thì", "fixed": "câu đã sửa chuẩn Band 7.0", "explainVi": "giải thích ngắn gọn theo công thức Ban A" }
+  ],
+  "vocabUpgrades": [
+    { "basic": "từ đơn giản thí sinh đã dùng", "upgraded": "cụm từ Band 6.5-7.0", "tipVi": "cách dùng" }
+  ],
+  "improvedParagraph": "Đoạn văn được viết lại theo chuẩn Band 7.0 để thí sinh học cách nâng cấp",
+  "actionPlan": ["Việc sửa số 1...", "Việc sửa số 2...", "Việc sửa số 3..."]
+}`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là Giám khảo IELTS Academic Writing chính thức. Luôn trả về đúng 1 JSON object hợp lệ duy nhất, nhận xét trực diện bằng tiếng Việt, công thức hóa lỗi ngữ pháp cho học viên khối A."
+      });
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-gavel"></i><span>Nộp bài &amp; Giám khảo AI chấm 4 Tiêu chí</span>`;
+
+      if (!res.ok || !res.json || res.json.overallBand === undefined) {
+        return IELTS_CORE.showToast(res.text || "Không nhận được kết quả chấm. Kiểm tra API Key hoặc chọn model gemini-4-neon / gemini-4-hydrogen trong Cài đặt!", "error");
+      }
+
+      const report = res.json;
+      const band = parseFloat(report.overallBand) || 5.0;
+      const passedAim = band >= 6.0 && wc >= minW;
+
+      // Save to shared writingHistory
+      const st = IELTS_CORE.getState();
+      st.writingHistory = st.writingHistory || [];
+      st.writingHistory.unshift({
+        id: "w_" + Date.now(),
+        date: IELTS_CORE.getTodayStr(),
+        promptId: p.id,
+        taskType: currentTaskMode,
+        topic: p.title,
+        wordCount: wc,
+        band: band,
+        criteria: report.criteria,
+        essay: essay,
+        report: report
+      });
+      if (st.writingHistory.length > 40) st.writingHistory = st.writingHistory.slice(0, 40);
+      IELTS_CORE.saveState();
+
+      renderExaminerReport(report, wc, minW, passedAim);
+      renderPromptPills();
+
+      if (passedAim) {
+        IELTS_CORE.markShiftKpiPassed(4, `Đạt Band ${band.toFixed(1)} (${wc} từ) cho bài ${currentTaskMode.toUpperCase()}! Hoàn thành trọn vẹn KPI Ca 4 hôm nay.`);
+      } else if (band >= 6.0 && wc < minW) {
+        IELTS_CORE.showToast(`Band ${band.toFixed(1)} nhưng mới đạt ${wc}/${minW} từ. Hãy viết đủ ${minW} từ rồi chấm lại để đạt Aim Ca 4!`, "error");
+      } else {
+        IELTS_CORE.showToast(`Kết quả: Band ${band.toFixed(1)} (Cần ≥ 6.0 để đạt Aim). Hãy sửa các lỗi màu đỏ bên dưới rồi nộp lại!`, "info");
+      }
+
+      updateCa4HeaderStats();
+    }
+
+    function renderExaminerReport(r, wc, minW, passedAim) {
+      const panel = document.getElementById("examiner-report-panel");
+      panel.classList.remove("hidden");
+      const band = parseFloat(r.overallBand) || 0;
+      const c = r.criteria || {};
+      const critArr = [c.c1, c.c2, c.c3, c.c4].filter(Boolean);
+
+      panel.className = passedAim
+        ? "bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/60 p-4 sm:p-6 shadow-md space-y-5"
+        : "bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-500/60 p-4 sm:p-6 shadow-md space-y-5";
+
+      panel.innerHTML = `
+        <!-- Score Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl ${passedAim ? 'bg-emerald-600' : 'bg-amber-500'} text-white flex flex-col items-center justify-center shadow-lg">
+              <span class="text-[9px] font-mono uppercase opacity-80">Band</span>
+              <span class="font-mono font-extrabold text-xl leading-none">${band.toFixed(1)}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono font-extrabold uppercase ${passedAim ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                ${passedAim ? '✓ ĐẠT AIM CA 4 (≥ BAND 6.0 & ĐỦ TỪ)' : `CHƯA ĐẠT AIM (${wc}/${minW} từ • Cần ≥ Band 6.0)`}
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold">Phiếu Chấm Chi Tiết 4 Tiêu Chí Giám Khảo</h3>
+            </div>
+          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">${wc} từ</span>
+        </div>
+
+        <!-- 4 Criteria Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${critArr.map(item => `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-slate-900 dark:text-white">${item.name}</span>
+                <span class="font-mono font-extrabold text-xs px-2 py-0.5 rounded-lg ${item.score >= 6.0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">${Number(item.score).toFixed(1)}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${item.commentVi}</p>
+            </div>`).join("")}
+        </div>
+
+        <!-- Line-by-line Sentence Fixes -->
+        ${Array.isArray(r.sentenceFixes) && r.sentenceFixes.length ? `
+          <div class="space-y-2.5">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <i class="fa-solid fa-wrench mr-1"></i>Bắt lỗi &amp; Sửa trực tiếp từng câu (${r.sentenceFixes.length} lỗi trọng điểm)
+            </h4>
+            <div class="space-y-2.5">
+              ${r.sentenceFixes.map(fix => `
+                <div class="p-3.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 text-xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300">${fix.errorType || "Lỗi câu"}</span>
+                  </div>
+                  <p class="text-rose-700 dark:text-rose-300 line-through">${fix.original}</p>
+                  <p class="text-emerald-700 dark:text-emerald-300 font-bold">&rarr; ${fix.fixed}</p>
+                  <p class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>${fix.explainVi}</p>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        <!-- Vocabulary Upgrades -->
+        ${Array.isArray(r.vocabUpgrades) && r.vocabUpgrades.length ? `
+          <div class="space-y-2">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <i class="fa-solid fa-arrow-up-right-dots mr-1"></i>Nâng cấp Từ vựng lên Band 6.5–7.0 (Bấm để lưu SRS)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${r.vocabUpgrades.map(v => `
+                <div class="p-2.5 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/40 text-xs flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-slate-400 line-through">${v.basic}</span> &rarr;
+                    <strong class="font-mono text-indigo-700 dark:text-indigo-300">${v.upgraded}</strong>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${v.tipVi || ""}</p>
+                  </div>
+                  <button onclick="saveUpgradeToSrs('${String(v.upgraded || "").replace(/'/g, "\\'")}', '${String(v.tipVi || "").replace(/'/g, "\\'")}')" class="shrink-0 px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold" title="Lưu sang SRS">+SRS</button>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        <!-- Band 7.0 Rewritten Sample Paragraph -->
+        ${r.improvedParagraph ? `
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/40 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+              <i class="fa-solid fa-star mr-1"></i>Đoạn văn Mẫu Nâng cấp Chuẩn Band 7.0 (Đối chiếu cách diễn đạt)
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100">${r.improvedParagraph}</p>
+          </div>` : ""}
+
+        <!-- 3-Step Action Plan -->
+        ${Array.isArray(r.actionPlan) && r.actionPlan.length ? `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
+            <div class="font-extrabold text-slate-800 dark:text-white uppercase text-[11px]">3 Việc cần sửa ngay cho bài viết tiếp theo:</div>
+            <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300">
+              ${r.actionPlan.map(a => `<li>${a}</li>`).join("")}
+            </ol>
+          </div>` : ""}`;
+
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function saveUpgradeToSrs(phrase, tip) {
+      if (!phrase) return;
+      IELTS_CORE.addVocabToSrs({
+        day: 60,
+        word: phrase,
+        ipa: "/writing/",
+        pos: "colloc",
+        meaning: tip || "Cụm từ nâng cấp Writing Band 6.5+",
+        collocation: phrase,
+        example: ""
+      });
+      IELTS_CORE.showToast(`Đã lưu cụm "${phrase}" sang kho ôn tập SRS!`, "success");
+    }
+
+    // =========================================================================
+    // 7. AI BRAINSTORM OUTLINE & AI GENERATE NEW PROMPT
+    // =========================================================================
+    async function aiBrainstormOutline() {
+      const p = getActivePrompt();
+      const btn = document.getElementById("btn-ai-outline");
+      const box = document.getElementById("ai-outline-box");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang lập dàn ý 4 đoạn...</span>`;
+
+      const prompt = currentTaskMode === "task1"
+        ? `Lập dàn ý 4 đoạn cực kỳ súc tích theo tư duy Ban A cho đề IELTS Writing Task 1 sau: "${p.questionEn}". Trình bày rõ: (1) Intro paraphrase; (2) 2 ý Overview không số liệu; (3) Cách gom nhóm Body 1; (4) Cách gom nhóm Body 2 + 5 cụm từ đắt giá.`
+        : `Lập dàn ý 4 đoạn theo công thức PEEL cho đề IELTS Writing Task 2 sau: "${p.questionEn}". Trình bày rõ: (1) Thesis Statement; (2) Body 1 (Point -> Explain -> Example); (3) Body 2 (Point -> Explain -> Example); (4) 1 câu đảo ngữ 'Not only...' mẫu gắn đúng chủ đề này.`;
+
+      const res = await IELTS_CORE.callGemini(prompt);
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="font-extrabold text-indigo-700 dark:text-indigo-300 mb-1"><i class="fa-solid fa-sitemap mr-1"></i>Dàn ý 4 Đoạn Chuẩn Ban A:</div><div>${IELTS_CORE.formatMarkdown(res.text)}</div>`;
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-sitemap"></i><span>AI Lập Dàn ý 4 Đoạn Chuẩn Ban A (Trước khi viết)</span>`;
+    }
+
+    async function aiGenerateWritingPrompt() {
+      const btn = document.getElementById("btn-ai-gen-prompt");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang tạo đề...</span>`;
+
+      const newId = `${currentTaskMode}_ai_${Date.now()}`;
+      const prompt = currentTaskMode === "task1"
+        ? `Tạo 1 đề IELTS Academic Writing Task 1 mới (dạng bảng số liệu hoặc biểu đồ so sánh) với số liệu thực tế rõ ràng. Trả về DUY NHẤT 1 JSON object thuần túy:
+{"id":"${newId}","taskType":"task1","subType":"AI Data Chart","source":"AI Generated","title":"Tiêu đề tiếng Việt ngắn","questionEn":"Đề bài tiếng Anh chuẩn IELTS","questionVi":"Dịch tiếng Việt","tableHeaders":["Cột 1","Năm 1","Năm 2","Năm 3"],"tableRows":[["Hàng A","...","...","..."],["Hàng B","...","...","..."],["Hàng C","...","...","..."]],"collocations":["cụm 1","cụm 2","cụm 3","cụm 4"]}`
+        : `Tạo 1 đề IELTS Academic Writing Task 2 mới sát đề thi thật 2025-2026. Trả về DUY NHẤT 1 JSON object thuần túy:
+{"id":"${newId}","taskType":"task2","subType":"AI Essay Topic","source":"AI Generated","title":"Tiêu đề tiếng Việt ngắn","questionEn":"Đề bài tiếng Anh chuẩn IELTS","questionVi":"Dịch tiếng Việt","ideasPro":["Ý 1 tiếng Việt","Ý 2 tiếng Việt"],"ideasCon":["Ý phản biện/giải pháp 1","Ý 2"],"collocations":["collocation 1","collocation 2","collocation 3","collocation 4","collocation 5"]}`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia ra đề IELTS Writing. Chỉ trả về 1 JSON object thuần túy."
+      });
+
+      if (res.ok && res.json && res.json.questionEn) {
+        const st = IELTS_CORE.getState();
+        st.customPacks.writing = st.customPacks.writing || [];
+        st.customPacks.writing.push(res.json);
+        IELTS_CORE.saveState();
+        selectPrompt(newId);
+        IELTS_CORE.showToast("AI đã tạo xong đề Writing mới!", "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được đề mới. Kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Sinh đề mới</span>`;
+    }
+
+    // =========================================================================
+    // 8. HISTORY MODAL
+    // =========================================================================
+    function toggleHistoryModal(open) {
+      const modal = document.getElementById("history-modal");
+      if (!open) return modal.classList.add("hidden");
+      const hist = IELTS_CORE.getState().writingHistory || [];
+      const body = document.getElementById("history-list-body");
+
+      if (!hist.length) {
+        body.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-slate-500">Chưa có bài viết nào được chấm. Hãy viết bài đầu tiên và bấm Nộp bài nhé!</div>`;
+      } else {
+        body.innerHTML = hist.map((item, idx) => `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600">${(item.taskType || "task").toUpperCase()}</span>
+                <span class="font-mono text-[11px] text-slate-400 ml-1.5">${item.date} &bull; ${item.wordCount} từ</span>
+              </div>
+              <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg ${item.band >= 6.0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">Band ${Number(item.band).toFixed(1)}</span>
+            </div>
+            <h4 class="font-bold text-xs sm:text-sm">${item.topic}</h4>
+            <div class="flex gap-2 pt-1">
+              <button onclick="loadHistoryEntry(${idx})" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Xem lại bài &amp; phiếu chấm</button>
+            </div>
+          </div>`).join("");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function loadHistoryEntry(idx) {
+      const item = (IELTS_CORE.getState().writingHistory || [])[idx];
+      if (!item) return;
+      toggleHistoryModal(false);
+      if (item.taskType) switchTaskMode(item.taskType);
+      if (item.promptId && getAllPrompts().some(p => p.id === item.promptId)) {
+        selectPrompt(item.promptId);
+      }
+      document.getElementById("essay-editor").value = item.essay || "";
+      onEssayInput();
+      if (item.report) {
+        const minW = item.taskType === "task1" ? 150 : 250;
+        renderExaminerReport(item.report, item.wordCount || 0, minW, (item.band >= 6.0 && (item.wordCount || 0) >= minW));
+      }
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "5. Phòng Luyện Viết (Writing Lab)",
+        shiftId: 4,
+        activePage: "writing.html"
+      });
+
+      // Cổng khóa tuần tự: Kiểm tra Ca 1, Ca 2, Ca 3 đã hoàn thành hôm nay chưa
+      IELTS_CORE.enforceShiftGate(4);
+
+      updateCa4HeaderStats();
+      switchTaskMode("task1");
+
+      IELTS_CORE.startActiveTracker(4, (summary) => {
+        updateCa4HeaderStats(summary);
+      });
+    });
+  </script>
+</body>
+</html>
