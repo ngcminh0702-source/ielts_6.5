@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Phòng Nghe Dictation & Luyện Đề — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. CA 3 MISSION & ACOUSTIC PLAYBOOK ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              CA 3 • Mục tiêu 40 Phút/Ngày
+            </span>
+            <span id="ca3-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim hôm nay: Hoàn thành ≥ 2 bài Dictation đạt ≥ 85% (hoặc 1 Đề Sec 1–4)
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Phòng Luyện Nghe Chép Chính Tả &amp; Giải Mã Sóng Âm</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Ca 3: <strong id="ca3-live-min" class="text-indigo-600 dark:text-indigo-400">0/40p</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Đạt Aim: <strong id="ca3-passed-total" class="text-emerald-600 dark:text-emerald-400">0/45</strong>
+          </div>
+          <button onclick="toggleAiSidebar(true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-robot"></i>
+            <span>Gia sư AI Nghe</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Dictation 45 vs Section 1-4 Comprehension -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchListeningTab('dictation')" id="ltab-dictation" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition">
+            <i class="fa-solid fa-ear-listen mr-1.5"></i>1. Chép chính tả Dictation (45 Bài)
+          </button>
+          <button onclick="switchListeningTab('mcq')" id="ltab-mcq" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-list-check mr-1.5"></i>2. Luyện Đề &amp; Bẫy IELTS (Section 1–4)
+          </button>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400">Phím tắt nghe lại: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">Ctrl + Space</kbd></span>
+      </div>
+
+      <!-- Collapsible 4-Step Ban A Acoustic Playbook -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-wave-square text-indigo-600 dark:text-indigo-400"></i>
+            Phương pháp Giải mã Vật lý Âm thanh 4 Bước (Tư duy Khối A)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div id="listening-playbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs"></div>
+      </details>
+    </section>
+
+    <!-- ==================== 2A. VIEW 1: DICTATION WORKSPACE ==================== -->
+    <section id="view-dictation" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left Sidebar: Filter & 45 Exercises -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm h-fit lg:sticky lg:top-[116px] space-y-3">
+        <div class="space-y-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <label class="block text-xs font-extrabold uppercase text-slate-400">Lọc theo Cấp độ Sóng âm</label>
+          <select id="dict-level-filter" onchange="renderDictationSidebar()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            <option value="all">Tất cả bài Dictation (45+)</option>
+            <option value="1">Cấp 1 (Bài 1–10): Đánh vần, Số, Ngày, Giá</option>
+            <option value="2">Cấp 2 (Bài 11–20): Âm cuối &amp; Nối âm</option>
+            <option value="3">Cấp 3 (Bài 21–30): Dạng yếu &amp; Nuốt âm</option>
+            <option value="4">Cấp 4 (Bài 31–38): IELTS Section 1 &amp; 2</option>
+            <option value="5">Cấp 5 (Bài 39–45): IELTS Section 3 &amp; 4</option>
+          </select>
+          <button id="btn-ai-gen-dict" onclick="aiGenerateMoreDictation()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI Tạo thêm 3 câu Dictation mới</span>
+          </button>
+        </div>
+
+        <div id="dictation-list-container" class="space-y-1.5 max-h-[54vh] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- Right Main Panel: Audio Player & Dictation Box -->
+      <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <!-- Title & Speed -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+            <div>
+              <span id="dict-level-badge" class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-400">
+                Cấp 1 • Aim ≥ 85%
+              </span>
+              <h3 id="dict-title" class="text-base sm:text-lg font-extrabold mt-1">Bài 1: Đánh vần tên riêng &amp; Mã sinh viên</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-mono">Tốc độ:</span>
+              <select id="dict-speed-select" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold">
+                <option value="0.75">0.75x</option>
+                <option value="0.9" selected>0.90x (Chuẩn)</option>
+                <option value="1.0">1.00x (Thi thật)</option>
+                <option value="1.15">1.15x (Tăng tốc)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Audio Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="playCurrentDict()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-play"></i>
+              <span>Nghe câu mẫu</span>
+            </button>
+            <button onclick="playCurrentDict(0.65)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-gauge-simple-low text-emerald-500"></i>
+              <span>Nghe chậm 0.65x</span>
+            </button>
+            <button onclick="toggleHintBox()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-regular fa-lightbulb"></i>
+              <span>Gợi ý khung chữ</span>
+            </button>
+          </div>
+
+          <!-- Hint Mask Box -->
+          <div id="dict-hint-box" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 font-mono text-xs text-amber-800 dark:text-amber-200 leading-relaxed"></div>
+
+          <!-- Input Area -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-500">Gõ chính xác từng từ bạn nghe được (không phân biệt hoa thường):</label>
+            <textarea id="dict-user-input" rows="3" placeholder="Nghe và gõ lại nguyên văn câu tiếng Anh vào đây..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-850 border-2 border-slate-200 dark:border-slate-700 p-3.5 font-mono text-sm focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <!-- Diff & Acoustic Analysis Result -->
+          <div id="dict-result-panel" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-slate-400">Đối chiếu từng từ (Bấm vào từ bất kỳ để lưu sang SRS):</span>
+              <span id="dict-accuracy-badge" class="font-mono font-extrabold text-xs px-3 py-1 rounded-lg">0%</span>
+            </div>
+
+            <div id="dict-word-diff" class="font-mono text-sm sm:text-base leading-relaxed flex flex-wrap gap-1.5"></div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700/80 space-y-2 text-xs sm:text-sm">
+              <p id="dict-vi-trans" class="text-slate-700 dark:text-slate-200"></p>
+              <div id="dict-acoustic-box" class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-900 dark:text-indigo-200 text-xs leading-relaxed"></div>
+              <div id="dict-tip-box" class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-900 dark:text-cyan-200 text-xs leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button onclick="askAiDecodeCurrentDict()" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5">
+            <i class="fa-solid fa-robot"></i>
+            <span>Nhờ AI giải mã nối âm &amp; nuốt âm câu này</span>
+          </button>
+
+          <div class="flex gap-2">
+            <button onclick="gradeCurrentDict()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+              <i class="fa-solid fa-check-double mr-1"></i>Chấm chính tả
+            </button>
+            <button onclick="goToNextDict()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 font-bold text-xs sm:text-sm transition">
+              Bài tiếp &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2B. VIEW 2: IELTS SECTION 1-4 COMPREHENSION DRILLS ==================== -->
+    <section id="view-mcq" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400">IELTS Listening Section 1–4 &bull; Bẫy Đổi Ý &amp; Paraphrase</span>
+          <h3 class="text-base sm:text-lg font-extrabold">Luyện Nghe Hiểu Đoạn Hội Thoại &amp; Bài Giảng (Không nhìn Transcript)</h3>
+          <p class="text-xs text-slate-500">Hỗ trợ nạp thêm các bộ đề Listening từ NotebookLM (Complete IELTS, Collins, Cambridge 15–20) qua nút Import JSON.</p>
+        </div>
+        <div id="mcq-drill-selector" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="mcq-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GIA SƯ AI SIDEBAR ==================== -->
+  <div id="ai-sidebar" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h3 class="font-bold text-sm">Gia Sư AI — Giải Mã Âm Thanh</h3>
+          <p class="text-[11px] text-emerald-100">Phân tích nối âm, nuốt âm &amp; bẫy Listening</p>
+        </div>
+      </div>
+      <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askAiDecodeCurrentDict()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🔊 Giải mã nối âm câu này</button>
+      <button onclick="sendQuickAi('Liệt kê 10 cặp từ chuyển hướng (Signposting) báo hiệu đáp án đổi ý kinh điển nhất trong IELTS Listening Section 1-3 kèm ví dụ.')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🚩 10 bẫy đổi ý Listening</button>
+      <button onclick="sendQuickAi('Tóm tắt quy tắc nối âm (Linking), nuốt âm (Elision) và dạng yếu (Weak Forms) bằng công thức ngắn gọn cho người khối A.')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📐 Công thức biến âm</button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+        <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
+          Chào bạn! Hãy nghe và gõ lại câu mẫu ở bên trái. Nếu nghe mãi không ra một cụm từ nối âm nhanh, bấm <strong>Giải mã nối âm câu này</strong> để mình phiên âm IPA chi tiết từng chỗ nối âm và nuốt âm cho bạn!
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input type="text" id="ai-input" placeholder="Dán câu tiếng Anh cần giải mã nối âm..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="./core.js"></script>
+  <script src="./data_dictation.js"></script>
+  <script>
+    let currentTab = "dictation"; // "dictation" | "mcq"
+    let activeDictId = 1;
+    let todayDictPassedIds = new Set();
+
+    let activeMcqId = "ld_mcq_1";
+    let mcqUserAnswers = {};
+
+    // =========================================================================
+    // 1. DATA ACCESS & ROADMAP SYNC
+    // =========================================================================
+    function getAllDictations() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.dictation)) ? st.customPacks.dictation : [];
+      return [...(window.DICTATION_45_DATA || []), ...extra];
+    }
+
+    function getAllMcqDrills() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.listening)) ? st.customPacks.listening : [];
+      return [...(window.LISTENING_COMPREHENSION_DRILLS || []), ...extra];
+    }
+
+    function syncRoadmapDictationMilestones() {
+      const st = IELTS_CORE.getState();
+      const ds = st.dictationScores || {};
+      if ([1,2,3,4,5,6,7].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w1_t2"] = true;
+      if ([8,9,10,11,12,13,14,15].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w2_t2"] = true;
+      if ([16,17,18,19,20,21,22,23].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w3_t2"] = true;
+      if ([24,25,26,27,28,29,30].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w4_t2"] = true;
+      IELTS_CORE.saveState();
+    }
+
+    function updateCa3Status(summary = null) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const st = IELTS_CORE.getState();
+      const allDict = getAllDictations();
+      const passedTotal = allDict.filter(d => (st.dictationScores[d.id] || 0) >= 85).length;
+
+      const ca3Min = Math.floor((s.shiftSeconds[3] || 0) / 60);
+      document.getElementById("ca3-live-min").innerText = `${ca3Min}/40p`;
+      document.getElementById("ca3-passed-total").innerText = `${passedTotal}/${allDict.length}`;
+
+      const pill = document.getElementById("ca3-kpi-pill");
+      if (s.shiftKpiPassed[3]) {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        pill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Đã đạt Aim Ca 3 hôm nay!`;
+      } else {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        pill.innerText = `Aim hôm nay: ${todayDictPassedIds.size}/2 bài Dictation ≥ 85% (hoặc 1 Đề Sec 1–4)`;
+      }
+    }
+
+    // =========================================================================
+    // 2. PLAYBOOK & TAB SWITCHING
+    // =========================================================================
+    function renderPlaybook() {
+      const steps = window.LISTENING_PLAYBOOK_BAN_A || [];
+      document.getElementById("listening-playbook-grid").innerHTML = steps.map(s => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">${s.step}</div>
+          <div class="font-bold text-xs text-slate-900 dark:text-white">${s.title}</div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+        </div>`).join("");
+    }
+
+    function switchListeningTab(tab) {
+      currentTab = tab;
+      document.getElementById("view-dictation").classList.toggle("hidden", tab !== "dictation");
+      document.getElementById("view-mcq").classList.toggle("hidden", tab !== "mcq");
+
+      document.getElementById("ltab-dictation").className = tab === "dictation"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition";
+      document.getElementById("ltab-mcq").className = tab === "mcq"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition";
+
+      if (tab === "mcq") renderMcqSection();
+    }
+
+    // =========================================================================
+    // 3. DICTATION ENGINE (45 EXERCISES + WORD DIFF + SAVE TO SRS)
+    // =========================================================================
+    function renderDictationSidebar() {
+      const filter = document.getElementById("dict-level-filter").value;
+      const all = getAllDictations();
+      const list = filter === "all" ? all : all.filter(d => String(d.level) === filter);
+      const st = IELTS_CORE.getState();
+
+      document.getElementById("dictation-list-container").innerHTML = list.map(d => {
+        const active = d.id === activeDictId;
+        const score = st.dictationScores[d.id];
+        let badge = `<span class="shrink-0 text-[10px] font-mono opacity-60">Cấp ${d.level}</span>`;
+        if (score !== undefined) {
+          const ok = score >= 85;
+          badge = `<span class="shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+            active
+              ? "bg-white/20 text-white"
+              : ok
+                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                : "bg-amber-500/15 text-amber-600"
+          }">${score}%</span>`;
+        }
+        return `
+          <button onclick="selectDictation(${d.id})" class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+            active
+              ? "bg-indigo-600 text-white font-bold shadow-sm"
+              : "bg-slate-50/70 dark:bg-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate">${d.title}</span>
+            ${badge}
+          </button>`;
+      }).join("");
+    }
+
+    function selectDictation(id) {
+      activeDictId = id;
+      const d = getAllDictations().find(x => x.id === id) || getAllDictations()[0];
+      if (!d) return;
+
+      document.getElementById("dict-level-badge").innerText = `Cấp ${d.level} • Aim ≥ 85%`;
+      document.getElementById("dict-title").innerText = d.title;
+      document.getElementById("dict-hint-box").classList.add("hidden");
+      document.getElementById("dict-hint-box").innerText =
+        "Khung chữ gợi ý: " +
+        d.text.split(" ").map(w => w[0] + "_".repeat(Math.max(1, w.replace(/[^a-zA-Z0-9-]/g, "").length - 1))).join(" ");
+      document.getElementById("dict-user-input").value = "";
+      document.getElementById("dict-result-panel").classList.add("hidden");
+
+      renderDictationSidebar();
+      playCurrentDict();
+    }
+
+    function playCurrentDict(overrideRate = null) {
+      const d = getAllDictations().find(x => x.id === activeDictId);
+      if (!d) return;
+      const rate = overrideRate || parseFloat(document.getElementById("dict-speed-select").value || "0.9");
+      IELTS_CORE.speak(d.text, rate);
+    }
+
+    function toggleHintBox() {
+      document.getElementById("dict-hint-box").classList.toggle("hidden");
+    }
+
+    function cleanTokens(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[-–—]/g, " ")
+        .replace(/[.,!?;:"'()]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function gradeCurrentDict() {
+      const d = getAllDictations().find(x => x.id === activeDictId);
+      if (!d) return;
+      const rawUser = document.getElementById("dict-user-input").value.trim();
+      if (!rawUser) {
+        return IELTS_CORE.showToast("Hãy nghe và gõ câu trả lời vào ô trước khi chấm!", "error");
+      }
+
+      const targetDisplayWords = d.text.split(/\s+/);
+      const targetClean = cleanTokens(d.text);
+      const userClean = cleanTokens(rawUser);
+
+      let matchCount = 0;
+      targetClean.forEach((tw, i) => {
+        if (userClean[i] === tw) matchCount++;
+      });
+
+      const pct = Math.min(100, Math.round((matchCount / Math.max(1, targetClean.length)) * 100));
+
+      // Render clickable word-by-word diff
+      const userSet = new Set(userClean);
+      const diffHtml = targetDisplayWords.map((origW) => {
+        const cleanW = origW.toLowerCase().replace(/[^a-z0-9-]/g, "");
+        const subTokens = cleanW.split("-").filter(Boolean);
+        const isHit = subTokens.length > 0 && subTokens.every(tok => userSet.has(tok));
+        return `<button type="button" onclick="saveTranscriptWordToSrs('${cleanW}')" title="Bấm để lưu từ '${cleanW}' sang kho SRS" class="px-2 py-0.5 rounded-lg font-bold transition cursor-pointer ${
+          isHit
+            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25"
+            : "bg-rose-500/15 text-rose-700 dark:text-rose-300 underline decoration-wavy hover:bg-rose-500/25"
+        }">${origW}</button>`;
+      }).join("");
+
+      const st = IELTS_CORE.getState();
+      st.dictationScores[d.id] = Math.max(st.dictationScores[d.id] || 0, pct);
+      IELTS_CORE.saveState();
+      syncRoadmapDictationMilestones();
+
+      const panel = document.getElementById("dict-result-panel");
+      panel.classList.remove("hidden");
+
+      const badge = document.getElementById("dict-accuracy-badge");
+      badge.innerText = pct >= 85 ? `ĐẠT AIM: ${pct}%` : `Chính xác: ${pct}% (Cần ≥ 85%)`;
+      badge.className = pct >= 85
+        ? "font-mono font-extrabold text-xs px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+        : "font-mono font-extrabold text-xs px-3 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300";
+
+      document.getElementById("dict-word-diff").innerHTML = diffHtml;
+      document.getElementById("dict-vi-trans").innerHTML = `<strong>Dịch nghĩa chuẩn:</strong> ${d.vi}`;
+      document.getElementById("dict-acoustic-box").innerHTML = `<i class="fa-solid fa-wave-square mr-1.5"></i><strong>Quy luật sóng âm:</strong> ${d.acousticRule || d.tip}`;
+      document.getElementById("dict-tip-box").innerHTML = `<i class="fa-solid fa-bullseye mr-1.5"></i><strong>Mẹo phòng thi IELTS:</strong> ${d.tip}`;
+
+      if (pct >= 85) {
+        todayDictPassedIds.add(d.id);
+        if (todayDictPassedIds.size >= 2) {
+          IELTS_CORE.markShiftKpiPassed(3, `Đã hoàn thành ${todayDictPassedIds.size} bài Dictation ≥ 85%! Đã mở khóa Ca 4: Viết / Nói.`);
+        } else {
+          IELTS_CORE.showToast(`Đạt ${pct}%! Hoàn thành thêm 1 bài ≥ 85% nữa để mở khóa Ca 4.`, "success");
+        }
+      }
+
+      updateCa3Status();
+      renderDictationSidebar();
+    }
+
+    function saveTranscriptWordToSrs(word) {
+      if (!word || word.length < 3) return;
+      IELTS_CORE.speak(word, 0.9);
+      const d = getAllDictations().find(x => x.id === activeDictId);
+      IELTS_CORE.addVocabToSrs({
+        day: 60,
+        word,
+        ipa: "/listening/",
+        pos: "vocab",
+        meaning: "Từ lưu từ Phòng Nghe Dictation",
+        example: d ? d.text : ""
+      });
+      IELTS_CORE.showToast(`Đã phát âm & lưu "${word}" vào lịch ôn SRS!`, "success");
+    }
+
+    function goToNextDict() {
+      const all = getAllDictations();
+      const idx = all.findIndex(x => x.id === activeDictId);
+      const next = all[(idx + 1) % all.length];
+      if (next) selectDictation(next.id);
+    }
+
+    // Keyboard shortcut: Ctrl + Space to replay current audio
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.code === "Space") {
+        e.preventDefault();
+        if (currentTab === "dictation") playCurrentDict();
+        else playCurrentMcqAudio();
+      }
+    });
+
+    // =========================================================================
+    // 4. IELTS SECTION 1-4 COMPREHENSION DRILLS (TRAP & SIGNPOSTING)
+    // =========================================================================
+    function renderMcqSection() {
+      const drills = getAllMcqDrills();
+      document.getElementById("mcq-drill-selector").innerHTML = drills.map((dr, idx) => {
+        const active = dr.id === activeMcqId;
+        return `
+          <button onclick="selectMcqDrill('${dr.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            active
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+          }">
+            Đề ${idx + 1}
+          </button>`;
+      }).join("");
+
+      const dr = drills.find(x => x.id === activeMcqId) || drills[0];
+      if (!dr) return;
+
+      document.getElementById("mcq-workspace").innerHTML = `
+        <!-- Left: Audio & Hidden Transcript -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 h-fit">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase text-amber-600">${dr.section}</span>
+            <h4 class="text-base font-extrabold mt-0.5">${dr.title}</h4>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50 space-y-3">
+            <p class="text-xs text-slate-600 dark:text-slate-300">Bấm <strong>Phát Audio</strong>, nghe tối đa 2 lần và chọn đáp án bên phải trước khi mở Transcript:</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="playCurrentMcqAudio(0.9)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-play"></i><span>Phát Audio (0.90x)</span>
+              </button>
+              <button onclick="playCurrentMcqAudio(1.0)" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                1.00x
+              </button>
+              <button onclick="window.speechSynthesis.cancel()" class="px-3 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs font-bold">
+                Dừng
+              </button>
+            </div>
+          </div>
+
+          <details id="mcq-transcript-details" class="rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-3.5 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-600 dark:text-slate-300 select-none">
+              <i class="fa-solid fa-file-lines mr-1.5"></i>Xem Transcript (Mở sau khi nộp bài)
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-700 leading-relaxed text-slate-700 dark:text-slate-200">
+              ${dr.transcript}
+            </p>
+          </details>
+        </div>
+
+        <!-- Right: Questions -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <h4 class="font-extrabold text-sm">Câu hỏi Nghe hiểu (Aim ≥ 67%)</h4>
+            <button onclick="gradeMcqDrill('${dr.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+              Nộp bài &amp; Đối chiếu
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${dr.questions.map((q, idx) => `
+              <div id="lmcq-card-${idx}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2">
+                <p class="text-xs sm:text-sm font-semibold">${q.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  ${q.options.map(opt => `
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs hover:border-indigo-500">
+                      <input type="radio" name="lmcq_${idx}" value="${opt}" onchange="mcqUserAnswers[${idx}]='${opt.replace(/'/g, "\\'")}'" class="text-indigo-600" />
+                      <span>${opt}</span>
+                    </label>`).join("")}
+                </div>
+                <div id="lmcq-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg bg-indigo-500/10 text-indigo-800 dark:text-indigo-200">${q.exp}</div>
+              </div>`).join("")}
+          </div>
+
+          <div id="mcq-score-banner" class="hidden p-4 rounded-xl font-bold text-xs sm:text-sm"></div>
+        </div>`;
+    }
+
+    function selectMcqDrill(id) {
+      activeMcqId = id;
+      mcqUserAnswers = {};
+      renderMcqSection();
+    }
+
+    function playCurrentMcqAudio(rate = 0.9) {
+      const dr = getAllMcqDrills().find(x => x.id === activeMcqId);
+      if (dr) IELTS_CORE.speak(dr.transcript, rate);
+    }
+
+    function gradeMcqDrill(id) {
+      const dr = getAllMcqDrills().find(x => x.id === id);
+      if (!dr) return;
+      let correct = 0;
+      dr.questions.forEach((q, idx) => {
+        const u = mcqUserAnswers[idx];
+        const card = document.getElementById(`lmcq-card-${idx}`);
+        const exp = document.getElementById(`lmcq-exp-${idx}`);
+        exp.classList.remove("hidden");
+        if (u === q.ans) {
+          correct++;
+          card.className = "p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2";
+          exp.innerHTML = `<strong>Đúng (${q.ans})!</strong> ${q.exp}`;
+        } else {
+          card.className = "p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2";
+          exp.innerHTML = `<strong>Đáp án đúng: ${q.ans}.</strong> ${q.exp}`;
+        }
+      });
+
+      document.getElementById("mcq-transcript-details").open = true;
+      const pct = Math.round((correct / dr.questions.length) * 100);
+      const box = document.getElementById("mcq-score-banner");
+      box.classList.remove("hidden");
+
+      if (pct >= 67) {
+        box.className = "p-4 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm";
+        box.innerText = `Hoàn thành xuất sắc: ${correct}/${dr.questions.length} câu đúng (${pct}%)! Đã mở khóa Ca 4: Viết / Nói.`;
+        IELTS_CORE.markShiftKpiPassed(3, `Đạt ${correct}/${dr.questions.length} bài Luyện nghe Section 1–4! Đã mở khóa Ca 4.`);
+        updateCa3Status();
+      } else {
+        box.className = "p-4 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-xs sm:text-sm";
+        box.innerText = `Kết quả: ${correct}/${dr.questions.length} câu đúng (${pct}%). Hãy mở Transcript bên trái để đối chiếu chỗ bẫy đổi ý nhé!`;
+      }
+    }
+
+    // =========================================================================
+    // 5. GEMINI AI ACOUSTIC DECODER & DICTATION GENERATOR
+    // =========================================================================
+    async function aiGenerateMoreDictation() {
+      const filter = document.getElementById("dict-level-filter").value;
+      const lvl = filter === "all" ? 4 : parseInt(filter, 10);
+      const btn = document.getElementById("btn-ai-gen-dict");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang tạo câu nghe...</span>`;
+
+      const all = getAllDictations();
+      const nextId = all.reduce((m, x) => Math.max(m, Number(x.id) || 0), 45) + 1;
+
+      const prompt = `Tạo đúng 3 câu luyện nghe chép chính tả IELTS Listening cấp độ ${lvl}/5 (chứa hiện tượng nối âm, số liệu hoặc từ vựng học thuật IELTS 6.5).
+Trả về DUY NHẤT mảng JSON thuần túy theo định dạng:
+[{"id":${nextId},"level":${lvl},"title":"Bài ${nextId}: Chủ đề ngắn gọn","text":"1 câu tiếng Anh tự nhiên dài 14-20 từ","vi":"dịch nghĩa tiếng Việt","acousticRule":"giải thích ngắn hiện tượng nối âm/nuốt âm/trọng âm","tip":"mẹo bắt từ khóa IELTS"}]`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia ngữ âm IELTS Listening. Chỉ trả về mảng JSON thuần túy đúng cấu trúc yêu cầu."
+      });
+
+      if (res.ok && Array.isArray(res.json) && res.json.length > 0) {
+        const st = IELTS_CORE.getState();
+        st.customPacks.dictation = st.customPacks.dictation || [];
+        res.json.forEach((item, i) => {
+          item.id = nextId + i;
+          st.customPacks.dictation.push(item);
+        });
+        IELTS_CORE.saveState();
+        renderDictationSidebar();
+        selectDictation(nextId);
+        IELTS_CORE.showToast(`AI đã tạo thêm ${res.json.length} bài Dictation mới!`, "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được bài nghe mới. Kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Tạo thêm 3 câu Dictation mới</span>`;
+    }
+
+    function toggleAiSidebar(forceOpen = null) {
+      const sb = document.getElementById("ai-sidebar");
+      if (forceOpen === true) sb.classList.remove("translate-x-full");
+      else if (forceOpen === false) sb.classList.add("translate-x-full");
+      else sb.classList.toggle("translate-x-full");
+    }
+
+    function appendAiMsg(role, html) {
+      const box = document.getElementById("ai-chat-messages");
+      const div = document.createElement("div");
+      if (role === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        div.className = "flex gap-2.5";
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+          <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 max-w-[88%] leading-relaxed border border-slate-200 dark:border-slate-800">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleAiSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMsg("user", q.replace(/</g, "&lt;"));
+
+      const btn = document.getElementById("ai-send-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      const res = await IELTS_CORE.callGemini(q);
+      appendAiMsg("ai", IELTS_CORE.formatMarkdown(res.text));
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    function sendQuickAi(prompt) {
+      toggleAiSidebar(true);
+      document.getElementById("ai-input").value = prompt;
+      handleAiSubmit();
+    }
+
+    function askAiDecodeCurrentDict() {
+      const d = getAllDictations().find(x => x.id === activeDictId) || getAllDictations()[0];
+      sendQuickAi(`Hãy giải mã vật lý âm thanh cho câu nghe IELTS sau theo tư duy Ban A:\n"${d.text}"\n1. Chỉ rõ từng vị trí nối âm (Linking), nuốt âm (Elision) và dạng yếu (Weak Forms /ə/).\n2. Ký hiệu phiên âm nối liền các cụm khó nghe.\n3. Chỉ ra các từ mang trọng âm chính (Content words) cần bắt.`);
+    }
+
+    // =========================================================================
+    // 6. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "4. Phòng Nghe Dictation & Luyện Đề",
+        shiftId: 3,
+        activePage: "listening.html"
+      });
+
+      // Cổng khóa tuần tự: Kiểm tra Ca 1 & Ca 2 đã hoàn thành hôm nay chưa
+      IELTS_CORE.enforceShiftGate(3);
+
+      renderPlaybook();
+      updateCa3Status();
+
+      // Mở đúng bài Dictation đầu tiên chưa đạt >= 85%
+      const all = getAllDictations();
+      const st = IELTS_CORE.getState();
+      const nextTodo = all.find(d => (st.dictationScores[d.id] || 0) < 85) || all[0];
+      if (nextTodo) {
+        activeDictId = nextTodo.id;
+        renderDictationSidebar();
+        // Load UI mà chưa tự phát tiếng trước khi user bấm để tránh chặn autoplay trên Safari
+        document.getElementById("dict-level-badge").innerText = `Cấp ${nextTodo.level} • Aim ≥ 85%`;
+        document.getElementById("dict-title").innerText = nextTodo.title;
+        document.getElementById("dict-hint-box").innerText =
+          "Khung chữ gợi ý: " +
+          nextTodo.text.split(" ").map(w => w[0] + "_".repeat(Math.max(1, w.replace(/[^a-zA-Z0-9-]/g, "").length - 1))).join(" ");
+      }
+
+      IELTS_CORE.startActiveTracker(3, (summary) => {
+        updateCa3Status(summary);
+      });
+    });
+  </script>
+</body>
+</html>
