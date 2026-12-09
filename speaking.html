@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Phòng Luyện Nói (Speaking Studio) — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. CA 4 SPEAKING MISSION & BAN A FORMULAS ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300">
+              CA 4 • Mục tiêu 30 Phút/Ngày (Ngày lẻ)
+            </span>
+            <span id="ca4-s-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim hôm nay: Trả lời theo công thức A-R-E &amp; AI chấm ≥ Band 6.0
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Speaking Studio — Phản Xạ Logic A-R-E &amp; Chấm 4 Tiêu Chí</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Ca 4: <strong id="ca4-s-live-min" class="text-indigo-600 dark:text-indigo-400">0/30p</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Band TB: <strong id="ca4-s-avg-band" class="text-emerald-600 dark:text-emerald-400">—</strong>
+          </div>
+          <button onclick="toggleSpeakingHistoryModal(true)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+            <span>Lịch sử (<span id="ca4-s-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Pills + AI Generator -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div id="speaking-topic-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar flex-1"></div>
+        <button id="btn-ai-gen-topic" onclick="aiGenerateSpeakingTopic()" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>AI Tạo chủ đề mới</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Ban A Speaking Algorithms (Part 1, Part 2, Part 3) -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-microchip text-indigo-600 dark:text-indigo-400"></i>
+            Thuật toán Phản xạ Speaking 3 Phần (Công thức A-R-E • PPF • O-R-E-C cho Khối A)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs">
+          <!-- Part 1 -->
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1.5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">Part 1: Công thức A-R-E (3–4 câu)</div>
+            <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong>A (Answer):</strong> Chốt trực diện 1 câu (<em>"Definitely yes / To be honest, not really..."</em>).<br>
+              <strong>R (Reason):</strong> Giải thích nhân quả (<em>"The main reason is that..."</em>).<br>
+              <strong>E (Example):</strong> Ví dụ cá nhân ngắn (<em>"For instance, last week I..."</em>).
+            </p>
+          </div>
+          <!-- Part 2 -->
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1.5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-cyan-600 dark:text-cyan-400">Part 2: Trục Thời gian P-P-F (2 phút)</div>
+            <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong>1p Chuẩn bị:</strong> Viết đúng 4 từ khóa cho 4 gạch đầu dòng Cue Card.<br>
+              <strong>2p Nói liên tục:</strong> Bối cảnh quá khứ (<em>Past</em>) &rarr; Diễn biến chính &amp; cảm xúc hiện tại (<em>Present</em>) &rarr; Bài học / Dự định tương lai (<em>Future</em>). Tốc độ chuẩn: 120–150 từ/phút.
+            </p>
+          </div>
+          <!-- Part 3 -->
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1.5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Part 3: Lập luận 2 Chiều O-R-E-C</div>
+            <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong>O (Opinion):</strong> Nêu quan điểm khái quát xã hội.<br>
+              <strong>R + E:</strong> Lý do vĩ mô + Ví dụ thực tế.<br>
+              <strong>C (Contrast):</strong> Lật ngược vấn đề (<em>"On the other hand / Having said that..."</em>) để đạt Band 6.5–7.0.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== 2. TWO-COLUMN SPEAKING STUDIO ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- LEFT COLUMN (6 cols): PART 1-2-3 QUESTIONS, SAMPLE A-R-E & VOCAB -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <!-- Topic Title & Part Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <span id="sp-source-badge" class="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                Collins Speaking • Unit 1
+              </span>
+              <h3 id="sp-topic-title" class="text-base sm:text-lg font-extrabold mt-1">1. Work, Engineering &amp; Study</h3>
+            </div>
+
+            <div class="flex gap-1 bg-slate-100 dark:bg-slate-850 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+              <button onclick="selectSpeakingPart('part1')" id="ptab-part1" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white transition">Part 1</button>
+              <button onclick="selectSpeakingPart('part2')" id="ptab-part2" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition">Part 2</button>
+              <button onclick="selectSpeakingPart('part3')" id="ptab-part3" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition">Part 3</button>
+            </div>
+          </div>
+
+          <!-- Active Part Questions Container -->
+          <div id="sp-questions-box" class="space-y-3"></div>
+
+          <!-- Model Answer (Collapsible for Shadowing) -->
+          <details id="sp-sample-details" class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/40 p-4 text-xs">
+            <summary class="cursor-pointer font-extrabold text-emerald-800 dark:text-emerald-300 select-none flex items-center justify-between">
+              <span><i class="fa-solid fa-star mr-1.5"></i>Bài mẫu Band 6.5–7.0 Chuẩn Công thức &amp; Luyện Shadowing</span>
+              <span class="text-[10px] font-mono opacity-75">Bấm mở</span>
+            </summary>
+            <div id="sp-sample-body" class="mt-3 pt-3 border-t border-emerald-200/70 dark:border-emerald-800/40 space-y-2.5 leading-relaxed"></div>
+          </details>
+
+          <!-- Topic Collocations (Click to Speak & Save to SRS) -->
+          <div class="space-y-1.5 pt-1">
+            <div class="text-[10px] font-mono font-bold uppercase text-slate-400">
+              Từ vựng &amp; Idioms ăn điểm chủ đề này (chạm để nghe &amp; lưu SRS):
+            </div>
+            <div id="sp-vocab-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (6 cols): EXAM STOPWATCH, VOICE RECORDER & AI EXAMINER -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <!-- Speaking Exam Stopwatch Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-xl">
+              <i class="fa-solid fa-stopwatch text-rose-500 text-xs"></i>
+              <span id="sp-timer-clock" class="font-mono font-extrabold text-sm text-indigo-600 dark:text-indigo-400">01:00</span>
+              <span id="sp-timer-mode-label" class="text-[10px] font-mono text-slate-400">Chuẩn bị</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="startSpeakingCountdown(60, '1p Chuẩn bị')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 text-[11px] font-bold">
+                1p Chuẩn bị
+              </button>
+              <button onclick="startSpeakingCountdown(120, '2p Nói Part 2')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">
+                2p Nói Part 2
+              </button>
+              <button onclick="startSpeakingCountdown(840, '14p Full Test')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">
+                14p Full
+              </button>
+              <button onclick="stopSpeakingCountdown()" class="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-rose-500 text-xs" title="Dừng đồng hồ">
+                <i class="fa-solid fa-stop"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Voice Recorder & Speech-to-Text Controls -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button id="btn-mic-toggle" onclick="toggleVoiceRecording()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs shadow-md flex items-center gap-2 transition">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>Bấm để Thu âm Giọng nói</span>
+                </button>
+                <span id="mic-live-badge" class="hidden text-[11px] font-mono font-bold text-rose-600 animate-pulse">
+                  ● Đang ghi âm...
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs font-mono">
+                <span id="sp-word-count" class="px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold">0 từ</span>
+                <span id="sp-wpm-badge" class="px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-cyan-600" title="Tốc độ nói (Chuẩn IELTS: 120–150 từ/phút)">— WPM</span>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Nói trực tiếp vào micro (hỗ trợ Safari iPhone &amp; Chrome/Edge) để tự động chuyển giọng nói thành văn bản, hoặc gõ trực tiếp câu trả lời của bạn vào khung bên dưới nếu đang ở nơi ồn ào:
+            </p>
+
+            <!-- Active Question Reminder -->
+            <div class="px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+              <span class="font-mono text-[10px] uppercase font-extrabold text-indigo-600 dark:text-indigo-400 mr-1">Đang trả lời:</span>
+              <span id="sp-active-question-banner">What do you do for a living, and do you enjoy your job?</span>
+            </div>
+
+            <textarea id="speaking-transcript" rows="8" oninput="updateTranscriptStats()" placeholder="Nội dung bài nói của bạn sẽ tự động xuất hiện tại đây khi bật micro, hoặc bạn có thể gõ câu trả lời theo công thức A-R-E..." class="w-full rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 p-3.5 text-sm leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+
+            <!-- Quick A-R-E Starters -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-mono uppercase text-slate-400 mr-1">Mở đầu nhanh:</span>
+              <button type="button" onclick="insertSpStarter('Definitely yes, ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-indigo-500">+ Definitely yes</button>
+              <button type="button" onclick="insertSpStarter('To be honest, ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-indigo-500">+ To be honest</button>
+              <button type="button" onclick="insertSpStarter('The primary reason is that ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-indigo-500">+ The primary reason</button>
+              <button type="button" onclick="insertSpStarter('For instance, last month I ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-indigo-500">+ For instance</button>
+              <button type="button" onclick="insertSpStarter('On the other hand, ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-indigo-500">+ On the other hand</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="clearSpeakingBox()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-600 dark:text-slate-300">
+              Xóa nội dung
+            </button>
+            <button id="btn-grade-speaking" onclick="gradeSpeakingWithAi()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-gavel"></i>
+              <span>Chấm điểm Speaking 4 Tiêu chí &amp; Nâng cấp Band 7.0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SPEAKING EXAMINER REPORT PANEL -->
+        <div id="speaking-report-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/40 p-4 sm:p-6 shadow-md space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPEAKING HISTORY MODAL ==================== -->
+  <div id="sp-history-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>Lịch sử Luyện Nói (Speaking Log)
+        </h3>
+        <button onclick="toggleSpeakingHistoryModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="sp-history-body" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- CORE ENGINE -->
+  <script src="./core.js"></script>
+  <script>
+    // =========================================================================
+    // 1. 15 CHỦ ĐỀ SPEAKING CHUẨN COLLINS SPEAKING & COMPLETE IELTS (PART 1-2-3)
+    // =========================================================================
+    const SPEAKING_15_TOPICS = [
+      {
+        id: "sp1",
+        source: "Collins Speaking • Unit 1",
+        title: "1. Work, Engineering & Career",
+        part1: [
+          "What do you do for a living, and do you enjoy your job?",
+          "What is the most challenging part of your daily work?",
+          "Do you prefer working independently or as part of a team?"
+        ],
+        part2: {
+          cue: "Describe a technical project or problem you solved recently. You should say:\n• What the problem or project was\n• How you analyzed and approached it\n• What the final result was\n• And explain how you felt after completing it.",
+          notes: "1. Past: Automated document pipeline / compliance check | 2. Approach: Broke down into logical steps using Python & rules | 3. Result: Saved 5 hours weekly, zero errors | 4. Feeling: Proud & motivated."
+        },
+        part3: [
+          "How is automation changing the skills engineers and office workers need today?",
+          "Do you think practical problem-solving skills are more important than university degrees?",
+          "Why do some young professionals change jobs frequently nowadays?"
+        ],
+        samplePart1: "<strong>A:</strong> Definitely yes, I work as a food safety and quality systems specialist, and I find it genuinely rewarding.<br><strong>R:</strong> The primary reason is that I enjoy analyzing logical standards and helping businesses solve real-world compliance problems.<br><strong>E:</strong> For instance, last month I streamlined a documentation workflow that saved our team several hours every week.",
+        samplePart2: "I would like to talk about an automation project I recently built to streamline food safety documentation at my institute. Previously, preparing technical dossiers required manually copying data across multiple spreadsheets, which was both time-consuming and prone to human error. Having an engineering background, I decided to break the problem down systematically and wrote a script to validate and format all fields automatically. As a result, processing time dropped by nearly eighty percent while accuracy improved dramatically. I felt immensely satisfied because this logical solution made everyone's daily work much smoother.",
+        vocab: ["genuinely rewarding", "streamline a workflow", "prone to human error", "break down systematically", "hands-on experience", "career prospects"]
+      },
+      {
+        id: "sp2",
+        source: "Complete IELTS 5.0–6.5 • U1",
+        title: "2. Hometown & Urban Life",
+        part1: [
+          "What do you like most about the city where you live now?",
+          "Has your hometown changed much over the past ten years?",
+          "Would you prefer to live in a big city or in the countryside in the future?"
+        ],
+        part2: {
+          cue: "Describe a public place in your city (such as a park, lake, or library) that you enjoy visiting. You should say:\n• Where this place is located\n• How often you go there\n• What you usually do there\n• And explain why you like this place.",
+          notes: "1. Place: Quiet lakeside park near home in Hanoi | 2. Frequency: Twice a week after work | 3. Activities: Brisk walking, listening to English podcasts | 4. Why: Escapes traffic noise, boosts mental well-being."
+        },
+        part3: [
+          "What are the most serious problems caused by rapid urbanization in developing countries?",
+          "How can city planners make crowded metropolitan areas more livable?",
+          "Why do many young people migrate from rural provinces to major cities?"
+        ],
+        samplePart1: "<strong>A:</strong> Honestly, what I appreciate most about Hanoi is its vibrant energy and everyday convenience.<br><strong>R:</strong> This is mainly because almost every local amenity, from cafés to sports courts, is easily accessible within a short ride.<br><strong>E:</strong> For example, after a busy day at the office, I can quickly unwind at a quiet lakeside café near my house.",
+        samplePart2: "One public place in Hanoi that I truly enjoy visiting is a peaceful lakeside park not far from my house. I usually go there two or three times a week in the late afternoon right after finishing work. Whenever I visit, I like going for a brisk walk around the water while listening to English podcasts to unwind and practice my listening skills. What makes this place so appealing to me is the contrast between its fresh, leafy atmosphere and the hectic traffic congestion just outside. It acts as a natural sanctuary that helps me recharge both physically and mentally.",
+        vocab: ["vibrant energy", "local amenities", "unwind after work", "hectic traffic congestion", "rapid urbanization", "standard of living"]
+      },
+      {
+        id: "sp3",
+        source: "Complete IELTS 5.0–6.5 • U3",
+        title: "3. Study, Languages & Self-Discipline",
+        part1: [
+          "How do you usually organize your study schedule when learning something new?",
+          "What do you find most difficult about learning English?",
+          "Do you prefer studying early in the morning or late at night?"
+        ],
+        part2: {
+          cue: "Describe a skill (such as a foreign language, sport, or software) that took you a long time to learn. You should say:\n• What the skill was\n• Why you decided to learn it\n• How you practiced it\n• And explain why it was challenging.",
+          notes: "1. Skill: Academic English listening & speaking | 2. Why: Goal of IELTS 6.5 & future Master's degree | 3. Practice: Daily dictation, spaced repetition flashcards | 4. Challenge: Fast connected speech & self-discipline."
+        },
+        part3: [
+          "Do you think AI tutors and online platforms will eventually replace human teachers?",
+          "Why is self-discipline often more important than natural talent in education?",
+          "Should schools teach practical life skills like time management and financial literacy?"
+        ],
+        samplePart1: "<strong>A:</strong> I always break my study sessions into structured, logical time blocks.<br><strong>R:</strong> Having a science background, I strongly believe that daily consistency and spaced repetition work far better than last-minute cramming.<br><strong>E:</strong> For instance, I dedicate specific slots every day to reviewing vocabulary flashcards and practicing dictation.",
+        samplePart2: "A skill that has required sustained effort for me to master is academic English, particularly listening to fast native speech. I decided to focus seriously on it because achieving an IELTS Band 6.5 is essential for my future postgraduate studies. To improve, I adopted a systematic routine combining daily dictation exercises, spaced repetition flashcards, and speaking practice. The biggest challenge was decoding connected speech and weak forms, as well as maintaining strict self-discipline after long working hours. However, breaking the process into measurable daily targets has helped me make steady progress.",
+        vocab: ["spaced repetition", "last-minute cramming", "sustained effort", "connected speech", "strict self-discipline", "measurable targets"]
+      },
+      {
+        id: "sp4",
+        source: "Complete IELTS 5.0–6.5 • U4",
+        title: "4. Technology, AI & Digital Tools",
+        part1: [
+          "How has artificial intelligence changed the way you work or study?",
+          "What mobile apps do you use most frequently every day?",
+          "Do you think people spend too much time looking at screens nowadays?"
+        ],
+        part2: {
+          cue: "Describe a piece of technology or software application that you find indispensable. You should say:\n• What the technology or app is\n• When you started using it\n• How it works\n• And explain why it is so useful to you.",
+          notes: "1. App: Custom mobile web apps & AI study tools | 2. When: Started building & using in 2026 | 3. How: Runs directly on phone browser, tracks KPIs | 4. Why: Turns smartphone into a portable workstation."
+        },
+        part3: [
+          "What are the potential risks of society becoming overly dependent on digital technology?",
+          "How can governments protect citizens' data privacy in the age of big data?",
+          "Has modern technology made communication more meaningful or more superficial?"
+        ],
+        samplePart1: "<strong>A:</strong> Artificial intelligence has become a massive productivity booster in my daily routine.<br><strong>R:</strong> It acts like an on-demand personal tutor that helps me analyze complex information and spot grammatical errors immediately.<br><strong>E:</strong> For example, I regularly use AI tools to check my English writing structures and clarify subtle vocabulary differences.",
+        samplePart2: "An application that has become indispensable in my daily life is a custom mobile study dashboard I use on my smartphone. I started using it earlier this year when I wanted to organize my English preparation without relying on a laptop. It works directly through my mobile browser, combining spaced repetition flashcards, listening dictation, and a strict daily timer. What makes it invaluable is that it turns spare moments during the day into productive study blocks and keeps me accountable through automatic progress tracking.",
+        vocab: ["productivity booster", "on-demand tutor", "indispensable tool", "overly dependent on", "data privacy", "digital literacy"]
+      },
+      {
+        id: "sp5",
+        source: "Collins Speaking • Unit 5",
+        title: "5. Sports, Badminton & Fitness",
+        part1: [
+          "What sports or physical activities do you enjoy doing in your free time?",
+          "Do you prefer team sports or individual sports?",
+          "How important is regular exercise for people who work in offices?"
+        ],
+        part2: {
+          cue: "Describe a sports match or tournament you participated in or watched recently. You should say:\n• What the sport was\n• Where and when it took place\n• Who participated in it\n• And explain why it was memorable.",
+          notes: "1. Sport: Mixed doubles badminton tournament | 2. Where/When: Local sports hall in Hanoi, 2026 | 3. Who: Local amateur players & friends | 4. Why memorable: Intense rally to 31 points, great teamwork."
+        },
+        part3: [
+          "Why do many modern office workers suffer from sedentary lifestyles, and how can companies help?",
+          "Should governments invest more money in public sports facilities or elite professional athletes?",
+          "How does playing competitive sports build character and teamwork?"
+        ],
+        samplePart1: "<strong>A:</strong> I play competitive doubles badminton several times a week to stay active.<br><strong>R:</strong> Since I spend hours reading and analyzing documents during the day, fast-paced physical exercise is crucial to relieve stress and prevent back pain.<br><strong>E:</strong> Whenever I play a two-hour badminton session in the evening, I sleep much deeper and feel sharper the next morning.",
+        samplePart2: "A sporting event that remains vivid in my memory is a local mixed doubles badminton tournament I helped organize and competed in earlier this year. It took place at an indoor sports hall in Hanoi with dozens of enthusiastic amateur players. My partner and I faced a very strong pair in the semi-final, and the score stayed neck and neck all the way to thirty points. What made the match unforgettable was the split-second coordination and mental resilience required under pressure, which taught me how vital trust and communication are in doubles play.",
+        vocab: ["sedentary lifestyle", "relieve stress", "competitive doubles", "neck and neck", "split-second coordination", "mental resilience"]
+      },
+      {
+        id: "sp6",
+        source: "Complete IELTS 5.0–6.5 • U2",
+        title: "6. Food, Nutrition & Healthy Diet",
+        part1: [
+          "Do you prefer eating home-cooked meals or eating out at restaurants?",
+          "What kind of food is most popular in your country?",
+          "Have your eating habits changed compared to when you were a child?"
+        ],
+        part2: {
+          cue: "Describe a healthy habit you have adopted to improve your diet or lifestyle. You should say:\n• What the habit is\n• When and why you started it\n• How you maintain it consistently\n• And explain how it has benefited your health.",
+          notes: "1. Habit: Reading nutritional labels & cutting added sugar | 2. Why: Food science background, preventing fatigue | 3. How: Preparing balanced meals with protein & vegetables | 4. Benefit: Stable energy & better concentration."
+        },
+        part3: [
+          "Do you think organic food is genuinely worth its higher retail price?",
+          "Who should be responsible for tackling childhood obesity: parents, schools, or governments?",
+          "How has globalization influenced traditional food culture in your country?"
+        ],
+        samplePart1: "<strong>A:</strong> On weekdays, I definitely prefer home-cooked meals over eating out.<br><strong>R:</strong> Not only does cooking at home save a substantial amount of money, but it also allows me to control nutrition and food hygiene.<br><strong>E:</strong> For instance, I usually prepare simple, high-protein dishes with fresh vegetables rather than ordering processed fast food.",
+        samplePart2: "A healthy habit I have adopted over the past year is carefully checking nutritional labels and cutting down on sugary drinks. Having studied food science and technology, I became much more aware of how excessive sugar and artificial additives cause energy crashes and long-term metabolic issues. To maintain this habit, I keep a bottle of plain water on my desk and choose whole, minimally processed foods when shopping. Since making this shift, my afternoon concentration has improved noticeably and I rarely feel sluggish.",
+        vocab: ["food hygiene", "cut down on", "nutritional labels", "artificial additives", "balanced nutrition", "wholesome diet"]
+      },
+      {
+        id: "sp7",
+        source: "Complete IELTS 5.0–6.5 • U5",
+        title: "7. Environment & Clean Energy",
+        part1: [
+          "What environmental problems are most noticeable in your city?",
+          "What small actions do you take in daily life to protect the environment?",
+          "Do people in your country recycle waste regularly?"
+        ],
+        part2: {
+          cue: "Describe an environmentally friendly practice or technology you find impressive. You should say:\n• What the practice or technology is\n• How it works\n• Where it is being used\n• And explain why you think it is important.",
+          notes: "1. Tech: Rooftop solar panels & electric public buses | 2. How: Converts sunlight directly into clean electricity | 3. Where: Growing rapidly in Vietnamese cities & factories | 4. Importance: Cuts carbon footprint & air pollution."
+        },
+        part3: [
+          "Should governments subsidize renewable energy even if it requires massive upfront investment?",
+          "Do you think individuals or multinational corporations have a greater responsibility to fight climate change?",
+          "How can public transport be improved to reduce private vehicle emissions?"
+        ],
+        samplePart1: "<strong>A:</strong> Air pollution and traffic congestion are undoubtedly the two most pressing environmental issues in my city.<br><strong>R:</strong> This is mainly due to the rapid surge in private motorbikes and cars combined with ongoing urban construction.<br><strong>E:</strong> On days with poor air quality, commuters often have to wear protective masks and use air purifiers indoors.",
+        samplePart2: "An environmentally friendly technology that I find particularly impressive is the integration of rooftop solar power systems in modern factories and residential buildings. These photovoltaic panels capture abundant sunlight during peak daytime hours and convert it directly into clean electricity, reducing reliance on coal-fired power grids. Many industrial zones in Vietnam are now adopting this solution to lower both electricity bills and carbon emissions. I believe this technology is crucial because it offers an economically viable pathway toward sustainable development.",
+        vocab: ["pressing environmental issues", "carbon footprint", "renewable energy", "reduce reliance on", "economically viable", "sustainable development"]
+      },
+      {
+        id: "sp8",
+        source: "Collins Speaking • Unit 4",
+        title: "8. Travel, Culture & Tourism",
+        part1: [
+          "Do you prefer travelling alone or with a small group of friends?",
+          "What kind of places do you enjoy visiting when you go on holiday?",
+          "What do you usually do to prepare before going on a trip?"
+        ],
+        part2: {
+          cue: "Describe a memorable trip you took to another city or region. You should say:\n• Where you went and who you went with\n• How you traveled there\n• What you saw and did during the trip\n• And explain why this trip was special to you.",
+          notes: "1. Where/Who: Coastal trip to Da Nang with close friends | 2. Travel: Flight & rented motorbikes | 3. Activities: Explored local seafood, coastal bridges, mountains | 4. Why special: Recharged after university graduation."
+        },
+        part3: [
+          "How can international tourism benefit local economies without damaging cultural heritage?",
+          "What are the advantages and disadvantages of ecotourism in natural reserves?",
+          "Why do some people prefer visiting historic landmarks while others prefer modern cities?"
+        ],
+        samplePart1: "<strong>A:</strong> I generally prefer travelling with two or three close friends rather than joining a large package tour.<br><strong>R:</strong> Travelling in a small group gives us complete flexibility to adjust our itinerary while still sharing accommodation and transport costs.<br><strong>E:</strong> For instance, last year my friends and I planned an entire coastal trip ourselves and discovered amazing local restaurants.",
+        samplePart2: "A memorable trip I took was a four-day journey to Da Nang with two close university friends shortly after our graduation. We flew down in the morning and rented motorbikes so we could explore the coastline at our own pace. During the trip, we rode up Son Tra Peninsula, enjoyed fresh local seafood, and walked along the riverfront bridges at night. This trip was truly special because it marked a milestone transition from student life to full-time work and allowed us to unwind completely.",
+        vocab: ["package tour", "adjust our itinerary", "cultural heritage", "promote ecotourism", "broaden one's perspective", "memorable milestone"]
+      },
+      {
+        id: "sp9",
+        source: "Collins Speaking • Unit 2",
+        title: "9. Family, Upbringing & Generations",
+        part1: [
+          "Do you spend much time with your family during a typical week?",
+          "Are you closer to your parents or your siblings?",
+          "What activities do families in your country enjoy doing together?"
+        ],
+        part2: {
+          cue: "Describe a family member who has had a strong positive influence on you. You should say:\n• Who this person is\n• What kind of person they are\n• What you have learned from them\n• And explain why you admire them.",
+          notes: "1. Who: My mother (a university lecturer with a PhD) | 2. Personality: Disciplined, scholarly, supportive | 3. Learned: Analytical thinking & passion for lifelong learning | 4. Admire: Balanced academic career with family care."
+        },
+        part3: [
+          "How have family structures changed in your country over the past few decades?",
+          "What causes the generation gap between parents and teenagers today?",
+          "Should elderly grandparents live with their adult children or in specialized retirement communities?"
+        ],
+        samplePart1: "<strong>A:</strong> Even when my work schedule is demanding, I always make time to connect with my family.<br><strong>R:</strong> I live with my younger sister in Hanoi and call my parents regularly because family support keeps me grounded and motivated.<br><strong>E:</strong> Usually on weekend evenings, my sister and I cook dinner together and catch up on our week.",
+        samplePart2: "The family member who has influenced me most profoundly is my mother, who works as a university lecturer. She is an extraordinarily disciplined, patient, and intellectually curious person who earned her doctorate through years of dedication. Growing up, she never forced me to memorize facts blindly; instead, she taught me how to question assumptions, analyze problems logically, and plan my academic path carefully. I deeply admire her because she successfully balanced a demanding teaching career with unwavering support for our family.",
+        vocab: ["keep me grounded", "nuclear family", "extended family", "bridge the generation gap", "supportive upbringing", "lifelong learning"]
+      },
+      {
+        id: "sp10",
+        source: "Collins Speaking • Unit 8",
+        title: "10. Money, Budgeting & Consumerism",
+        part1: [
+          "Are you good at managing your personal budget?",
+          "Do you prefer paying by cash or using digital mobile payments?",
+          "What is something you have been saving up money to buy recently?"
+        ],
+        part2: {
+          cue: "Describe a smart financial decision or purchase you made recently. You should say:\n• What the decision or purchase was\n• How much research you did beforehand\n• Why you decided to do it\n• And explain how you benefited from it.",
+          notes: "1. Decision: Investing in digital learning tools instead of expensive offline classes | 2. Research: Compared ROI, schedule flexibility | 3. Why: Fits 45-60 min daily routine | 4. Benefit: Saved millions of VND while tracking progress."
+        },
+        part3: [
+          "Why does modern advertising encourage impulsive consumerism among young adults?",
+          "Should personal finance and budgeting be taught as a mandatory subject in high schools?",
+          "What are the pros and cons of cashless societies?"
+        ],
+        samplePart1: "<strong>A:</strong> Yes, I consider myself quite disciplined when it comes to personal budgeting.<br><strong>R:</strong> I treat personal finance like an engineering system: I track fixed monthly expenses first and avoid impulsive online purchases.<br><strong>E:</strong> Thanks to this frugal approach, I can allocate money toward meaningful goals like certification exams and sports.",
+        samplePart2: "A smart financial decision I made recently was investing in self-paced digital study resources and official practice materials rather than enrolling in an expensive offline test-prep course. Before deciding, I calculated the cost per study hour and realized that commuting to evening classes would waste both money and valuable energy. By choosing a structured self-study system on my phone, I saved a substantial amount of tuition fees while maintaining complete control over my daily learning pace.",
+        vocab: ["impulsive purchases", "frugal lifestyle", "disposable income", "household expenditure", "brand loyalty", "financial literacy"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE, VOICE RECOGNITION & TIMERS
+    // =========================================================================
+    let activeTopicId = "sp1";
+    let activePart = "part1"; // "part1" | "part2" | "part3"
+    let activeQuestionText = "";
+
+    let spTimerSec = 60;
+    let spTimerInterval = null;
+
+    let recognition = null;
+    let isRecording = false;
+    let recordStartTime = 0;
+
+    function getAllTopics() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.speaking)) ? st.customPacks.speaking : [];
+      return [...SPEAKING_15_TOPICS, ...extra];
+    }
+
+    function getActiveTopic() {
+      return getAllTopics().find(t => t.id === activeTopicId) || getAllTopics()[0];
+    }
+
+    function updateCa4SpeakingStats(summary = null) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const st = IELTS_CORE.getState();
+      const hist = st.speakingHistory || [];
+
+      const ca4Min = Math.floor((s.shiftSeconds[4] || 0) / 60);
+      document.getElementById("ca4-s-live-min").innerText = `${ca4Min}/30p`;
+      document.getElementById("ca4-s-count").innerText = hist.length;
+
+      if (hist.length > 0) {
+        const avg = (hist.reduce((acc, item) => acc + (parseFloat(item.band) || 0), 0) / hist.length).toFixed(1);
+        document.getElementById("ca4-s-avg-band").innerText = `Band ${avg}`;
+      } else {
+        document.getElementById("ca4-s-avg-band").innerText = "—";
+      }
+
+      const pill = document.getElementById("ca4-s-kpi-pill");
+      if (s.shiftKpiPassed[4]) {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        pill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Đã đạt Aim Ca 4 hôm nay!`;
+      } else {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        pill.innerText = "Aim hôm nay: Trả lời theo công thức A-R-E & AI chấm ≥ Band 6.0";
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDER TOPICS, PARTS & SAMPLE ANSWERS
+    // =========================================================================
+    function renderTopicPills() {
+      const topics = getAllTopics();
+      const hist = IELTS_CORE.getState().speakingHistory || [];
+      document.getElementById("speaking-topic-pills").innerHTML = topics.map(t => {
+        const active = t.id === activeTopicId;
+        const best = hist.filter(h => h.topicId === t.id).sort((a, b) => (b.band || 0) - (a.band || 0))[0];
+        return `
+          <button onclick="selectTopic('${t.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+            active
+              ? "bg-indigo-600 text-white shadow-sm"
+              : best && best.band >= 6.0
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+          }">
+            <span>${t.title}</span>
+            ${best ? `<span class="font-mono text-[10px] opacity-90">(${best.band})</span>` : ""}
+          </button>`;
+      }).join("");
+    }
+
+    function selectTopic(id) {
+      activeTopicId = id;
+      renderTopicPills();
+      selectSpeakingPart(activePart);
+    }
+
+    function selectSpeakingPart(part) {
+      activePart = part;
+      ["part1", "part2", "part3"].forEach(p => {
+        const btn = document.getElementById(`ptab-${p}`);
+        btn.className = p === part
+          ? "px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white transition"
+          : "px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition";
+      });
+
+      const t = getActiveTopic();
+      if (!t) return;
+
+      document.getElementById("sp-source-badge").innerText = t.source || "IELTS Speaking";
+      document.getElementById("sp-topic-title").innerText = t.title;
+
+      const qBox = document.getElementById("sp-questions-box");
+      if (part === "part1") {
+        activeQuestionText = t.part1[0];
+        qBox.innerHTML = t.part1.map((q, idx) => `
+          <div onclick="setActiveQuestion('${q.replace(/'/g, "\\'")}')" class="cursor-pointer p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 hover:border-indigo-500 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2.5 transition">
+            <p class="text-xs sm:text-sm font-bold leading-relaxed"><span class="font-mono text-indigo-600 dark:text-indigo-400 mr-1.5">Q${idx + 1}:</span>${q}</p>
+            <button type="button" onclick="event.stopPropagation(); IELTS_CORE.speak('${q.replace(/'/g, "\\'")}', 0.9)" class="shrink-0 w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 flex items-center justify-center" title="Nghe giám khảo hỏi">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>`).join("");
+      } else if (part === "part2") {
+        activeQuestionText = t.part2.cue.split("\n")[0];
+        qBox.innerHTML = `
+          <div class="p-4 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/25 border border-cyan-200 dark:border-cyan-800/50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-extrabold uppercase text-cyan-700 dark:text-cyan-400">Cue Card • 1p Chuẩn bị + 2p Nói</span>
+              <button type="button" onclick="IELTS_CORE.speak('${activeQuestionText.replace(/'/g, "\\'")}', 0.9)" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline">
+                <i class="fa-solid fa-volume-high mr-1"></i>Nghe đề
+              </button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm font-bold leading-relaxed text-slate-900 dark:text-white">${t.part2.cue}</pre>
+            <div class="pt-2 border-t border-cyan-200/70 dark:border-cyan-800/40 text-xs text-slate-600 dark:text-slate-300">
+              <strong class="text-indigo-600 dark:text-indigo-400">Gợi ý ghi chú 1 phút (4 từ khóa):</strong> ${t.part2.notes}
+            </div>
+          </div>`;
+      } else {
+        activeQuestionText = t.part3[0];
+        qBox.innerHTML = t.part3.map((q, idx) => `
+          <div onclick="setActiveQuestion('${q.replace(/'/g, "\\'")}')" class="cursor-pointer p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 hover:border-amber-500 border border-amber-200/80 dark:border-amber-800/40 flex items-start justify-between gap-2.5 transition">
+            <p class="text-xs sm:text-sm font-bold leading-relaxed"><span class="font-mono text-amber-600 dark:text-amber-400 mr-1.5">P3.${idx + 1}:</span>${q}</p>
+            <button type="button" onclick="event.stopPropagation(); IELTS_CORE.speak('${q.replace(/'/g, "\\'")}', 0.9)" class="shrink-0 w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center" title="Nghe giám khảo hỏi">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>`).join("");
+      }
+
+      document.getElementById("sp-active-question-banner").innerText = activeQuestionText;
+
+      // Sample Answer & Shadowing Player
+      const sampleHtml = part === "part2" ? t.samplePart2 : t.samplePart1;
+      const plainSample = sampleHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      document.getElementById("sp-sample-body").innerHTML = `
+        <p>${sampleHtml}</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="IELTS_CORE.speak('${plainSample.replace(/'/g, "\\'")}', 0.85)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1.5">
+            <i class="fa-solid fa-volume-high"></i><span>Nghe mẫu Shadowing (0.85x)</span>
+          </button>
+          <button type="button" onclick="IELTS_CORE.speak('${plainSample.replace(/'/g, "\\'")}', 1.0)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 font-bold text-[11px]">
+            1.00x (Tự nhiên)
+          </button>
+        </div>`;
+
+      // Vocab Chips
+      document.getElementById("sp-vocab-chips").innerHTML = (t.vocab || []).map(v => `
+        <button type="button" onclick="saveAndSpeakSpVocab('${v.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 font-mono text-[11px] font-semibold transition">
+          <i class="fa-solid fa-volume-low mr-1 text-[10px]"></i>${v}
+        </button>`).join("");
+
+      document.getElementById("speaking-report-panel").classList.add("hidden");
+    }
+
+    function setActiveQuestion(qText) {
+      activeQuestionText = qText;
+      document.getElementById("sp-active-question-banner").innerText = qText;
+      IELTS_CORE.speak(qText, 0.9);
+    }
+
+    function saveAndSpeakSpVocab(phrase) {
+      IELTS_CORE.speak(phrase, 0.9);
+      const t = getActiveTopic();
+      IELTS_CORE.addVocabToSrs({
+        day: 60,
+        word: phrase,
+        ipa: "/speaking/",
+        pos: "colloc",
+        meaning: `Cụm từ Speaking (${t ? t.title : "IELTS"})`,
+        collocation: phrase,
+        example: ""
+      });
+      IELTS_CORE.showToast(`Đã phát âm & lưu "${phrase}" sang kho SRS!`, "success");
+    }
+
+    // =========================================================================
+    // 4. SPEAKING COUNTDOWN STOPWATCH & WEB SPEECH API RECORDER
+    // =========================================================================
+    function startSpeakingCountdown(seconds, label) {
+      clearInterval(spTimerInterval);
+      spTimerSec = seconds;
+      document.getElementById("sp-timer-mode-label").innerText = label;
+      renderSpClock();
+
+      spTimerInterval = setInterval(() => {
+        if (spTimerSec > 0) {
+          spTimerSec--;
+          renderSpClock();
+        } else {
+          clearInterval(spTimerInterval);
+          IELTS_CORE.showToast(`Hết thời gian: ${label}!`, "info");
+        }
+      }, 1000);
+    }
+
+    function stopSpeakingCountdown() {
+      clearInterval(spTimerInterval);
+      document.getElementById("sp-timer-mode-label").innerText = "Đã dừng";
+    }
+
+    function renderSpClock() {
+      const el = document.getElementById("sp-timer-clock");
+      if (!el) return;
+      const m = String(Math.floor(spTimerSec / 60)).padStart(2, "0");
+      const s = String(spTimerSec % 60).padStart(2, "0");
+      el.innerText = `${m}:${s}`;
+      el.className = spTimerSec <= 10
+        ? "font-mono font-extrabold text-sm text-rose-600 animate-pulse"
+        : "font-mono font-extrabold text-sm text-indigo-600 dark:text-indigo-400";
+    }
+
+    function toggleVoiceRecording() {
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        return IELTS_CORE.showToast("Trình duyệt chưa hỗ trợ nhận diện giọng nói trực tiếp. Bạn hãy gõ câu trả lời vào khung bên dưới nhé!", "error");
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = (IELTS_CORE.getState().accent || "en-GB");
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      const btn = document.getElementById("btn-mic-toggle");
+      const badge = document.getElementById("mic-live-badge");
+      const box = document.getElementById("speaking-transcript");
+      const initialText = box.value ? box.value.trim() + " " : "";
+      let finalChunk = "";
+
+      recognition.onstart = () => {
+        isRecording = true;
+        recordStartTime = Date.now();
+        btn.className = "px-4 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-md flex items-center gap-2 transition";
+        btn.innerHTML = `<i class="fa-solid fa-stop text-rose-500"></i><span>Dừng thu âm</span>`;
+        badge.classList.remove("hidden");
+      };
+
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalChunk += transcript + " ";
+          } else {
+            interim += transcript;
+          }
+        }
+        box.value = (initialText + finalChunk + interim).trim();
+        updateTranscriptStats();
+      };
+
+      recognition.onerror = (event) => {
+        IELTS_CORE.showToast(`Lỗi micro (${event.error}). Kiểm tra quyền micro của trình duyệt hoặc gõ tay vào ô bên dưới.`, "error");
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        btn.className = "px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs shadow-md flex items-center gap-2 transition";
+        btn.innerHTML = `<i class="fa-solid fa-microphone"></i><span>Bấm để Thu âm Giọng nói</span>`;
+        badge.classList.add("hidden");
+        updateTranscriptStats();
+      };
+
+      recognition.start();
+    }
+
+    function updateTranscriptStats() {
+      const txt = document.getElementById("speaking-transcript").value.trim();
+      const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById("sp-word-count").innerText = `${words} từ`;
+
+      if (recordStartTime > 0 && words > 5) {
+        const elapsedMin = Math.max(0.15, (Date.now() - recordStartTime) / 60000);
+        const wpm = Math.round(words / elapsedMin);
+        if (wpm >= 50 && wpm <= 240) {
+          document.getElementById("sp-wpm-badge").innerText = `${wpm} WPM`;
+        }
+      }
+    }
+
+    function insertSpStarter(snippet) {
+      const box = document.getElementById("speaking-transcript");
+      box.value = (box.value ? box.value.trim() + " " : "") + snippet;
+      box.focus();
+      updateTranscriptStats();
+    }
+
+    function clearSpeakingBox() {
+      document.getElementById("speaking-transcript").value = "";
+      recordStartTime = 0;
+      document.getElementById("sp-word-count").innerText = "0 từ";
+      document.getElementById("sp-wpm-badge").innerText = "— WPM";
+    }
+
+    // =========================================================================
+    // 5. AI SPEAKING EXAMINER GRADING ENGINE (4 OFFICIAL CRITERIA + SHADOWING)
+    // =========================================================================
+    async function gradeSpeakingWithAi() {
+      if (isRecording && recognition) recognition.stop();
+
+      const t = getActiveTopic();
+      const transcript = document.getElementById("speaking-transcript").value.trim();
+      const words = transcript ? transcript.split(/\s+/).filter(Boolean).length : 0;
+
+      if (words < 15) {
+        return IELTS_CORE.showToast("Câu trả lời quá ngắn (< 15 từ). Hãy nói hoặc viết đủ 3 bước A-R-E trước khi chấm!", "error");
+      }
+
+      const btn = document.getElementById("btn-grade-speaking");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Giám khảo AI đang chấm 4 tiêu chí...</span>`;
+
+      const prompt = `Bạn là Giám khảo chấm thi IELTS Speaking chính thức, nghiêm khắc và khách quan.
+Đánh giá phần trả lời ${activePart.toUpperCase()} sau đây của thí sinh (tư duy Ban A, mục tiêu Band 6.5):
+
+CHỦ ĐỀ: "${t.title}"
+CÂU HỎI GIÁM KHẢO: "${activeQuestionText}"
+BẢN GHI LỜI NÓI CỦA THÍ SINH (${words} từ):
+"""
+${transcript}
+"""
+
+YÊU CẦU CHẤM ĐIỂM CHUẨN IELTS SPEAKING:
+1. Chấm điểm 4 tiêu chí theo thang 0.5 (4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5):
+   - Fluency & Coherence (FC): Đánh giá độ trôi chảy, mạch lạc (có đủ Answer - Reason - Example chưa, có bị lặp từ hay cụt ý không).
+   - Lexical Resource (LR): Đánh giá độ tự nhiên của Collocation, Phrasal Verbs, tránh lặp từ đơn giản.
+   - Grammatical Range & Accuracy (GRA): Đánh giá độ chính xác thì (quá khứ/hiện tại), câu phức (because, although, which, if).
+   - Pronunciation & Naturalness (Pronunciation): Dựa trên cấu trúc nhịp điệu câu nói, chỉ ra những từ đa âm tiết dễ phát âm sai trọng âm và chỗ cần nối âm.
+2. Điểm Overall = Trung bình 4 tiêu chí làm tròn tới 0.5 gần nhất.
+3. Sửa 2–4 lỗi diễn đạt/ngữ pháp trong bài nói.
+4. Viết lại toàn bộ câu trả lời của thí sinh thành phiên bản tự nhiên chuẩn **Band 7.0** (giữ nguyên ý gốc của thí sinh nhưng nâng cấp từ vựng và cấu trúc A-R-E) để thí sinh bật loa nghe và đọc đuổi theo (Shadowing).
+5. Liệt kê 3 từ đa âm tiết trong bài kèm trọng âm viết HOA (VD: tech-NO-lo-gy) để luyện phát âm.
+
+TRẢ VỀ DUY NHẤT 1 OBJECT JSON THUẦN TÚY THEO CẤU TRÚC:
+{
+  "overallBand": 6.0,
+  "criteria": {
+    "fc": { "name": "Fluency & Coherence (FC)", "score": 6.0, "commentVi": "Nhận xét tiếng Việt" },
+    "lr": { "name": "Lexical Resource (LR)", "score": 6.0, "commentVi": "Nhận xét tiếng Việt" },
+    "gra": { "name": "Grammatical Range & Accuracy (GRA)", "score": 6.0, "commentVi": "Nhận xét tiếng Việt" },
+    "pr": { "name": "Pronunciation & Rhythm", "score": 6.0, "commentVi": "Nhận xét tiếng Việt" }
+  },
+  "fixes": [
+    { "original": "cụm/câu gốc của thí sinh", "improved": "cách nói tự nhiên chuẩn bản xứ", "reasonVi": "giải thích ngắn gọn" }
+  ],
+  "band7ModelAnswer": "Phiên bản câu trả lời hoàn chỉnh chuẩn Band 7.0 giữ đúng ý thí sinh để luyện Shadowing",
+  "stressWords": [
+    { "word": "từ gốc", "stress": "trọng âm viết HOA (VD: sus-TAIN-a-ble)", "ipa": "/ipa/" }
+  ]
+}`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là Giám khảo IELTS Speaking chính thức. Chỉ trả về đúng 1 JSON object hợp lệ duy nhất."
+      });
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-gavel"></i><span>Chấm điểm Speaking 4 Tiêu chí &amp; Nâng cấp Band 7.0</span>`;
+
+      if (!res.ok || !res.json || res.json.overallBand === undefined) {
+        return IELTS_CORE.showToast(res.text || "Không nhận được kết quả chấm. Kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      const report = res.json;
+      const band = parseFloat(report.overallBand) || 5.5;
+      const passedAim = band >= 6.0;
+
+      // Save to speakingHistory
+      const st = IELTS_CORE.getState();
+      st.speakingHistory = st.speakingHistory || [];
+      st.speakingHistory.unshift({
+        id: "sp_" + Date.now(),
+        date: IELTS_CORE.getTodayStr(),
+        topicId: t.id,
+        topic: t.title,
+        part: activePart.toUpperCase(),
+        question: activeQuestionText,
+        transcript: transcript,
+        band: band,
+        report: report
+      });
+      if (st.speakingHistory.length > 40) st.speakingHistory = st.speakingHistory.slice(0, 40);
+      IELTS_CORE.saveState();
+
+      renderSpeakingReport(report, passedAim);
+      renderTopicPills();
+
+      if (passedAim) {
+        IELTS_CORE.markShiftKpiPassed(4, `Đạt Band ${band.toFixed(1)} Speaking (${t.title})! Hoàn thành trọn vẹn KPI Ca 4 hôm nay.`);
+      } else {
+        IELTS_CORE.showToast(`Kết quả: Band ${band.toFixed(1)} (Cần ≥ 6.0 để đạt Aim). Hãy nghe bản mẫu Band 7.0 bên dưới và nói lại nhé!`, "info");
+      }
+      updateCa4SpeakingStats();
+    }
+
+    function renderSpeakingReport(r, passedAim) {
+      const panel = document.getElementById("speaking-report-panel");
+      panel.classList.remove("hidden");
+      const band = parseFloat(r.overallBand) || 0;
+      const c = r.criteria || {};
+      const critArr = [c.fc, c.lr, c.gra, c.pr].filter(Boolean);
+      const modelTxt = String(r.band7ModelAnswer || "");
+
+      panel.className = passedAim
+        ? "bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/60 p-4 sm:p-6 shadow-md space-y-5"
+        : "bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-500/60 p-4 sm:p-6 shadow-md space-y-5";
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl ${passedAim ? 'bg-emerald-600' : 'bg-amber-500'} text-white flex flex-col items-center justify-center shadow-lg">
+              <span class="text-[9px] font-mono uppercase opacity-80">Band</span>
+              <span class="font-mono font-extrabold text-xl leading-none">${band.toFixed(1)}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono font-extrabold uppercase ${passedAim ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                ${passedAim ? '✓ ĐẠT AIM CA 4 (≥ BAND 6.0 SPEAKING)' : 'CHƯA ĐẠT AIM (CẦN ≥ BAND 6.0)'}
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold">Phiếu Chấm IELTS Speaking 4 Tiêu Chí</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${critArr.map(item => `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-slate-900 dark:text-white">${item.name}</span>
+                <span class="font-mono font-extrabold text-xs px-2 py-0.5 rounded-lg ${item.score >= 6.0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">${Number(item.score).toFixed(1)}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${item.commentVi}</p>
+            </div>`).join("")}
+        </div>
+
+        ${Array.isArray(r.fixes) && r.fixes.length ? `
+          <div class="space-y-2">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Sửa Diễn Đạt Tự Nhiên Như Người Bản Xứ
+            </h4>
+            <div class="space-y-2">
+              ${r.fixes.map(f => `
+                <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 text-xs space-y-1">
+                  <p class="text-rose-700 dark:text-rose-300 line-through">${f.original}</p>
+                  <p class="text-emerald-700 dark:text-emerald-300 font-bold">&rarr; ${f.improved}</p>
+                  <p class="text-slate-600 dark:text-slate-300">${f.reasonVi}</p>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        ${modelTxt ? `
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/40 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+                <i class="fa-solid fa-headphones mr-1"></i>Bản Nâng Cấp Chuẩn Band 7.0 (Bấm nghe &amp; Shadowing)
+              </span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="IELTS_CORE.speak('${modelTxt.replace(/'/g, "\\'")}', 0.85)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">
+                  <i class="fa-solid fa-play mr-1"></i>0.85x
+                </button>
+                <button type="button" onclick="IELTS_CORE.speak('${modelTxt.replace(/'/g, "\\'")}', 1.0)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 text-[11px] font-bold">
+                  1.00x
+                </button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100">${modelTxt}</p>
+          </div>` : ""}
+
+        ${Array.isArray(r.stressWords) && r.stressWords.length ? `
+          <div class="space-y-2">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <i class="fa-solid fa-volume-high mr-1"></i>Từ Đa Âm Tiết Cần Luyện Trọng Âm (Chạm để nghe)
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              ${r.stressWords.map(sw => `
+                <button type="button" onclick="IELTS_CORE.speak('${String(sw.word || "").replace(/'/g, "\\'")}', 0.8)" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-xs font-mono">
+                  <strong class="text-indigo-700 dark:text-indigo-300">${sw.stress || sw.word}</strong> <span class="text-slate-400">${sw.ipa || ""}</span>
+                </button>`).join("")}
+            </div>
+          </div>` : ""}`;
+
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // 6. AI GENERATE NEW SPEAKING TOPIC & HISTORY MODAL
+    // =========================================================================
+    async function aiGenerateSpeakingTopic() {
+      const btn = document.getElementById("btn-ai-gen-topic");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang tạo chủ đề...</span>`;
+
+      const all = getAllTopics();
+      const nextNum = all.length + 1;
+      const newId = `sp_ai_${Date.now()}`;
+
+      const prompt = `Tạo 1 bộ đề IELTS Speaking hoàn chỉnh (Part 1, Part 2 Cue Card, Part 3 + Bài mẫu Band 6.5 theo công thức A-R-E) về một chủ đề thực tế hay ra thi (như Science, Books, Architecture, Music, Wildlife, History, Shopping).
+Trả về DUY NHẤT 1 JSON object thuần túy:
+{
+  "id": "${newId}",
+  "source": "AI Speaking • Forecast 2026",
+  "title": "${nextNum}. Tên chủ đề tiếng Anh",
+  "part1": ["Câu hỏi Part 1 số 1?", "Câu hỏi Part 1 số 2?", "Câu hỏi Part 1 số 3?"],
+  "part2": {
+    "cue": "Describe ... You should say:\\n• Gạch đầu dòng 1\\n• Gạch đầu dòng 2\\n• Gạch đầu dòng 3\\n• And explain ...",
+    "notes": "Gợi ý 4 từ khóa ngắn gọn"
+  },
+  "part3": ["Câu hỏi Part 3 số 1?", "Câu hỏi Part 3 số 2?", "Câu hỏi Part 3 số 3?"],
+  "samplePart1": "<strong>A:</strong> ...<br><strong>R:</strong> ...<br><strong>E:</strong> ...",
+  "samplePart2": "Đoạn văn mẫu Part 2 khoảng 120 từ chuẩn Band 6.5-7.0",
+  "vocab": ["collocation 1", "collocation 2", "collocation 3", "collocation 4", "collocation 5"]
+}`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia biên soạn đề IELTS Speaking. Chỉ trả về đúng 1 object JSON thuần túy."
+      });
+
+      if (res.ok && res.json && Array.isArray(res.json.part1)) {
+        const st = IELTS_CORE.getState();
+        st.customPacks.speaking = st.customPacks.speaking || [];
+        st.customPacks.speaking.push(res.json);
+        IELTS_CORE.saveState();
+        selectTopic(newId);
+        IELTS_CORE.showToast(`AI đã tạo xong Chủ đề Speaking ${nextNum}!`, "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được chủ đề mới. Kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Tạo chủ đề mới</span>`;
+    }
+
+    function toggleSpeakingHistoryModal(open) {
+      const modal = document.getElementById("sp-history-modal");
+      if (!open) return modal.classList.add("hidden");
+      const hist = IELTS_CORE.getState().speakingHistory || [];
+      const body = document.getElementById("sp-history-body");
+
+      if (!hist.length) {
+        body.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-slate-500">Chưa có bài nói nào được chấm. Hãy bật micro và luyện nói ngay nhé!</div>`;
+      } else {
+        body.innerHTML = hist.map((item, idx) => `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600">${item.part}</span>
+                <span class="font-mono text-[11px] text-slate-400 ml-1.5">${item.date}</span>
+              </div>
+              <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg ${item.band >= 6.0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">Band ${Number(item.band).toFixed(1)}</span>
+            </div>
+            <h4 class="font-bold text-xs sm:text-sm">${item.topic}</h4>
+            <p class="text-xs text-slate-500 italic line-clamp-2">"${item.transcript}"</p>
+            <button onclick="loadSpeakingHistoryEntry(${idx})" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Xem lại phiếu chấm &amp; bản mẫu</button>
+          </div>`).join("");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function loadSpeakingHistoryEntry(idx) {
+      const item = (IELTS_CORE.getState().speakingHistory || [])[idx];
+      if (!item) return;
+      toggleSpeakingHistoryModal(false);
+      if (item.topicId && getAllTopics().some(t => t.id === item.topicId)) {
+        selectTopic(item.topicId);
+      }
+      document.getElementById("speaking-transcript").value = item.transcript || "";
+      updateTranscriptStats();
+      if (item.report) {
+        renderSpeakingReport(item.report, item.band >= 6.0);
+      }
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "6. Phòng Luyện Nói (Speaking Studio)",
+        shiftId: 4,
+        activePage: "speaking.html"
+      });
+
+      // Cổng khóa tuần tự: Kiểm tra Ca 1, Ca 2, Ca 3 đã hoàn thành hôm nay chưa
+      IELTS_CORE.enforceShiftGate(4);
+
+      updateCa4SpeakingStats();
+      selectTopic("sp1");
+
+      IELTS_CORE.startActiveTracker(4, (summary) => {
+        updateCa4SpeakingStats(summary);
+      });
+    });
+  </script>
+</body>
+</html>
