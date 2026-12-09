@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS 6.5 Command Hub — Ban A Edition (v3 Modular)</title>
+  <title>IELTS 6.5 Command Hub — Ban A Edition (v3.1 Modular)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
               Mục tiêu hôm nay: 120 phút thực học
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1" id="hub-subline">
-              Hoàn thành tuần tự 4 Ca từ Từ vựng &rarr; Ngữ pháp/Đọc &rarr; Nghe &rarr; Viết/Nói. Rời tab hoặc đứng yên quá 60s đồng hồ tự dừng.
+              Hoàn thành tuần tự 4 Ca từ Từ vựng & Phrasal → Ngữ pháp/Đọc → Nghe → Viết/Nói. Rời tab hoặc đứng yên quá 60s đồng hồ tự dừng.
             </p>
           </div>
 
@@ -88,8 +88,8 @@
             <span id="hub-next-shift-tag" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/40 text-white">CA 1</span>
           </div>
           <div>
-            <h3 id="hub-next-title" class="text-base sm:text-lg font-extrabold text-white">Ca 1: Từ vựng SRS (20 phút)</h3>
-            <p id="hub-next-desc" class="text-xs text-slate-200 mt-1 leading-relaxed">Xử lý 100% thẻ SRS đến hạn + Cloze Test ≥ 80%</p>
+            <h3 id="hub-next-title" class="text-base sm:text-lg font-extrabold text-white">Ca 1: Từ vựng SRS & Phrasal (20 phút)</h3>
+            <p id="hub-next-desc" class="text-xs text-slate-200 mt-1 leading-relaxed">Xử lý 100% thẻ SRS đến hạn + Cloze Test ≥ 80% (hoặc Phrasal Verbs ≥ 8/10)</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 pt-1">
             <a id="hub-next-btn" href="vocab.html" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg transition flex items-center justify-center gap-2">
@@ -109,7 +109,7 @@
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Pipeline Khóa Tuần Tự (Ca 1 &rarr; Ca 4)</span>
+          <span class="text-[11px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Pipeline Khóa Tuần Tự (Ca 1 → Ca 4)</span>
           <h2 class="text-base sm:text-lg font-extrabold">4 Ca Thực Chiến Hôm Nay (Tổng 120 Phút)</h2>
         </div>
         <div class="flex items-center gap-2">
@@ -122,13 +122,13 @@
       <div id="hub-shifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
-    <!-- ==================== 3. THỐNG KÊ 6 KỸ NĂNG & LỊCH SỬ KỶ LUẬT 7 NGÀY ==================== -->
+    <!-- ==================== 3. THỐNG KÊ 7 MODULE & LỊCH SỬ KỶ LUẬT 7 NGÀY ==================== -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- 6 Skill Modules -->
+      <!-- 7 Skill Modules -->
       <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400">6 Web App Chuyên Biệt</span>
+            <span class="text-[11px] font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400">7 Web App Chuyên Biệt</span>
             <h2 class="text-base sm:text-lg font-extrabold">Chỉ số Tiến độ Từng Kỹ năng</h2>
           </div>
           <button onclick="IELTS_CORE.openSettingsModal()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
@@ -157,7 +157,7 @@
         </div>
 
         <!-- Quick Ban A Strategy Card -->
-        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm group">
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm group" open>
           <summary class="cursor-pointer font-extrabold text-sm flex items-center justify-between select-none">
             <span class="flex items-center gap-2">
               <i class="fa-solid fa-atom text-indigo-500"></i>Phương pháp Ban A (Tóm tắt)
@@ -165,11 +165,11 @@
             <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
           </summary>
           <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            <p><strong class="text-indigo-600 dark:text-indigo-400 font-mono">1. Ngữ pháp:</strong> Giải câu như phương trình đại số <code>S + V + O + M</code>. Đạt &ge; 8/10 mới mở bài tiếp.</p>
-            <p><strong class="text-cyan-600 dark:text-cyan-400 font-mono">2. Reading:</strong> Đối chiếu mệnh đề logic Bool: <code>FALSE</code> (phủ định A &ne; B) vs <code>NOT GIVEN</code> (không giao nhau A &cap; B = &empty;).</p>
-            <p><strong class="text-amber-600 dark:text-amber-400 font-mono">3. Listening:</strong> Giải mã vật lý sóng âm (nối âm, nuốt âm, dạng yếu) qua Dictation đạt &ge; 85%.</p>
-            <p><strong class="text-emerald-600 dark:text-emerald-400 font-mono">4. Writing:</strong> Lắp ghép module chuẩn hóa — Task 1 khung 4 đoạn, Task 2 khung PEEL 4 câu/đoạn.</p>
-            <p><strong class="text-rose-600 dark:text-rose-400 font-mono">5. Speaking:</strong> Công thức phản xạ 3 bước <code>A-R-E</code> (Answer &rarr; Reason &rarr; Example).</p>
+            <p><strong class="text-purple-600 dark:text-purple-400 font-mono">1. Phrasal Verbs:</strong> Giải mã 8 Vector tiểu từ (UP/DOWN/OUT...) & phân biệt Tách/Không tách + Paraphrase.</p>
+            <p><strong class="text-indigo-600 dark:text-indigo-400 font-mono">2. Ngữ pháp:</strong> Giải câu như phương trình đại số <code>S + V + O + M</code>. Đạt ≥ 8/10 mới mở bài tiếp.</p>
+            <p><strong class="text-cyan-600 dark:text-cyan-400 font-mono">3. Reading:</strong> Đối chiếu mệnh đề logic Bool: <code>FALSE</code> (phủ định A ≠ B) vs <code>NOT GIVEN</code> (A ∩ B = ∅).</p>
+            <p><strong class="text-amber-600 dark:text-amber-400 font-mono">4. Listening:</strong> Giải mã vật lý sóng âm (nối âm, nuốt âm, dạng yếu) qua Dictation đạt ≥ 85%.</p>
+            <p><strong class="text-emerald-600 dark:text-emerald-400 font-mono">5. Writing & Speaking:</strong> Khung 4 đoạn / PEEL & phản xạ <code>A-R-E</code> (Answer → Reason → Example).</p>
           </div>
         </details>
       </div>
@@ -180,7 +180,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="text-xs font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Lộ trình 36 Tuần (6–9 Tháng • 14 giờ/tuần)</span>
-          <h2 class="text-lg sm:text-xl font-extrabold">Bản đồ Chinh phục IELTS 6.5 Overall (Đồng bộ 21 sách NotebookLM)</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold">Bản đồ Chinh phục IELTS 6.5 Overall (Đồng bộ 22 sách NotebookLM + 180 Phrasal Verbs)</h2>
         </div>
         <div class="flex items-center gap-3 bg-slate-100 dark:bg-slate-850 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800">
           <div>
@@ -219,7 +219,7 @@
         <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
         <div>
           <h3 class="font-bold text-sm">Gia Sư AI — Điều Phối Ban A</h3>
-          <p class="text-[11px] text-emerald-100">Phân tích điểm yếu &amp; lập kế hoạch cày bù</p>
+          <p class="text-[11px] text-emerald-100">Phân tích điểm yếu & lập kế hoạch cày bù</p>
         </div>
       </div>
       <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -235,13 +235,13 @@
       <div class="flex gap-2.5">
         <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
         <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
-          Chào bạn! Mình là Gia sư AI của hệ thống <strong>IELTS 6.5 Command Hub</strong>. Hãy bấm nút <strong>Chẩn đoán tiến độ</strong> để mình đọc điểm thực tế từ 6 web con và chỉ ra kỹ năng bạn cần cày bù ngay hôm nay!
+          Chào bạn! Mình là Gia sư AI của hệ thống <strong>IELTS 6.5 Command Hub</strong>. Hãy bấm nút <strong>Chẩn đoán tiến độ</strong> để mình đọc điểm thực tế từ 7 web con (bao gồm cả 180 Phrasal Verbs & kho từ vựng mở rộng) và chỉ ra kỹ năng bạn cần cày bù ngay hôm nay!
         </div>
       </div>
     </div>
 
     <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
-      <input type="text" id="ai-input" placeholder="Hỏi về lộ trình, ngữ pháp, chiến lược..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <input type="text" id="ai-input" placeholder="Hỏi về lộ trình, phrasal verbs, ngữ pháp..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
       <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
         <i class="fa-solid fa-paper-plane"></i>
       </button>
@@ -252,69 +252,394 @@
   <script src="./core.js"></script>
   <script>
     // =========================================================================
-    // 1. DỮ LIỆU LỘ TRÌNH 36 TUẦN (4 GIAI ĐOẠN — 6 ĐẾN 9 THÁNG)
+    // 1. DỮ LIỆU LỘ TRÌNH 36 TUẦN (ĐỒNG BỘ 180 PHRASAL VERBS & GÓI TỪ VỰNG MỚI)
     // =========================================================================
     const PHASES_4 = [
-      { id: 1, name: "GĐ 1: Khóa gốc Nền tảng", range: "Tuần 1 – 8 (Tháng 1–2)", band: "4.5 → 5.5", desc: "18 Ngữ pháp + 300–600 Từ SRS + 45 bài Dictation + Complete IELTS U1–5" },
-      { id: 2, name: "GĐ 2: Tăng tốc Đọc & Nghe", range: "Tuần 9 – 16 (Tháng 3–4)", band: "5.5 → 6.0", desc: "Complete IELTS U6–8 + Collins Reading & Collins Listening (Aim 26–28/40)" },
-      { id: 3, name: "GĐ 3: Chuẩn hóa Viết & Nói", range: "Tuần 17 – 24 (Tháng 5–6)", band: "6.0 → 6.5", desc: "IELTS Advantage Writing + Simon Ideas + Collins Speaking A-R-E (Aim 6.0)" },
-      { id: 4, name: "GĐ 4: Giải đề Cambridge 15–20", range: "Tuần 25 – 36 (Tháng 7–9)", band: "6.5 – 7.0+", desc: "Thực chiến bấm giờ Full Test Cam 15–20 (kéo L/R 7.0–7.5 gánh W/S 6.0+)" }
+      { id: 1, name: "GĐ 1: Khóa gốc Nền tảng", range: "Tuần 1 – 8 (Tháng 1–2)", band: "4.5 → 5.5", desc: "18 Ngữ pháp + 100 Phrasal gốc (pv1–pv10) + 300 Từ SRS + 45 Dictation + Complete IELTS U1–5" },
+      { id: 2, name: "GĐ 2: Tăng tốc Đọc, Nghe & Phrasal Nâng cao", range: "Tuần 9 – 16 (Tháng 3–4)", band: "5.5 → 6.0", desc: "80 Phrasal nâng cao (pv11–pv18) + Từ vựng Cam/Collins (Day 61–150) + Collins Reading & Listening" },
+      { id: 3, name: "GĐ 3: Chuẩn hóa Viết & Nói", range: "Tuần 17 – 24 (Tháng 5–6)", band: "6.0 → 6.5", desc: "IELTS Advantage Writing + Simon Ideas + Collins Speaking A-R-E + Paraphrase Phrasal Verbs (Aim 6.0)" },
+      { id: 4, name: "GĐ 4: Giải đề Cambridge & Official Guide", range: "Tuần 25 – 36 (Tháng 7–9)", band: "6.5 – 7.0+", desc: "Thực chiến bấm giờ Full Test Official Guide & Cam 20 (kéo L/R 7.0–7.5 gánh W/S 6.0+)" }
     ];
 
     const ROADMAP_36_WEEKS = [
-      // GĐ 1: Tuần 1 - 8
-      { w: 1, phase: 1, title: "Cấu trúc S-V-O, 6 Thì cốt lõi, Hòa hợp S-V & Nghe Số/Đánh vần", ref: "Grammar CĐ 1–3 • Vocab Ngày 1–7 • Dictation Bài 1–7", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 1, 2, 3 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 1–7 (≥ 25 từ trong SRS)", "Hoàn thành Dictation Bài 1–7 đạt ≥ 85% (Tự động tick)"] },
-      { w: 2, phase: 1, title: "Bị động, V-ing/To-V, Modal Verbs, So sánh & Âm cuối/Nối âm", ref: "Grammar CĐ 4–7 • Vocab Ngày 8–14 • Dictation Bài 8–15", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 4, 5, 6, 7 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 8–14 — Xu hướng Task 1 (≥ 55 từ)", "Hoàn thành Dictation Bài 8–15 đạt ≥ 85% (Tự động tick)"] },
-      { w: 3, phase: 1, title: "MĐ Quan hệ, Điều kiện, Liên từ, Mạo từ & Dạng yếu (Weak Forms)", ref: "Grammar CĐ 8–12 • Vocab Ngày 15–22 • Dictation Bài 16–23", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 8, 9, 10, 11, 12 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 15–22 — Giáo dục, Môi trường, Tech (≥ 90 từ)", "Hoàn thành Dictation Bài 16–23 đạt ≥ 85% (Tự động tick)"] },
-      { w: 4, phase: 1, title: "Đảo ngữ, Subjunctive, Used to, Participles & Phrasal Verbs", ref: "Grammar CĐ 13–18 • Vocab Ngày 23–30 • Dictation Bài 24–30", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 13–18 (Tự động tick)", "Hoàn thành 150 từ Tháng 1 (Ngày 23–30) & Trộn đề Ngữ pháp ≥ 8/10", "Hoàn thành Dictation Bài 24–30 đạt ≥ 85% (Tự động tick)"] },
-      { w: 5, phase: 1, title: "Complete IELTS U1: Culture Shock, Scanning & Listening Sec 1", ref: "Reading Lab Bài 1 • Vocab Ngày 31–37 • Dictation Bài 31–34", tasks: ["Hoàn thành Reading Lab Bài 1 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 31–37 (Văn hóa & Du học)", "Hoàn thành Dictation Bài 31–34 (Section 1) + 2 chủ đề Speaking A-R-E"] },
-      { w: 6, phase: 1, title: "Complete IELTS U2: Organic Food, Matching & Listening Sec 2", ref: "Reading Lab Bài 2 • Vocab Ngày 38–45 • Dictation Bài 35–38", tasks: ["Hoàn thành Reading Lab Bài 2 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 38–45 (Sức khỏe & Nông nghiệp)", "Hoàn thành Dictation Bài 35–38 (Section 2) + 2 chủ đề Speaking A-R-E"] },
-      { w: 7, phase: 1, title: "Complete IELTS U3–4: Language, Web & Academic Listening Sec 3", ref: "Reading Lab Bài 3–4 • Vocab Ngày 46–52 • Dictation Bài 39–42", tasks: ["Hoàn thành Reading Lab Bài 3 & Bài 4 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 46–52 (Ngôn ngữ & Truyền thông)", "Hoàn thành Dictation Bài 39–42 (Section 3) + 2 bài Trộn đề Ngữ pháp"] },
-      { w: 8, phase: 1, title: "Chốt GĐ 1: Solar Energy, Family Structure & Kiểm tra 5.5", ref: "Reading Lab Bài 5–6 • Vocab Ngày 53–60 • Dictation Bài 43–45", tasks: ["Hoàn thành Reading Lab Bài 5 & Bài 6 đạt ≥ 75% (Tự động tick)", "Tổng kết 300 từ SRS 60 ngày & Dictation Bài 43–45 (Section 4)", "Thi thử Mini-Test L/R (Mục tiêu đạt 20–22/40 câu ≈ 5.5)"] },
+      // GĐ 1: Tuần 1 - 8 (Tích hợp pv1 -> pv10)
+      {
+        w: 1, phase: 1,
+        title: "Cấu trúc S-V-O, 6 Thì cốt lõi, Vector UP/DOWN & Nghe Số/Đánh vần",
+        ref: "Grammar CĐ 1–3 • Vocab Ngày 1–7 • Phrasal pv1–pv2 • Dictation Bài 1–7",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 1, 2, 3 (Tự động tick)",
+          "Học & ôn SRS Từ vựng Ngày 1–7 (≥ 25 từ) + Đạt ≥ 8/10 Phrasal pv1–pv2 (Tự động tick)",
+          "Hoàn thành Dictation Bài 1–7 đạt ≥ 85% (Tự động tick)"
+        ]
+      },
+      {
+        w: 2, phase: 1,
+        title: "Bị động, V-ing/To-V, Modal Verbs, Vector OUT/OFF & Âm cuối/Nối âm",
+        ref: "Grammar CĐ 4–7 • Vocab Ngày 8–14 • Phrasal pv3–pv4 • Dictation Bài 8–15",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 4, 5, 6, 7 (Tự động tick)",
+          "Học SRS Ngày 8–14 (≥ 55 từ) + Đạt ≥ 8/10 Phrasal pv3–pv4 (Tự động tick)",
+          "Hoàn thành Dictation Bài 8–15 đạt ≥ 85% (Tự động tick)"
+        ]
+      },
+      {
+        w: 3, phase: 1,
+        title: "MĐ Quan hệ, Điều kiện, Liên từ, Vector ON/IN/INTO & Dạng yếu",
+        ref: "Grammar CĐ 8–12 • Vocab Ngày 15–22 • Phrasal pv5–pv6 • Dictation Bài 16–23",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 8, 9, 10, 11, 12 (Tự động tick)",
+          "Học SRS Ngày 15–22 (≥ 90 từ) + Đạt ≥ 8/10 Phrasal pv5–pv6 (Tự động tick)",
+          "Hoàn thành Dictation Bài 16–23 đạt ≥ 85% (Tự động tick)"
+        ]
+      },
+      {
+        w: 4, phase: 1,
+        title: "Đảo ngữ, Subjunctive, Participles & Vector OVER/THROUGH/BACK/AWAY",
+        ref: "Grammar CĐ 13–18 • Vocab Ngày 23–30 • Phrasal pv7–pv8 • Dictation Bài 24–30",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 13–18 (Tự động tick)",
+          "Hoàn thành 150 từ Tháng 1 (≥ 140 SRS) + Đạt ≥ 8/10 Phrasal pv7–pv8 (Tự động tick)",
+          "Hoàn thành Dictation Bài 24–30 đạt ≥ 85% (Tự động tick)"
+        ]
+      },
+      {
+        w: 5, phase: 1,
+        title: "Complete IELTS U1: Culture Shock & Chốt 100 Phrasal Verbs gốc (pv9–pv10)",
+        ref: "Reading Lab Bài 1 • Vocab Ngày 31–37 • Phrasal pv9–pv10 • Dictation Bài 31–34",
+        tasks: [
+          "Hoàn thành Reading Lab Bài 1 đạt ≥ 75% (Tự động tick)",
+          "Học Vocab Ngày 31–37 + Đạt ≥ 8/10 Phrasal pv9–pv10 khóa trọn 100 cụm gốc (Tự động tick)",
+          "Hoàn thành Dictation Bài 31–34 (Section 1) + 2 chủ đề Speaking A-R-E"
+        ]
+      },
+      {
+        w: 6, phase: 1,
+        title: "Complete IELTS U2: Organic Food, Matching & Listening Sec 2",
+        ref: "Reading Lab Bài 2 • Vocab Ngày 38–45 • Dictation Bài 35–38",
+        tasks: [
+          "Hoàn thành Reading Lab Bài 2 đạt ≥ 75% (Tự động tick)",
+          "Học & Cloze Test Từ vựng Ngày 38–45 (Sức khỏe & Nông nghiệp)",
+          "Hoàn thành Dictation Bài 35–38 (Section 2) + 2 chủ đề Speaking A-R-E"
+        ]
+      },
+      {
+        w: 7, phase: 1,
+        title: "Complete IELTS U3–4: Language, Web & Academic Listening Sec 3",
+        ref: "Reading Lab Bài 3–4 • Vocab Ngày 46–52 • Dictation Bài 39–42",
+        tasks: [
+          "Hoàn thành Reading Lab Bài 3 & Bài 4 đạt ≥ 75% (Tự động tick)",
+          "Học & Cloze Test Từ vựng Ngày 46–52 (Ngôn ngữ & Truyền thông)",
+          "Hoàn thành Dictation Bài 39–42 (Section 3) + 2 bài Trộn đề Ngữ pháp"
+        ]
+      },
+      {
+        w: 8, phase: 1,
+        title: "Chốt GĐ 1: Solar Energy, Family Structure & Kiểm tra 5.5",
+        ref: "Reading Lab Bài 5–6 • Vocab Ngày 53–60 • Dictation Bài 43–45",
+        tasks: [
+          "Hoàn thành Reading Lab Bài 5 & Bài 6 đạt ≥ 75% (Tự động tick)",
+          "Tổng kết 300 từ SRS 60 ngày & Dictation Bài 43–45 (Section 4)",
+          "Thi thử Mini-Test L/R (Mục tiêu đạt 20–22/40 câu ≈ 5.5)"
+        ]
+      },
 
-      // GĐ 2: Tuần 9 - 16
-      { w: 9, phase: 2, title: "Nạp Gói Tháng 3–4 & Collins Reading U1–2 (Matching Headings)", ref: "Collins Reading U1–2 • Collins Listening U1–2 • Gói JSON T3–4", tasks: ["Import gói dữ liệu JSON Tháng 3–4 từ NotebookLM vào hệ thống", "Giải 3 bài Reading dạng Matching Headings đạt ≥ 75%", "Luyện 3 bài Listening Section 1–2 phân tích bẫy đổi ý"] },
-      { w: 10, phase: 2, title: "Collins Reading U3–4 (T/F/NG, Y/N/NG) & Listening U3–4", ref: "Collins Reading U3–4 • Collins Listening U3–4 • Complete IELTS U6", tasks: ["Giải 3 bài Reading dạng T/F/NG áp dụng logic mệnh đề (≥ 75%)", "Luyện Listening Map Labelling & Multiple Choice (Section 2)", "Mở rộng thêm 70 từ học thuật & Collocations vào SRS"] },
-      { w: 11, phase: 2, title: "Collins Reading U5–6 (Summary & Completion) & Listening U5–6", ref: "Collins Reading U5–6 • Collins Listening U5–6 • Complete IELTS U7", tasks: ["Giải 3 bài Summary Completion khóa cứng từ loại trước khi điền", "Luyện Listening Section 3 (Thảo luận nhóm học thuật)", "Duy trì 20 phút SRS & 15 phút Dictation tốc độ 1.0x mỗi ngày"] },
-      { w: 12, phase: 2, title: "Collins Reading U7–8 (Matching Features) & Listening U7–8", ref: "Collins Reading U7–8 • Collins Listening U7–8 • Complete IELTS U8", tasks: ["Hoàn thành trọn bộ Complete IELTS 5.0–6.5 (Unit 8)", "Luyện bắt từ chuyển ý (Signposting) trong Listening Section 4", "Tổng hợp bảng Paraphrase Reading đạt ít nhất 100 cặp từ"] },
-      { w: 13, phase: 2, title: "Tăng tốc Đọc Passage 3 (Bấm giờ 20p/bài) & Collins U9–10", ref: "Collins Reading U9–10 • Collins Listening U9–10", tasks: ["Luyện 4 bài Passage 3 bấm giờ nghiêm ngặt 20 phút/bài", "Nghe chép chính tả 2 bài giảng khoa học tốc độ chuẩn", "Bổ sung 70 từ vựng chủ đề Khoa học & Kinh tế vào SRS"] },
-      { w: 14, phase: 2, title: "Hoàn tất bộ Collins Reading & Collins Listening (U11–12)", ref: "Collins Reading U11–12 • Collins Listening U11–12", tasks: ["Hoàn thành Practice Test cuối sách Collins Reading (≥ 26/40)", "Hoàn thành Practice Test cuối sách Collins Listening (≥ 26/40)", "Lập sổ Error Log phân loại 3 dạng câu sai nhiều nhất"] },
-      { w: 15, phase: 2, title: "The Official Cambridge Guide — Test 1 & Test 2 (Full L & R)", ref: "Official Cambridge Guide to IELTS (Test 1–2)", tasks: ["Giải Full Listening & Reading Test 1 bấm giờ 100%", "Giải Full Listening & Reading Test 2 bấm giờ 100%", "Rà soát 100% câu sai theo bảng Paraphrase và nối âm"] },
-      { w: 16, phase: 2, title: "Chốt GĐ 2: Official Guide Test 3–4 (Chạm mốc L/R 6.0–6.5)", ref: "Official Cambridge Guide to IELTS (Test 3–4)", tasks: ["Đạt ổn định Listening ≥ 26/40 (6.5) và Reading ≥ 26/40 (6.5)", "Hoàn thành ít nhất 600 từ vựng trong kho SRS", "Chuẩn bị chuyển trọng tâm sang GĐ 3: Writing & Speaking"] },
+      // GĐ 2: Tuần 9 - 16 (Tích hợp pv11 -> pv18 & Day 61 -> Day 150)
+      {
+        w: 9, phase: 2,
+        title: "Phrasal Thời gian (pv11) + Từ vựng Cam Core (Day 61–65) & Collins Reading U1–2",
+        ref: "Phrasal pv11 • Vocab Day 61–65 • Collins Reading U1–2 • Collins Listening U1–2",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv11 (Concepts: Time) (Tự động tick)",
+          "Học & ôn SRS Từ vựng Day 61–65 (Youth, Health, Education) + Giải 3 bài Matching Headings (≥ 75%)",
+          "Luyện 3 bài Listening Section 1–2 phân tích bẫy đổi ý"
+        ]
+      },
+      {
+        w: 10, phase: 2,
+        title: "Phrasal Nguyên nhân & Biến đổi (pv12) + Vocab Day 66–70 & Collins U3–4",
+        ref: "Phrasal pv12 • Vocab Day 66–70 • Collins Reading U3–4 • Listening U3–4",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv12 (Cause, Effect & Change — Writing Task 1/2) (Tự động tick)",
+          "Học & ôn SRS Từ vựng Day 66–70 (Language, Tourism, History, Nature, Space)",
+          "Giải 3 bài Reading dạng T/F/NG áp dụng logic mệnh đề (≥ 75%) + Listening Map Labelling"
+        ]
+      },
+      {
+        w: 11, phase: 2,
+        title: "Phrasal Thành công/Thất bại (pv13) + Vocab Day 71–75 & Collins U5–6",
+        ref: "Phrasal pv13 • Vocab Day 71–75 • Collins Reading U5–6 • Listening U5–6",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv13 (Success, Failure & Starting) (Tự động tick)",
+          "Hoàn tất trọn bộ 75 từ gói Cam Core (Day 71–75: Tech, Globalization, Urban, Environment)",
+          "Giải 3 bài Summary Completion + Luyện Listening Section 3 (Thảo luận học thuật)"
+        ]
+      },
+      {
+        w: 12, phase: 2,
+        title: "Phrasal Tranh luận (pv14) + Từ vựng Biểu đồ & Biến thiên (Day 91–106)",
+        ref: "Phrasal pv14 • Vocab Day 91–106 (Collins U11–12) • Complete IELTS U8",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv14 (Communication & Debate — Speaking Part 3) (Tự động tick)",
+          "Học & ôn SRS Từ vựng Day 91–106 (Biểu đồ Task 1 & Động từ biến đổi/so sánh)",
+          "Hoàn thành trọn bộ Complete IELTS 5.0–6.5 (Unit 8) + Bảng 100 cặp Paraphrase"
+        ]
+      },
+      {
+        w: 13, phase: 2,
+        title: "Phrasal Con người & Xã hội (pv15) + Từ vựng Logic & Thời gian (Day 107–125)",
+        ref: "Phrasal pv15 • Vocab Day 107–125 (Collins U13–15) • Collins Reading U9–10",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv15 (People & Relationships — Speaking Part 1–2) (Tự động tick)",
+          "Học & ôn SRS Từ vựng Day 107–125 (Tương đồng, Hệ quả, Từ nối học thuật)",
+          "Luyện 4 bài Reading Passage 3 bấm giờ nghiêm ngặt 20 phút/bài"
+        ]
+      },
+      {
+        w: 14, phase: 2,
+        title: "Phrasal Vấn đề & Giải pháp (pv16) + Từ vựng Khủng hoảng & Lập luận (Day 126–150)",
+        ref: "Phrasal pv16 • Vocab Day 126–150 (Collins U16–19) • Collins U11–12",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv16 (Problems & Solutions — Writing Task 2) (Tự động tick)",
+          "Hoàn tất trọn bộ Từ vựng Collins U11–19 (Day 126–150: Khủng hoảng, Giải pháp, Bằng chứng)",
+          "Hoàn thành Practice Test cuối sách Collins Reading & Listening (≥ 26/40)"
+        ]
+      },
+      {
+        w: 15, phase: 2,
+        title: "Phrasal Đời sống (pv17) + Official Cambridge Guide Test 1 & Test 2",
+        ref: "Phrasal pv17 • Official Cambridge Guide to IELTS (Test 1–2)",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv17 (Daily Life & Habits — Speaking Part 1) (Tự động tick)",
+          "Giải Full Listening & Reading Official Guide Test 1 & Test 2 bấm giờ 100%",
+          "Rà soát 100% câu sai theo bảng Paraphrase và nối âm"
+        ]
+      },
+      {
+        w: 16, phase: 2,
+        title: "Chốt 180 Phrasal Verbs (pv18) & Official Guide Test 3–4 (Chạm mốc 6.0–6.5)",
+        ref: "Phrasal pv18 • Official Cambridge Guide to IELTS (Test 3–4)",
+        tasks: [
+          "Đạt ≥ 8/10 Quiz Phrasal pv18 (Environment & Global) — Hoàn tất 18/18 bộ Phrasal! (Tự động tick)",
+          "Đạt ổn định Listening ≥ 26/40 (6.5) và Reading ≥ 26/40 (6.5) ở Test 3–4",
+          "Tích lũy ≥ 350 từ vựng trong kho SRS & sẵn sàng sang GĐ 3: Writing & Speaking"
+        ]
+      },
 
       // GĐ 3: Tuần 17 - 24
-      { w: 17, phase: 3, title: "Writing Task 1: Khung 4 đoạn Line & Bar Chart (Xu hướng)", ref: "IELTS Advantage Writing Ch.7–8 • Web Writing", tasks: ["Thuộc khung 4 đoạn: Intro – Overview – Body 1 – Body 2", "Viết 3 bài Line/Bar Chart bấm giờ 20 phút & AI chấm ≥ 6.0", "Giữ nhịp 2 đề Full Reading/Listening mỗi tuần"] },
-      { w: 18, phase: 3, title: "Writing Task 1: Pie Chart, Table & So sánh số liệu", ref: "IELTS Advantage Writing Ch.8 • Official Guide Writing", tasks: ["Viết 3 bài Pie/Table dùng cấu trúc so sánh gấp bội & tỷ lệ", "Đạt AI chấm ≥ 6.0 cả 3 bài và sửa sạch lỗi giới từ by/to/of", "Luyện 4 chủ đề Speaking Part 1 theo công thức A-R-E"] },
-      { w: 19, phase: 3, title: "Writing Task 1: Maps & Process (Câu Bị động & Chuỗi bước)", ref: "IELTS Advantage Writing Ch.9 • Vocab Ngày 13–14", tasks: ["Viết 2 bài Maps & 2 bài Process đạt AI chấm ≥ 6.0", "Áp dụng thành thạo câu bị động Hiện tại đơn & Quá khứ đơn", "Luyện 3 đề Speaking Part 2 (bấm giờ 1p chuẩn bị / 2p nói)"] },
-      { w: 20, phase: 3, title: "Writing Task 2: Opinion & Discussion (Khung PEEL 4 câu)", ref: "IELTS Advantage Ch.1–2 • Simon Ideas (Education & Tech)", tasks: ["Đọc kho ý tưởng Simon chủ đề Education & Technology", "Viết 2 bài Task 2 (≥ 260 từ) bấm giờ 40p đạt AI chấm ≥ 6.0", "Giữ vững phong độ Listening & Reading ≥ 27/40"] },
-      { w: 21, phase: 3, title: "Writing Task 2: Problem–Solution & Advantages–Disadvantages", ref: "IELTS Advantage Ch.3–4 • Simon Ideas (Environment & Health)", tasks: ["Đọc kho ý tưởng Simon chủ đề Environment, Health & Cities", "Viết 2 bài Task 2 đạt AI chấm ≥ 6.0 (dùng 1 đảo ngữ + 1 câu chẻ)", "Luyện 4 đề Speaking Part 2 & Part 3 (thu âm AI chấm ≥ 6.0)"] },
-      { w: 22, phase: 3, title: "Writing Task 2: Two-Part Question & Vá lỗi Ngữ pháp", ref: "IELTS Advantage Ch.5–6 • Collins Speaking U1–6", tasks: ["Viết 2 bài Two-Part Question đạt AI chấm ≥ 6.0", "Tổng hợp bộ 10 lỗi ngữ pháp cá nhân hay mắc nhất khi viết", "Hoàn thành 6 chủ đề đầu của Collins Speaking đạt ≥ 6.0"] },
-      { w: 23, phase: 3, title: "Speaking Studio Chuyên sâu: Part 1–2–3 (Collins Speaking U7–11)", ref: "Collins Speaking U7–11 • Web Speaking", tasks: ["Ghi âm trọn bộ 6 đề Speaking Part 2 (2 phút liên tục không ngắt)", "Luyện phản xạ 20 câu hỏi mở rộng Part 3 với Gia sư AI", "Viết 1 Full Writing Test (Task 1 + Task 2 trong đúng 60 phút)"] },
-      { w: 24, phase: 3, title: "Chốt GĐ 3: Thi thử Full 4 Kỹ năng (Mục tiêu 6.0–6.5)", ref: "Official Cambridge Guide Test 5–6", tasks: ["Làm Full Test L + R + W (2h40p) & Speaking (14p)", "Đạt Writing ≥ 6.0 và Speaking ≥ 6.0 theo Rubrics AI", "Sẵn sàng nạp bộ đề thực chiến Cambridge IELTS 15–20"] },
+      {
+        w: 17, phase: 3,
+        title: "Writing Task 1: Khung 4 đoạn Line & Bar Chart (Áp dụng Phrasal pv12)",
+        ref: "IELTS Advantage Writing Ch.7–8 • Web Writing • Phrasal pv12",
+        tasks: [
+          "Thuộc khung 4 đoạn: Intro – Overview – Body 1 – Body 2 (kết hợp level off, dip down, tail off)",
+          "Viết 3 bài Line/Bar Chart bấm giờ 20 phút & AI chấm ≥ 6.0",
+          "Giữ nhịp 2 đề Full Reading/Listening mỗi tuần"
+        ]
+      },
+      {
+        w: 18, phase: 3,
+        title: "Writing Task 1: Pie Chart, Table & So sánh số liệu (Day 91–112)",
+        ref: "IELTS Advantage Writing Ch.8 • Official Guide Writing • Vocab Day 91–112",
+        tasks: [
+          "Viết 3 bài Pie/Table dùng cấu trúc so sánh gấp bội & tỷ lệ (segment, comparable, equivalent)",
+          "Đạt AI chấm ≥ 6.0 cả 3 bài và sửa sạch lỗi giới từ by/to/of",
+          "Luyện 4 chủ đề Speaking Part 1 theo công thức A-R-E (dùng Phrasal pv11, pv17)"
+        ]
+      },
+      {
+        w: 19, phase: 3,
+        title: "Writing Task 1: Maps & Process (Câu Bị động & Chuỗi bước)",
+        ref: "IELTS Advantage Writing Ch.9 • Vocab Ngày 13–14 • Phrasal pv12",
+        tasks: [
+          "Viết 2 bài Maps (give way to, spring up) & 2 bài Process đạt AI chấm ≥ 6.0",
+          "Áp dụng thành thạo câu bị động Hiện tại đơn & Quá khứ đơn",
+          "Luyện 3 đề Speaking Part 2 (bấm giờ 1p chuẩn bị / 2p nói)"
+        ]
+      },
+      {
+        w: 20, phase: 3,
+        title: "Writing Task 2: Opinion & Discussion (Khung PEEL 4 câu)",
+        ref: "IELTS Advantage Ch.1–2 • Simon Ideas (Education & Tech)",
+        tasks: [
+          "Đọc kho ý tưởng Simon chủ đề Education & Technology",
+          "Viết 2 bài Task 2 (≥ 260 từ) bấm giờ 40p đạt AI chấm ≥ 6.0",
+          "Giữ vững phong độ Listening & Reading ≥ 27/40"
+        ]
+      },
+      {
+        w: 21, phase: 3,
+        title: "Writing Task 2: Problem–Solution & Advantages–Disadvantages",
+        ref: "IELTS Advantage Ch.3–4 • Simon Ideas (Environment & Health) • Phrasal pv16, pv18",
+        tasks: [
+          "Đọc kho ý tưởng Simon chủ đề Environment, Health & Cities",
+          "Viết 2 bài Task 2 đạt AI chấm ≥ 6.0 (dùng 1 đảo ngữ + 1 câu chẻ + từ vựng Day 129–135)",
+          "Luyện 4 đề Speaking Part 2 & Part 3 (thu âm AI chấm ≥ 6.0)"
+        ]
+      },
+      {
+        w: 22, phase: 3,
+        title: "Writing Task 2: Two-Part Question & Vá lỗi Ngữ pháp",
+        ref: "IELTS Advantage Ch.5–6 • Collins Speaking U1–6",
+        tasks: [
+          "Viết 2 bài Two-Part Question đạt AI chấm ≥ 6.0",
+          "Tổng hợp bộ 10 lỗi ngữ pháp cá nhân hay mắc nhất khi viết",
+          "Hoàn thành 6 chủ đề đầu của Collins Speaking đạt ≥ 6.0"
+        ]
+      },
+      {
+        w: 23, phase: 3,
+        title: "Speaking Studio Chuyên sâu: Part 1–2–3 (Collins Speaking U7–11)",
+        ref: "Collins Speaking U7–11 • Web Speaking • Phrasal pv14–pv15",
+        tasks: [
+          "Ghi âm trọn bộ 6 đề Speaking Part 2 (2 phút liên tục không ngắt)",
+          "Luyện phản xạ 20 câu hỏi mở rộng Part 3 với Gia sư AI",
+          "Viết 1 Full Writing Test (Task 1 + Task 2 trong đúng 60 phút)"
+        ]
+      },
+      {
+        w: 24, phase: 3,
+        title: "Chốt GĐ 3: Thi thử Full 4 Kỹ năng (Mục tiêu 6.0–6.5)",
+        ref: "Official Cambridge Guide Test 5–6",
+        tasks: [
+          "Làm Full Test L + R + W (2h40p) & Speaking (14p)",
+          "Đạt Writing ≥ 6.0 và Speaking ≥ 6.0 theo Rubrics AI",
+          "Sẵn sàng bước vào GĐ 4 luyện đề chuẩn Cambridge"
+        ]
+      },
 
-      // GĐ 4: Tuần 25 - 36 (Cambridge IELTS 15 - 20)
-      { w: 25, phase: 4, title: "Thực chiến Cambridge IELTS 15 (Test 1 & Test 2)", ref: "Cambridge IELTS 15 (Test 1–2) • Gói JSON Cam 15", tasks: ["Giải Full Listening & Reading Cam 15 Test 1–2 (Mục tiêu ≥ 28/40)", "Viết 1 Task 1 + 1 Task 2 từ Cam 15 đạt AI chấm ≥ 6.0", "Phân tích 100% câu sai vào Error Log & nạp từ mới vào SRS"] },
-      { w: 26, phase: 4, title: "Thực chiến Cambridge IELTS 15 (Test 3 & Test 4)", ref: "Cambridge IELTS 15 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 15 Test 3–4 (Mục tiêu ≥ 28/40)", "Luyện nói trọn bộ Speaking Cam 15 Test 1–4 với AI", "Nghe lại không transcript các đoạn sai trong Listening Part 3–4"] },
-      { w: 27, phase: 4, title: "Thực chiến Cambridge IELTS 16 (Test 1 & Test 2)", ref: "Cambridge IELTS 16 (Test 1–2) • Gói JSON Cam 16", tasks: ["Giải Full Listening & Reading Cam 16 Test 1–2 (Mục tiêu ≥ 29/40)", "Làm 1 Full Writing 60 phút từ Cam 16 đạt ≥ 6.0", "Ôn tập toàn bộ thẻ SRS đến hạn không để tồn đọng"] },
-      { w: 28, phase: 4, title: "Thực chiến Cambridge IELTS 16 (Test 3 & Test 4)", ref: "Cambridge IELTS 16 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 16 Test 3–4 (Mục tiêu ≥ 29/40)", "Luyện nói Full Speaking 14 phút (Cam 16 Test 3–4)", "Rà soát lỗi sai lặp lại trong Passage 3 Reading"] },
-      { w: 29, phase: 4, title: "Thực chiến Cambridge IELTS 17 (Test 1 & Test 2 — Kéo L/R 7.0)", ref: "Cambridge IELTS 17 (Test 1–2) • Gói JSON Cam 17", tasks: ["Giải Full Listening & Reading Cam 17 Test 1–2 (Mục tiêu ≥ 30/40 = 7.0)", "Viết 2 bài Task 2 bấm giờ 40p đạt AI chấm ≥ 6.5", "Luyện Shadowing 2 bài Listening Part 4 của Cam 17"] },
-      { w: 30, phase: 4, title: "Thực chiến Cambridge IELTS 17 (Test 3 & Test 4)", ref: "Cambridge IELTS 17 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 17 Test 3–4 (Mục tiêu ≥ 30/40)", "Làm 1 Full Writing Test 60p + 2 đề Speaking Full", "Cập nhật bảng từ vựng Paraphrase tủ cho Reading"] },
-      { w: 31, phase: 4, title: "Thực chiến Cambridge IELTS 18 (Test 1 & Test 2)", ref: "Cambridge IELTS 18 (Test 1–2) • Gói JSON Cam 18", tasks: ["Giải Full Listening & Reading Cam 18 Test 1–2 (Mục tiêu ≥ 30/40)", "Viết 1 Task 1 + 1 Task 2 từ Cam 18 & sửa triệt để lỗi câu", "Luyện phản xạ Speaking Part 3 tốc độ tự nhiên"] },
-      { w: 32, phase: 4, title: "Thực chiến Cambridge IELTS 18 (Test 3 & Test 4)", ref: "Cambridge IELTS 18 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 18 Test 3–4 (Mục tiêu ≥ 31/40)", "Thi thử mô phỏng áp lực phòng thi (L + R + W liền mạch)", "Tổng kết lỗi sai hay gặp nhất của bộ Cam 15–18"] },
-      { w: 33, phase: 4, title: "Sát đề mới nhất: Cambridge IELTS 19 (Test 1 & Test 2)", ref: "Cambridge IELTS 19 (Test 1–2) • Gói JSON Cam 19", tasks: ["Giải Full Listening & Reading Cam 19 Test 1–2 (Mục tiêu ≥ 31/40)", "Viết Full Writing 60p Cam 19 đạt AI chấm ≥ 6.5", "Luyện 4 đề Speaking Part 2 theo bộ đề dự đoán quý"] },
-      { w: 34, phase: 4, title: "Sát đề mới nhất: Cambridge IELTS 19 (Test 3 & Test 4)", ref: "Cambridge IELTS 19 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 19 Test 3–4 (Mục tiêu ≥ 31/40)", "Thi thử Full 4 kỹ năng đạt ổn định Overall ≥ 6.5", "Vá sạch mọi lỗ hổng còn sót trong sổ Error Log"] },
-      { w: 35, phase: 4, title: "Tổng duyệt Đỉnh cao: Cambridge IELTS 20 (Test 1 & Test 2)", ref: "Cambridge IELTS 20 (Test 1–2) • Gói JSON Cam 20", tasks: ["Thi thử liền mạch 2h40p (Cam 20 Test 1): L ≥ 7.0, R ≥ 7.0, W ≥ 6.0", "Thi thử liền mạch 2h40p (Cam 20 Test 2): L ≥ 7.0, R ≥ 7.0, W ≥ 6.0", "Tổng ôn bộ khung Writing & 15 chủ đề Speaking tủ"] },
-      { w: 36, phase: 4, title: "Tuần về đích: Cambridge IELTS 20 (Test 3–4) & Thi thật 6.5+", ref: "Cambridge IELTS 20 (Test 3–4) • Error Log Cá nhân", tasks: ["Làm nhẹ Cam 20 Test 3–4 giữ nhịp phản xạ (không thức khuya)", "Đọc lại toàn bộ công thức Ban A & bảng Paraphrase", "Tự tin bước vào phòng thi và chinh phục IELTS 6.5+ Overall!"] }
+      // GĐ 4: Tuần 25 - 36
+      {
+        w: 25, phase: 4,
+        title: "Thực chiến Official Cambridge Guide (Test 7 & Test 8)",
+        ref: "Official Cambridge Guide to IELTS (Test 7–8)",
+        tasks: [
+          "Giải Full Listening & Reading Official Guide Test 7–8 (Mục tiêu ≥ 28/40)",
+          "Viết 1 Task 1 + 1 Task 2 bấm giờ 60p đạt AI chấm ≥ 6.0",
+          "Phân tích 100% câu sai vào Error Log & nạp từ mới vào SRS"
+        ]
+      },
+      {
+        w: 26, phase: 4,
+        title: "Tổng ôn Bộ Đề Cuối Sách Collins (Reading & Listening Practice Tests)",
+        ref: "Collins Reading & Listening Final Tests",
+        tasks: [
+          "Giải Full Reading & Listening cuối sách bộ Collins (Mục tiêu ≥ 28/40)",
+          "Luyện nói trọn bộ Speaking Part 1–2–3 chủ đề Công việc & Nghiên cứu",
+          "Nghe lại không transcript các đoạn sai trong Listening Part 3–4"
+        ]
+      },
+      {
+        w: 27, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 1 (Full L & R)",
+        ref: "Cambridge IELTS 20 Academic (Test 1)",
+        tasks: [
+          "Giải Full Listening & Reading Cam 20 Test 1 bấm giờ (Mục tiêu ≥ 29/40)",
+          "Rà soát toàn bộ từ vựng Paraphrase xuất hiện trong Passage 2 & 3",
+          "Ôn tập toàn bộ thẻ SRS & Phrasal Verbs đến hạn không để tồn đọng"
+        ]
+      },
+      {
+        w: 28, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 1 (Writing & Speaking)",
+        ref: "Cambridge IELTS 20 Academic (Test 1)",
+        tasks: [
+          "Viết Full Writing 60 phút Cam 20 Test 1 đạt AI chấm ≥ 6.0",
+          "Luyện nói Full Speaking 14 phút Cam 20 Test 1 với Gia sư AI",
+          "Đối chiếu bài viết với bài mẫu Band 7.0+ và nâng cấp từ vựng"
+        ]
+      },
+      {
+        w: 29, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 2 (Kéo L/R chạm 7.0)",
+        ref: "Cambridge IELTS 20 Academic (Test 2)",
+        tasks: [
+          "Giải Full Listening & Reading Cam 20 Test 2 (Mục tiêu ≥ 30/40 = 7.0)",
+          "Viết 2 bài Task 2 bấm giờ 40p đạt AI chấm ≥ 6.5",
+          "Luyện Shadowing 2 bài Listening Part 4 của Cam 20"
+        ]
+      },
+      {
+        w: 30, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 2 (Speaking & Error Log)",
+        ref: "Cambridge IELTS 20 Academic (Test 2)",
+        tasks: [
+          "Luyện nói Full Speaking 14 phút Cam 20 Test 2 đạt AI chấm ≥ 6.0",
+          "Tổng hợp 20 cấu trúc Paraphrase đắt giá nhất từ Cam 20 Test 1–2",
+          "Cập nhật sổ Error Log các bẫy T/F/NG và Matching Headings"
+        ]
+      },
+      {
+        w: 31, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 3 (Full L & R)",
+        ref: "Cambridge IELTS 20 Academic (Test 3)",
+        tasks: [
+          "Giải Full Listening & Reading Cam 20 Test 3 (Mục tiêu ≥ 30/40 = 7.0)",
+          "Viết 1 Task 1 + 1 Task 2 từ Cam 20 Test 3 & sửa triệt để lỗi ngữ pháp",
+          "Luyện phản xạ Speaking Part 3 tốc độ tự nhiên"
+        ]
+      },
+      {
+        w: 32, phase: 4,
+        title: "Thực chiến Cambridge IELTS 20 Academic — Test 3 (Mô phỏng phòng thi)",
+        ref: "Cambridge IELTS 20 Academic (Test 3)",
+        tasks: [
+          "Thi thử mô phỏng áp lực phòng thi (L + R + W liền mạch 2h40p)",
+          "Đạt mốc L ≥ 7.0, R ≥ 7.0, W ≥ 6.0, S ≥ 6.0",
+          "Tổng kết các dạng câu hỏi hay mất điểm nhất trong 3 Test Cam 20"
+        ]
+      },
+      {
+        w: 33, phase: 4,
+        title: "Sát đề mới nhất: Cambridge IELTS 20 Academic — Test 4 (Full L & R)",
+        ref: "Cambridge IELTS 20 Academic (Test 4)",
+        tasks: [
+          "Giải Full Listening & Reading Cam 20 Test 4 (Mục tiêu ≥ 31/40)",
+          "Viết Full Writing 60p Cam 20 Test 4 đạt AI chấm ≥ 6.5",
+          "Luyện 4 đề Speaking Part 2 theo bộ đề dự đoán quý"
+        ]
+      },
+      {
+        w: 34, phase: 4,
+        title: "Tổng ôn Toàn bộ 180 Phrasal Verbs & 500+ Từ vựng Học thuật",
+        ref: "Phrasal pv1–pv18 • Vocab SRS Day 1–150",
+        tasks: [
+          "Rà soát lại 100% các module Phrasal Verbs (pv1–pv18) còn dưới 9/10",
+          "Xử lý sạch thẻ SRS đến hạn & luyện Cloze Test tổng hợp ≥ 85%",
+          "Vá sạch mọi lỗ hổng còn sót trong sổ Error Log"
+        ]
+      },
+      {
+        w: 35, phase: 4,
+        title: "Tổng duyệt Đỉnh cao: Thi thử Full Test Lần cuối",
+        ref: "Full Mock Test (L + R + W + S)",
+        tasks: [
+          "Thi thử liền mạch 2h40p: L ≥ 7.0, R ≥ 7.0, W ≥ 6.0",
+          "Thi thử Speaking 14 phút đạt ≥ 6.0 tự tin, trôi chảy",
+          "Tổng ôn bộ khung Writing Task 1/2 & 15 chủ đề Speaking tủ"
+        ]
+      },
+      {
+        w: 36, phase: 4,
+        title: "Tuần về đích: Giữ nhịp phản xạ & Thi thật IELTS 6.5+",
+        ref: "Error Log Cá nhân • Công thức Ban A",
+        tasks: [
+          "Luyện nghe 30p/ngày và đọc 1 Passage/ngày giữ nhịp phản xạ (không thức khuya)",
+          "Đọc lại toàn bộ công thức Ban A, 8 Vector Phrasal Verbs & bảng Paraphrase",
+          "Tự tin bước vào phòng thi và chinh phục IELTS 6.5+ Overall!"
+        ]
+      }
     ];
 
     let activePhaseFilter = 0;
 
     // =========================================================================
-    // 2. ĐỒNG BỘ TỰ ĐỘNG CÁC MỐC LỘ TRÌNH TỪ DỮ LIỆU 6 WEB CON
+    // 2. ĐỒNG BỘ TỰ ĐỘNG CÁC MỐC LỘ TRÌNH TỪ DỮ LIỆU 7 WEB CON
     // =========================================================================
     function syncAutoMilestones() {
       const st = IELTS_CORE.getState();
       const gs = st.grammarScores || {};
+      const ps = st.phrasalScores || {};
       const ds = st.dictationScores || {};
       const rs = st.readingScores || {};
       const srsCount = Object.keys(st.vocabSrs || {}).length;
@@ -325,11 +650,14 @@
       if (gs.g8 >= 8 && gs.g9 >= 8 && gs.g10 >= 8 && gs.g11 >= 8 && gs.g12 >= 8) st.roadmapCompleted["w3_t0"] = true;
       if (gs.g13 >= 8 && gs.g14 >= 8 && gs.g15 >= 8 && gs.g16 >= 8 && gs.g17 >= 8 && gs.g18 >= 8) st.roadmapCompleted["w4_t0"] = true;
 
-      // Tuần 1–4: Từ vựng SRS
-      if (srsCount >= 25) st.roadmapCompleted["w1_t1"] = true;
-      if (srsCount >= 55) st.roadmapCompleted["w2_t1"] = true;
-      if (srsCount >= 90) st.roadmapCompleted["w3_t1"] = true;
-      if (srsCount >= 140) st.roadmapCompleted["w4_t1"] = true;
+      // Tuần 1–4: Từ vựng SRS + Phrasal Verbs gốc (pv1–pv8 ≥ 8/10)
+      if (srsCount >= 25 && (ps.pv1 >= 8 && ps.pv2 >= 8)) st.roadmapCompleted["w1_t1"] = true;
+      if (srsCount >= 55 && (ps.pv3 >= 8 && ps.pv4 >= 8)) st.roadmapCompleted["w2_t1"] = true;
+      if (srsCount >= 90 && (ps.pv5 >= 8 && ps.pv6 >= 8)) st.roadmapCompleted["w3_t1"] = true;
+      if (srsCount >= 140 && (ps.pv7 >= 8 && ps.pv8 >= 8)) st.roadmapCompleted["w4_t1"] = true;
+
+      // Tuần 5: Hoàn thành pv9 & pv10 (≥ 8/10)
+      if (ps.pv9 >= 8 && ps.pv10 >= 8) st.roadmapCompleted["w5_t1"] = true;
 
       // Tuần 1–4: Dictation (≥ 85%)
       if ([1,2,3,4,5,6,7].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w1_t2"] = true;
@@ -348,11 +676,21 @@
       if (rPass("r3") && rPass("r4")) st.roadmapCompleted["w7_t0"] = true;
       if (rPass("r5") && rPass("r6")) st.roadmapCompleted["w8_t0"] = true;
 
+      // Tuần 9–16: Phrasal Verbs Nâng cao (pv11–pv18 ≥ 8/10)
+      if (ps.pv11 >= 8) st.roadmapCompleted["w9_t0"] = true;
+      if (ps.pv12 >= 8) st.roadmapCompleted["w10_t0"] = true;
+      if (ps.pv13 >= 8) st.roadmapCompleted["w11_t0"] = true;
+      if (ps.pv14 >= 8) st.roadmapCompleted["w12_t0"] = true;
+      if (ps.pv15 >= 8) st.roadmapCompleted["w13_t0"] = true;
+      if (ps.pv16 >= 8) st.roadmapCompleted["w14_t0"] = true;
+      if (ps.pv17 >= 8) st.roadmapCompleted["w15_t0"] = true;
+      if (ps.pv18 >= 8) st.roadmapCompleted["w16_t0"] = true;
+
       IELTS_CORE.saveState();
     }
 
     // =========================================================================
-    // 3. RENDER HERO, 4 CA HỌC, 6 KỸ NĂNG & BIỂU ĐỒ 7 NGÀY
+    // 3. RENDER HERO, 4 CA HỌC, 7 KỸ NĂNG & BIỂU ĐỒ 7 NGÀY
     // =========================================================================
     function formatHHMMSS(sec) {
       const h = String(Math.floor(sec / 3600)).padStart(2, "0");
@@ -391,7 +729,7 @@
       if (s.allShiftsPassed && s.doneMin >= s.totalReqMin) {
         document.getElementById("hub-next-shift-tag").innerText = "HOÀN THÀNH";
         document.getElementById("hub-next-title").innerText = "Trọn vẹn 4/4 Ca & Đủ 120 phút!";
-        document.getElementById("hub-next-desc").innerText = "Bạn có thể ôn thêm SRS hoặc giải thêm 1 bài Reading/Dictation để bứt tốc lên 7.0.";
+        document.getElementById("hub-next-desc").innerText = "Bạn có thể ôn thêm SRS, Phrasal Verbs hoặc giải thêm 1 bài Reading/Dictation để bứt tốc lên 7.0.";
         nextBtn.href = "vocab.html";
         nextBtn.innerHTML = `<i class="fa-solid fa-star"></i><span>Ôn thêm Từ vựng SRS</span>`;
       } else {
@@ -434,10 +772,16 @@
           cardBorder = "border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 opacity-75";
         }
 
-        // Nút mở phụ cho Ca 2 (Grammar/Reading) và Ca 4 (Writing/Speaking)
+        // Nút mở cho từng Ca (Ca 1 có thêm Phrasal Verbs, Ca 2 Grammar/Reading, Ca 4 Writing/Speaking)
         let actionBtns = "";
         if (locked) {
           actionBtns = `<div class="w-full py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 font-bold text-xs text-center cursor-not-allowed"><i class="fa-solid fa-lock mr-1"></i>Xong Ca ${sh.id - 1} để mở</div>`;
+        } else if (sh.id === 1) {
+          actionBtns = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="vocab.html" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] text-center transition">Từ vựng SRS</a>
+              <a href="phrasal.html" class="py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-[11px] text-center transition">Phrasal Verbs</a>
+            </div>`;
         } else if (sh.id === 2) {
           actionBtns = `
             <div class="grid grid-cols-2 gap-1.5">
@@ -451,14 +795,14 @@
               <a href="speaking.html" class="py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-[11px] text-center transition">Speaking</a>
             </div>`;
         } else {
-          actionBtns = `<a href="${primaryUrl}" class="block w-full py-2 rounded-xl ${passed ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-indigo-600 hover:bg-indigo-500'} text-white font-bold text-xs text-center transition">${passed ? 'Luyện thêm' : 'Vào học ngay &rarr;'}</a>`;
+          actionBtns = `<a href="${primaryUrl}" class="block w-full py-2 rounded-xl ${passed ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-indigo-600 hover:bg-indigo-500'} text-white font-bold text-xs text-center transition">${passed ? 'Luyện thêm' : 'Vào học ngay →'}</a>`;
         }
 
         return `
           <div class="rounded-2xl border ${cardBorder} p-4 shadow-sm flex flex-col justify-between space-y-3 transition">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">${sh.code} &bull; ${sh.targetMin}p</span>
+                <span class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">${sh.code} • ${sh.targetMin}p</span>
                 ${statusBadge}
               </div>
               <h3 class="font-extrabold text-sm flex items-center gap-2">
@@ -486,7 +830,10 @@
     function renderSkillsGrid() {
       const st = IELTS_CORE.getState();
       const srsTotal = Object.keys(st.vocabSrs || {}).length;
+      const customVocabCount = (st.customVocab || []).length;
       const srsDue = IELTS_CORE.getDueSrsWords().length;
+      const phrasalTotalModules = 10 + ((st.customPacks && Array.isArray(st.customPacks.phrasal)) ? st.customPacks.phrasal.length : 0);
+      const phrasalPassed = Object.values(st.phrasalScores || {}).filter(v => v >= 8).length;
       const grammarPassed = Object.values(st.grammarScores || {}).filter(v => v >= 8).length;
       const dictPassed = Object.values(st.dictationScores || {}).filter(v => v >= 85).length;
       const readPassed = Object.values(st.readingScores || {}).filter(r => (typeof r === "number" ? r >= 3 : (r.pct || 0) >= 75)).length;
@@ -500,12 +847,13 @@
       };
 
       const cards = [
-        { href: "vocab.html", icon: "fa-layer-group", color: "indigo", title: "1. Từ vựng SRS", stat: `${srsTotal} từ`, sub: `${srsDue} thẻ đến hạn ôn`, aim: "Aim: 100% SRS + ≥80% Cloze" },
-        { href: "grammar.html", icon: "fa-square-root-variable", color: "cyan", title: "2. Ngữ pháp Ban A", stat: `${grammarPassed}/18`, sub: "Chuyên đề đạt chuẩn", aim: "Aim: ≥ 8/10 điểm/CĐ" },
-        { href: "reading.html", icon: "fa-book-open-reader", color: "sky", title: "3. Reading Lab", stat: `${readPassed} bài`, sub: "Bài đọc đạt chuẩn", aim: "Aim: ≥ 75% (≈ 7.0 IELTS)" },
-        { href: "listening.html", icon: "fa-headphones", color: "amber", title: "4. Nghe Dictation", stat: `${dictPassed}/45`, sub: "Bài Dictation đạt Aim", aim: "Aim: ≥ 85% chính xác" },
-        { href: "writing.html", icon: "fa-pen-nib", color: "emerald", title: "5. Writing Lab", stat: `${writeList.length} bài`, sub: `Band TB: ${avgBand(writeList)}`, aim: "Aim: ≥ Band 6.0 (AI chấm)" },
-        { href: "speaking.html", icon: "fa-microphone-lines", color: "rose", title: "6. Speaking Studio", stat: `${speakList.length} bài`, sub: `Band TB: ${avgBand(speakList)}`, aim: "Aim: ≥ Band 6.0 (A-R-E)" }
+        { href: "vocab.html", icon: "fa-layer-group", title: "1. Từ vựng SRS", stat: `${srsTotal} từ`, sub: `Kho nạp thêm: +${customVocabCount} từ (${srsDue} đến hạn)`, aim: "Aim: 100% SRS + ≥80% Cloze" },
+        { href: "phrasal.html", icon: "fa-bolt-lightning", title: "2. Phrasal Verbs", stat: `${phrasalPassed}/${phrasalTotalModules}`, sub: "Chuyên đề đạt chuẩn (180 cụm)", aim: "Aim: ≥ 8/10 điểm/Chuyên đề" },
+        { href: "grammar.html", icon: "fa-square-root-variable", title: "3. Ngữ pháp Ban A", stat: `${grammarPassed}/18`, sub: "Chuyên đề đạt chuẩn", aim: "Aim: ≥ 8/10 điểm/CĐ" },
+        { href: "reading.html", icon: "fa-book-open-reader", title: "4. Reading Lab", stat: `${readPassed} bài`, sub: "Bài đọc đạt chuẩn", aim: "Aim: ≥ 75% (≈ 7.0 IELTS)" },
+        { href: "listening.html", icon: "fa-headphones", title: "5. Nghe Dictation", stat: `${dictPassed}/45`, sub: "Bài Dictation đạt Aim", aim: "Aim: ≥ 85% chính xác" },
+        { href: "writing.html", icon: "fa-pen-nib", title: "6. Writing Lab", stat: `${writeList.length} bài`, sub: `Band TB: ${avgBand(writeList)}`, aim: "Aim: ≥ Band 6.0 (AI chấm)" },
+        { href: "speaking.html", icon: "fa-microphone-lines", title: "7. Speaking Studio", stat: `${speakList.length} bài`, sub: `Band TB: ${avgBand(speakList)}`, aim: "Aim: ≥ Band 6.0 (A-R-E)" }
       ];
 
       document.getElementById("hub-skills-grid").innerHTML = cards.map(c => `
@@ -675,7 +1023,7 @@
       const q = inp.value.trim();
       if (!q) return;
       inp.value = "";
-      appendAiMsg("user", q.replace(/</g, "&lt;"));
+      appendAiMsg("user", q.replace(/</g, "<"));
 
       const btn = document.getElementById("ai-send-btn");
       btn.disabled = true;
@@ -695,12 +1043,14 @@
     function askAiDiagnosis() {
       const st = IELTS_CORE.getState();
       const s = IELTS_CORE.getStudySummary();
+      const phrasalDone = Object.values(st.phrasalScores || {}).filter(v => v >= 8).length;
       const grammarDone = Object.values(st.grammarScores || {}).filter(v => v >= 8).length;
       const dictDone = Object.values(st.dictationScores || {}).filter(v => v >= 85).length;
       const srsTotal = Object.keys(st.vocabSrs || {}).length;
       const prompt = `Đây là dữ liệu học tập IELTS 6.5 hiện tại của tôi (tư duy Ban A, mục tiêu 120 phút/ngày):
 - Hôm nay đã học: ${s.doneMin}/${s.totalReqMin} phút (Nợ hôm qua: ${s.debtMin}p, Streak: ${s.streak} ngày)
-- Số từ vựng trong SRS: ${srsTotal} từ (Đang đến hạn ôn: ${s.dueSrsCount})
+- Số từ vựng trong SRS: ${srsTotal} từ (Đang đến hạn ôn: ${s.dueSrsCount}, Đã nạp thêm: ${(st.customVocab || []).length} từ)
+- Phrasal Verbs đạt ≥ 8/10: ${phrasalDone}/18 chuyên đề
 - Ngữ pháp đạt ≥ 8/10: ${grammarDone}/18 chuyên đề
 - Nghe Dictation đạt ≥ 85%: ${dictDone}/45 bài
 - Writing đã chấm: ${(st.writingHistory || []).length} bài | Speaking đã chấm: ${(st.speakingHistory || []).length} bài
