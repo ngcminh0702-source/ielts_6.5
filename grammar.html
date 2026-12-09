@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Ngữ pháp Tư duy Ban A — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. CA 2 MISSION & BAN A METHOD PLAYBOOK ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+              CA 2 • Mục tiêu 30 Phút/Ngày
+            </span>
+            <span id="ca2-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim hôm nay: Đạt ≥ 8/10 ở 1 Chuyên đề hoặc Trộn đề
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Hệ thống 18 Chuyên đề Ngữ pháp Công thức Hóa (Ban A)</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Ca 2 hôm nay: <strong id="ca2-live-min" class="text-indigo-600 dark:text-indigo-400">0/30p</strong>
+          </div>
+          <button onclick="toggleAiSidebar(true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-robot"></i>
+            <span>Gia sư AI Ngữ pháp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible 4-Step Ban A Grammar Solving Algorithm -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-microchip text-indigo-600 dark:text-indigo-400"></i>
+            Thuật toán Giải nhanh Câu Ngữ pháp 4 Bước (Dành riêng cho Tư duy Khối A)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div id="ban-a-playbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs"></div>
+      </details>
+    </section>
+
+    <!-- ==================== 2. TWO-COLUMN WORKSPACE ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- LEFT SIDEBAR: 18 MODULES + INTERLEAVED QUIZ + ERROR LOG -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm h-fit lg:sticky lg:top-[116px] space-y-3">
+        <!-- Overall Grammar Progress -->
+        <div class="space-y-1.5 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm">Tiến độ Mở khóa</span>
+            <span id="grammar-progress-badge" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+              0/18 đạt Aim
+            </span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="grammar-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Đạt <strong>≥ 8/10 điểm</strong> mỗi chuyên đề để mở khóa bài tiếp theo.</p>
+        </div>
+
+        <!-- Special Practice Modes -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="startMixedQuiz()" id="btn-mode-mixed" class="py-2.5 px-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>Trộn đề (10 câu)</span>
+          </button>
+          <button onclick="openErrorLogMode()" id="btn-mode-errors" class="py-2.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-bug"></i>
+            <span>Câu sai (<span id="error-log-count">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- 18 Modules List -->
+        <div id="grammar-sidebar-list" class="space-y-1.5 max-h-[54vh] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- RIGHT MAIN PANEL: LESSON + FORMULAS + QUIZ -->
+      <div class="lg:col-span-8">
+        <div id="grammar-main-panel" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== GIA SƯ AI SIDEBAR ==================== -->
+  <div id="ai-sidebar" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h3 class="font-bold text-sm">Gia Sư AI — Giải Mã Ngữ Pháp</h3>
+          <p class="text-[11px] text-emerald-100">Phân tích cấu trúc câu &amp; chữa lỗi chi tiết</p>
+        </div>
+      </div>
+      <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askAiCurrentTopic()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📐 Đào sâu chuyên đề đang học</button>
+      <button onclick="askAiExplainLastMistakes()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🩺 Chữa các câu vừa sai</button>
+      <button onclick="sendQuickAi('Cho tôi 3 mẫu câu phức Band 7.0 áp dụng chuyên đề ngữ pháp này để chèn vào IELTS Writing Task 2.')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">✍️ Mẫu câu Task 2</button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+        <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
+          Chào bạn! Khi làm bài tập ở bên trái, nếu có câu nào chưa rõ bản chất công thức, hãy bấm <strong>Đào sâu chuyên đề đang học</strong> hoặc <strong>Chữa các câu vừa sai</strong> để mình phân tích theo từng thành phần câu <code>S - V - O</code> nhé!
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input type="text" id="ai-input" placeholder="Nhập câu tiếng Anh cần phân tích ngữ pháp..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="./core.js"></script>
+  <script src="./data_grammar.js"></script>
+  <script>
+    const ERROR_LOG_KEY = "ielts_65_grammar_errors_v3";
+    let viewMode = "module"; // "module" | "mixed" | "errors"
+    let activeModId = "g1";
+    let userAnswers = {};
+    let mixedQuestions = [];
+    let lastWrongItems = [];
+
+    // =========================================================================
+    // 1. DATA & UNLOCK LOGIC (SEQUENTIAL GATEKEEPER >= 8/10)
+    // =========================================================================
+    function getAllModules() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.grammar)) ? st.customPacks.grammar : [];
+      return [...(window.GRAMMAR_18_DATA || []), ...extra];
+    }
+
+    function isModuleUnlocked(index, modulesList) {
+      const st = IELTS_CORE.getState();
+      if (!st.strictMode) return true;
+      if (index === 0) return true;
+      const prev = modulesList[index - 1];
+      if (!prev) return true;
+      return (st.grammarScores[prev.id] || 0) >= 8;
+    }
+
+    function loadErrorLog() {
+      try {
+        return JSON.parse(localStorage.getItem(ERROR_LOG_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveErrorLog(list) {
+      localStorage.setItem(ERROR_LOG_KEY, JSON.stringify(list));
+      const el = document.getElementById("error-log-count");
+      if (el) el.innerText = list.length;
+    }
+
+    function recordWrongQuestion(qObj, modTitle) {
+      const list = loadErrorLog();
+      const exists = list.some(item => item.q === qObj.q);
+      if (!exists) {
+        list.unshift({ ...qObj, modTitle, addedAt: IELTS_CORE.getTodayStr() });
+        saveErrorLog(list.slice(0, 80));
+      }
+    }
+
+    function removeResolvedError(qText) {
+      const list = loadErrorLog().filter(item => item.q !== qText);
+      saveErrorLog(list);
+    }
+
+    function syncRoadmapGrammarMilestones() {
+      const st = IELTS_CORE.getState();
+      const gs = st.grammarScores || {};
+      if (gs.g1 >= 8 && gs.g2 >= 8 && gs.g3 >= 8) st.roadmapCompleted["w1_t0"] = true;
+      if (gs.g4 >= 8 && gs.g5 >= 8 && gs.g6 >= 8 && gs.g7 >= 8) st.roadmapCompleted["w2_t0"] = true;
+      if (gs.g8 >= 8 && gs.g9 >= 8 && gs.g10 >= 8 && gs.g11 >= 8 && gs.g12 >= 8) st.roadmapCompleted["w3_t0"] = true;
+      if (gs.g13 >= 8 && gs.g14 >= 8 && gs.g15 >= 8 && gs.g16 >= 8 && gs.g17 >= 8 && gs.g18 >= 8) st.roadmapCompleted["w4_t0"] = true;
+      IELTS_CORE.saveState();
+    }
+
+    // =========================================================================
+    // 2. RENDER PLAYBOOK & SIDEBAR
+    // =========================================================================
+    function renderBanAPlaybook() {
+      const steps = window.GRAMMAR_PLAYBOOK_BAN_A || [];
+      document.getElementById("ban-a-playbook-grid").innerHTML = steps.map(s => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">${s.step}</div>
+          <div class="font-bold text-xs text-slate-900 dark:text-white">${s.title}</div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+        </div>`).join("");
+    }
+
+    function updateCa2Status(summary) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const ca2Min = Math.floor((s.shiftSeconds[2] || 0) / 60);
+      const minEl = document.getElementById("ca2-live-min");
+      if (minEl) minEl.innerText = `${ca2Min}/30p`;
+
+      const pill = document.getElementById("ca2-kpi-pill");
+      if (pill) {
+        if (s.shiftKpiPassed[2]) {
+          pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+          pill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Đã đạt Aim Ca 2 hôm nay!`;
+        } else {
+          pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+          pill.innerText = "Aim hôm nay: Đạt ≥ 8/10 ở 1 Chuyên đề hoặc Trộn đề";
+        }
+      }
+    }
+
+    function renderSidebar() {
+      const modules = getAllModules();
+      const st = IELTS_CORE.getState();
+      const passedCount = modules.filter(m => (st.grammarScores[m.id] || 0) >= 8).length;
+      const pct = Math.round((passedCount / modules.length) * 100);
+
+      document.getElementById("grammar-progress-badge").innerText = `${passedCount}/${modules.length} đạt Aim`;
+      document.getElementById("grammar-progress-bar").style.width = `${pct}%`;
+      document.getElementById("error-log-count").innerText = loadErrorLog().length;
+
+      document.getElementById("grammar-sidebar-list").innerHTML = modules.map((m, idx) => {
+        const unlocked = isModuleUnlocked(idx, modules);
+        const score = st.grammarScores[m.id];
+        const isActive = viewMode === "module" && m.id === activeModId;
+
+        if (!unlocked) {
+          return `
+            <button onclick="IELTS_CORE.showToast('Chuyên đề ${m.num} đang khóa! Hãy đạt ≥ 8/10 ở Chuyên đề ${m.num - 1} trước.', 'error')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2 bg-slate-100/70 dark:bg-slate-850/60 text-slate-400 cursor-not-allowed">
+              <span class="truncate"><i class="fa-solid fa-lock mr-1.5 text-[10px]"></i><span class="font-mono mr-1">${m.num}.</span>${m.title}</span>
+              <span class="shrink-0 text-[10px] font-mono">Khóa</span>
+            </button>`;
+        }
+
+        let badgeHtml = `<span class="shrink-0 text-[10px] font-mono opacity-60">Mới</span>`;
+        if (score !== undefined) {
+          const ok = score >= 8;
+          badgeHtml = `<span class="shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+            isActive
+              ? "bg-white/20 text-white"
+              : ok
+                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+          }">${score}/10</span>`;
+        }
+
+        return `
+          <button onclick="selectModule('${m.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+            isActive
+              ? "bg-indigo-600 text-white font-bold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate"><span class="font-mono mr-1">${m.num}.</span>${m.title}</span>
+            ${badgeHtml}
+          </button>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 3. RENDER MODULE DETAIL & QUIZ ENGINE
+    // =========================================================================
+    function selectModule(id) {
+      const modules = getAllModules();
+      const idx = modules.findIndex(m => m.id === id);
+      if (idx === -1) return;
+      if (!isModuleUnlocked(idx, modules)) {
+        return IELTS_CORE.showToast(`Hãy đạt ≥ 8/10 ở Chuyên đề ${idx} để mở khóa chuyên đề này!`, "error");
+      }
+      viewMode = "module";
+      activeModId = id;
+      userAnswers = {};
+      renderSidebar();
+      renderModuleDetail(modules[idx], idx, modules);
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function isAnswerCorrect(userRaw, targetRaw) {
+      const u = normalizeAnswer(userRaw);
+      const t = normalizeAnswer(targetRaw);
+      if (!u) return false;
+      if (u === t) return true;
+      // Chấp nhận dạng viết tắt / đầy đủ tương đương phổ biến
+      const equivalents = [
+        ["don't", "do not"],
+        ["didn't", "did not"],
+        ["can't", "cannot", "can not"],
+        ["needn't", "need not"],
+        ["isn't", "is not"],
+        ["aren't", "are not"],
+        ["wasn't", "was not"],
+        ["weren't", "were not"],
+        ["hadn't", "had not"],
+        ["wouldn't", "would not"],
+        ["shouldn't", "should not"]
+      ];
+      for (const group of equivalents) {
+        let uNorm = u, tNorm = t;
+        group.forEach(variant => {
+          uNorm = uNorm.replace(variant, group[0]);
+          tNorm = tNorm.replace(variant, group[0]);
+        });
+        if (uNorm === tNorm) return true;
+      }
+      return false;
+    }
+
+    function renderQuestionsListHtml(questions, prefix = "gq") {
+      return questions.map((q, idx) => {
+        const cleanSpeech = q.q
+          .replace(/______/g, "blank")
+          .replace(/^Điền[^:]+:\s*/i, "")
+          .replace(/^Chia[^:]+:\s*/i, "")
+          .replace(/^Viết lại[^:]+:\s*/i, "")
+          .replace(/\([^)]+\)/g, "");
+
+        if (q.type === "fill") {
+          return `
+            <div id="qcard-${idx}" class="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2.5 transition">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs sm:text-sm font-semibold leading-relaxed">
+                  <span class="font-mono text-indigo-600 dark:text-indigo-400 font-bold mr-1">Câu ${idx + 1} [Tự gõ]:</span>${q.q}
+                </p>
+                <button type="button" onclick="IELTS_CORE.speak('${cleanSpeech.replace(/'/g, "\\'")}', 0.9)" class="shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 flex items-center justify-center" title="Nghe phát âm câu">
+                  <i class="fa-solid fa-volume-high text-[11px]"></i>
+                </button>
+              </div>
+              <input type="text" oninput="userAnswers[${idx}] = this.value" placeholder="Gõ đáp án chính xác vào đây..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+              <div id="qexp-${idx}" class="hidden text-xs p-3 rounded-xl bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 leading-relaxed"></div>
+            </div>`;
+        }
+
+        return `
+          <div id="qcard-${idx}" class="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2.5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs sm:text-sm font-semibold leading-relaxed">
+                <span class="font-mono text-indigo-600 dark:text-indigo-400 font-bold mr-1">Câu ${idx + 1}:</span>${q.q}
+              </p>
+              <button type="button" onclick="IELTS_CORE.speak('${cleanSpeech.replace(/'/g, "\\'")}', 0.9)" class="shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 flex items-center justify-center" title="Nghe phát âm câu">
+                <i class="fa-solid fa-volume-high text-[11px]"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${(q.options || []).map(opt => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-indigo-500 text-xs sm:text-sm transition">
+                  <input type="radio" name="${prefix}_${idx}" value="${opt}" onchange="userAnswers[${idx}] = '${opt.replace(/'/g, "\\'")}'" class="text-indigo-600 w-4 h-4" />
+                  <span>${opt}</span>
+                </label>`).join("")}
+            </div>
+            <div id="qexp-${idx}" class="hidden text-xs p-3 rounded-xl bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 leading-relaxed"></div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderModuleDetail(m, idx, modules) {
+      const panel = document.getElementById("grammar-main-panel");
+      const st = IELTS_CORE.getState();
+      const bestScore = st.grammarScores[m.id];
+
+      panel.innerHTML = `
+        <!-- Header -->
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                Chuyên đề ${m.num}/${modules.length} &bull; ${m.badge || "IELTS 6.5"}
+              </span>
+              ${bestScore !== undefined ? `<span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${bestScore >= 8 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">Kỷ lục: ${bestScore}/10</span>` : ""}
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1.5">${m.title}</h2>
+          </div>
+          <button onclick="askAiCurrentTopic()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-robot"></i>
+            <span>Hỏi AI đào sâu</span>
+          </button>
+        </div>
+
+        <!-- Ban A Method Box -->
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-600/10 via-cyan-500/10 to-transparent border border-indigo-500/25 p-4 space-y-1.5">
+          <div class="text-[11px] font-mono font-extrabold uppercase text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-compass-drafting"></i>Tư duy giải toán &amp; nhận diện biến số (Ban A)
+          </div>
+          <p class="text-xs sm:text-sm font-medium leading-relaxed">${m.banAMethod || m.summary}</p>
+        </div>
+
+        <!-- Core Summary -->
+        <div class="bg-slate-50 dark:bg-slate-850 rounded-xl p-4 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">Bản chất hệ thống:</strong> ${m.summary}
+        </div>
+
+        <!-- Mathematical Formulas -->
+        <div class="space-y-2.5">
+          <h3 class="font-extrabold text-xs uppercase tracking-wider text-slate-400">Hệ thống Công thức &amp; Quy tắc Bất biến</h3>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${(m.formulas || []).map(f => `
+              <div class="rounded-xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5">
+                <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">${f.name}</div>
+                <div class="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto">${f.eq}</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>${f.note}</p>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <!-- IELTS Tip & Classic Traps -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/25 p-3.5">
+            <h4 class="font-extrabold text-cyan-700 dark:text-cyan-400 mb-1"><i class="fa-solid fa-bullseye mr-1"></i>Ứng dụng thực chiến IELTS</h4>
+            <p class="leading-relaxed">${m.ieltsTip}</p>
+          </div>
+          <div class="rounded-xl bg-rose-500/10 border border-rose-500/25 p-3.5">
+            <h4 class="font-extrabold text-rose-700 dark:text-rose-400 mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bẫy sai kinh điển cần tránh</h4>
+            <ul class="list-disc list-inside space-y-1">${(m.traps || []).map(t => `<li>${t}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <!-- Quiz Arena -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-indigo-500"></i>
+                Bài tập Thực hành (${m.questions.length} Câu — Aim mở khóa: ≥ 8/10)
+              </h3>
+              <p class="text-[11px] text-slate-500">Gồm câu Trắc nghiệm + Tự gõ điền từ. Bấm biểu tượng loa ở từng câu để luyện nghe câu mẫu.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-ai-gen-quiz" onclick="aiGenerateMoreQuestions('${m.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI Tạo thêm 5 câu</span>
+              </button>
+              <button onclick="gradeCurrentModule('${m.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm transition">
+                <i class="fa-solid fa-check-double mr-1"></i>Nộp bài &amp; Chấm điểm
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-questions-box" class="space-y-3">
+            ${renderQuestionsListHtml(m.questions, "mq")}
+          </div>
+
+          <div id="quiz-result-banner" class="hidden p-4 rounded-2xl space-y-3"></div>
+        </div>`;
+    }
+
+    function gradeCurrentModule(modId) {
+      const modules = getAllModules();
+      const idx = modules.findIndex(m => m.id === modId);
+      const m = modules[idx];
+      if (!m) return;
+
+      let correct = 0;
+      lastWrongItems = [];
+
+      m.questions.forEach((q, qIdx) => {
+        const uAns = userAnswers[qIdx] || "";
+        const ok = isAnswerCorrect(uAns, q.ans);
+        const card = document.getElementById(`qcard-${qIdx}`);
+        const exp = document.getElementById(`qexp-${qIdx}`);
+        exp.classList.remove("hidden");
+
+        if (ok) {
+          correct++;
+          removeResolvedError(q.q);
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2.5 transition";
+          exp.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i><strong>Chính xác (${q.ans})!</strong> ${q.exp}`;
+        } else {
+          lastWrongItems.push({ q: q.q, userAns: uAns || "(bỏ trống)", correctAns: q.ans, exp: q.exp });
+          recordWrongQuestion(q, `CĐ ${m.num}: ${m.title}`);
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2.5 transition";
+          exp.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i><strong>Đáp án đúng: ${q.ans}.</strong> ${q.exp}`;
+        }
+      });
+
+      const normScore = Math.round((correct / m.questions.length) * 10);
+      const st = IELTS_CORE.getState();
+      st.grammarScores[modId] = Math.max(st.grammarScores[modId] || 0, normScore);
+      IELTS_CORE.saveState();
+      syncRoadmapGrammarMilestones();
+      renderSidebar();
+
+      const resBox = document.getElementById("quiz-result-banner");
+      resBox.classList.remove("hidden");
+
+      if (normScore >= 8) {
+        const nextMod = modules[idx + 1];
+        resBox.className = "p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 space-y-3";
+        resBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono font-extrabold uppercase text-emerald-600 dark:text-emerald-400">ĐẠT AIM MỞ KHÓA (${normScore}/10 ĐIỂM)</div>
+              <p class="text-sm font-bold mt-0.5">Chính xác ${correct}/${m.questions.length} câu! ${nextMod ? `Đã mở khóa Chuyên đề ${nextMod.num}: ${nextMod.title}.` : "Bạn đã chinh phục toàn bộ 18 Chuyên đề Ngữ pháp!"}</p>
+            </div>
+            ${nextMod ? `
+              <button onclick="selectModule('${nextMod.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md transition">
+                Sang Chuyên đề ${nextMod.num} &rarr;
+              </button>` : ""}
+          </div>`;
+
+        // Đánh dấu hoàn thành Aim Ca 2 hôm nay
+        IELTS_CORE.markShiftKpiPassed(2, `Hoàn thành Chuyên đề ${m.num} (${normScore}/10)! Đã đạt KPI Ca 2 hôm nay.`);
+        updateCa2Status();
+      } else {
+        resBox.className = "p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 space-y-2.5";
+        resBox.innerHTML = `
+          <div class="text-xs font-mono font-extrabold uppercase text-amber-700 dark:text-amber-400">CHƯA ĐẠT AIM MỞ KHÓA (${normScore}/10 ĐIỂM — CẦN ≥ 8/10)</div>
+          <p class="text-xs sm:text-sm">Bạn trả lời đúng <strong>${correct}/${m.questions.length}</strong> câu. Hãy đọc kỹ phần giải thích màu đỏ ở trên (các câu sai đã tự động lưu vào Sổ tay Câu sai), sửa lại đáp án rồi bấm <strong>Nộp bài &amp; Chấm điểm</strong> lần nữa để mở khóa chuyên đề tiếp theo!</p>
+          <button onclick="askAiExplainLastMistakes()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">
+            <i class="fa-solid fa-robot mr-1"></i>Nhờ Gia sư AI giải thích các câu vừa sai
+          </button>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERLEAVED MIXED QUIZ (TRỘN ĐỀ NGẪU NHIÊN 10 CÂU)
+    // =========================================================================
+    function startMixedQuiz() {
+      viewMode = "mixed";
+      userAnswers = {};
+      lastWrongItems = [];
+      const modules = getAllModules();
+      const pool = [];
+      modules.forEach((m, idx) => {
+        if (isModuleUnlocked(idx, modules)) {
+          m.questions.forEach(q => pool.push({ ...q, modTitle: `CĐ ${m.num}: ${m.title}` }));
+        }
+      });
+      mixedQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, 10);
+      renderSidebar();
+
+      const panel = document.getElementById("grammar-main-panel");
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600">Interleaved Practice • Chống học vẹt</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">Trộn đề Ngữ pháp Tổng hợp (10 Câu Ngẫu nhiên)</h2>
+            <p class="text-xs text-slate-500">Tổng hợp ngẫu nhiên từ các chuyên đề đã mở khóa. Đạt ≥ 8/10 sẽ tính hoàn thành KPI Ca 2 hôm nay.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="startMixedQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold">Đổi bộ đề</button>
+            <button onclick="gradeMixedQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Chấm điểm</button>
+          </div>
+        </div>
+        <div class="space-y-3">${renderQuestionsListHtml(mixedQuestions, "mixq")}</div>
+        <div id="mixed-result-banner" class="hidden p-4 rounded-2xl"></div>`;
+    }
+
+    function gradeMixedQuiz() {
+      let correct = 0;
+      lastWrongItems = [];
+      mixedQuestions.forEach((q, idx) => {
+        const uAns = userAnswers[idx] || "";
+        const ok = isAnswerCorrect(uAns, q.ans);
+        const card = document.getElementById(`qcard-${idx}`);
+        const exp = document.getElementById(`qexp-${idx}`);
+        exp.classList.remove("hidden");
+        if (ok) {
+          correct++;
+          removeResolvedError(q.q);
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Đúng (${q.ans})!</strong> [${q.modTitle}] ${q.exp}`;
+        } else {
+          lastWrongItems.push({ q: q.q, userAns: uAns || "(bỏ trống)", correctAns: q.ans, exp: q.exp });
+          recordWrongQuestion(q, q.modTitle);
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Đáp án đúng: ${q.ans}.</strong> [${q.modTitle}] ${q.exp}`;
+        }
+      });
+
+      const box = document.getElementById("mixed-result-banner");
+      box.classList.remove("hidden");
+      if (correct >= 8) {
+        box.className = "p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 font-bold text-sm";
+        box.innerText = `Xuất sắc! Điểm Trộn đề: ${correct}/10 câu đúng (Đạt Aim Ca 2 hôm nay)!`;
+        IELTS_CORE.markShiftKpiPassed(2, `Đạt ${correct}/10 Trộn đề Ngữ pháp! Đã mở khóa Ca 3: Nghe Dictation.`);
+        updateCa2Status();
+      } else {
+        box.className = "p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold text-sm";
+        box.innerText = `Điểm Trộn đề: ${correct}/10 câu đúng (Cần ≥ 8/10 để đạt Aim). Hãy ôn lại các chuyên đề bị sai nhé!`;
+      }
+      renderSidebar();
+    }
+
+    // =========================================================================
+    // 5. ERROR LOG MODE (SỔ TAY CÂU SAI)
+    // =========================================================================
+    function openErrorLogMode() {
+      viewMode = "errors";
+      userAnswers = {};
+      const errList = loadErrorLog();
+      renderSidebar();
+
+      const panel = document.getElementById("grammar-main-panel");
+      if (errList.length === 0) {
+        panel.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-shield-check"></i>
+            </div>
+            <h3 class="text-lg font-extrabold">Sổ tay Câu sai đang trống!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Bạn chưa có câu ngữ pháp nào làm sai hoặc đã xử lý sạch toàn bộ câu sai trước đó.</p>
+            <button onclick="selectModule('${activeModId}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Quay lại bài học</button>
+          </div>`;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600">Grammar Error Log (${errList.length} câu)</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">Luyện lại Các Câu Ngữ Pháp Từng Sai</h2>
+            <p class="text-xs text-slate-500">Làm đúng câu nào, hệ thống tự động xóa câu đó khỏi sổ lỗi.</p>
+          </div>
+          <button onclick="gradeErrorLogQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Kiểm tra &amp; Xóa lỗi đã sửa</button>
+        </div>
+        <div class="space-y-3">${renderQuestionsListHtml(errList, "errq")}</div>`;
+    }
+
+    function gradeErrorLogQuiz() {
+      const errList = loadErrorLog();
+      let fixed = 0;
+      errList.forEach((q, idx) => {
+        const uAns = userAnswers[idx] || "";
+        const ok = isAnswerCorrect(uAns, q.ans);
+        const card = document.getElementById(`qcard-${idx}`);
+        const exp = document.getElementById(`qexp-${idx}`);
+        exp.classList.remove("hidden");
+        if (ok) {
+          fixed++;
+          removeResolvedError(q.q);
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Đã vá lỗi thành công (${q.ans})!</strong> ${q.exp}`;
+        } else {
+          card.className = "p-3.5 sm:p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Vẫn chưa đúng — Đáp án: ${q.ans}.</strong> ${q.exp}`;
+        }
+      });
+      renderSidebar();
+      IELTS_CORE.showToast(`Đã sửa sạch ${fixed}/${errList.length} câu lỗi!`, fixed > 0 ? "success" : "info");
+    }
+
+    // =========================================================================
+    // 6. GEMINI AI GENERATOR & TUTOR
+    // =========================================================================
+    async function aiGenerateMoreQuestions(modId) {
+      const modules = getAllModules();
+      const idx = modules.findIndex(m => m.id === modId);
+      const m = modules[idx];
+      if (!m) return;
+
+      const btn = document.getElementById("btn-ai-gen-quiz");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang sinh đề...</span>`;
+
+      const prompt = `Tạo đúng 5 câu hỏi trắc nghiệm tiếng Anh trình độ IELTS 6.5 về chuyên đề "${m.title}".
+Trả về DUY NHẤT một mảng JSON hợp lệ theo cấu trúc:
+[{"type":"mcq","q":"câu hỏi tiếng Anh có chỗ trống ______","options":["A","B","C","D"],"ans":"đáp án đúng trùng khớp 100% với 1 phần tử trong options","exp":"giải thích ngắn gọn bằng tiếng Việt theo công thức ngữ pháp"}]`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia ra đề IELTS 6.5. Chỉ trả về mảng JSON thuần túy đúng định dạng yêu cầu."
+      });
+
+      if (res.ok && Array.isArray(res.json) && res.json.length > 0) {
+        m.questions.push(...res.json);
+        renderModuleDetail(m, idx, modules);
+        IELTS_CORE.showToast(`AI đã bổ sung thêm ${res.json.length} câu hỏi mới vào chuyên đề!`, "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được câu hỏi. Kiểm tra lại API Key trong Cài đặt!", "error");
+      }
+
+      const newBtn = document.getElementById("btn-ai-gen-quiz");
+      if (newBtn) {
+        newBtn.disabled = false;
+        newBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Tạo thêm 5 câu</span>`;
+      }
+    }
+
+    function toggleAiSidebar(forceOpen = null) {
+      const sb = document.getElementById("ai-sidebar");
+      if (forceOpen === true) sb.classList.remove("translate-x-full");
+      else if (forceOpen === false) sb.classList.add("translate-x-full");
+      else sb.classList.toggle("translate-x-full");
+    }
+
+    function appendAiMsg(role, html) {
+      const box = document.getElementById("ai-chat-messages");
+      const div = document.createElement("div");
+      if (role === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        div.className = "flex gap-2.5";
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+          <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 max-w-[88%] leading-relaxed border border-slate-200 dark:border-slate-800">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleAiSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMsg("user", q.replace(/</g, "&lt;"));
+
+      const btn = document.getElementById("ai-send-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      const res = await IELTS_CORE.callGemini(q);
+      appendAiMsg("ai", IELTS_CORE.formatMarkdown(res.text));
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    function sendQuickAi(prompt) {
+      toggleAiSidebar(true);
+      document.getElementById("ai-input").value = prompt;
+      handleAiSubmit();
+    }
+
+    function askAiCurrentTopic() {
+      const m = getAllModules().find(x => x.id === activeModId) || getAllModules()[0];
+      sendQuickAi(`Hãy hệ thống hóa chuyên đề "${m.title}" theo tư duy công thức toán học (điều kiện áp dụng, cấu trúc chuẩn, 3 lỗi sai hay gặp trong IELTS Writing Task 2 và cách sửa).`);
+    }
+
+    function askAiExplainLastMistakes() {
+      if (!lastWrongItems.length) {
+        return sendQuickAi("Tôi vừa làm bài ngữ pháp nhưng chưa có câu sai nào được ghi nhận ở lượt này. Hãy cho tôi 3 bẫy ngữ pháp khó nhất của chuyên đề này.");
+      }
+      const listTxt = lastWrongItems.map((w, i) => `${i + 1}. Câu: "${w.q}" | Tôi chọn: "${w.userAns}" | Đáp án đúng: "${w.correctAns}"`).join("\n");
+      sendQuickAi(`Tôi vừa làm sai các câu ngữ pháp sau. Hãy phân tích ngắn gọn vì sao tôi sai theo công thức vị trí từ loại/thì để tôi không bao giờ lặp lại:\n${listTxt}`);
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "2. Ngữ pháp Tư duy Ban A",
+        shiftId: 2,
+        activePage: "grammar.html"
+      });
+
+      // Cổng khóa tuần tự: Kiểm tra Ca 1 (Từ vựng) đã hoàn thành hôm nay chưa
+      IELTS_CORE.enforceShiftGate(2);
+
+      renderBanAPlaybook();
+      updateCa2Status();
+
+      // Tự động mở chuyên đề đầu tiên đã mở khóa nhưng chưa đạt >= 8/10
+      const modules = getAllModules();
+      const st = IELTS_CORE.getState();
+      let targetIdx = 0;
+      for (let i = 0; i < modules.length; i++) {
+        if (isModuleUnlocked(i, modules) && (st.grammarScores[modules[i].id] || 0) < 8) {
+          targetIdx = i;
+          break;
+        }
+      }
+      if (modules[targetIdx]) {
+        activeModId = modules[targetIdx].id;
+        renderSidebar();
+        renderModuleDetail(modules[targetIdx], targetIdx, modules);
+      }
+
+      IELTS_CORE.startActiveTracker(2, (summary) => {
+        updateCa2Status(summary);
+      });
+    });
+  </script>
+</body>
+</html>
