@@ -1,4 +1,4 @@
-const SYNC_API_URL = "DÁN_URL_WEB_APP_CỦA_BẠN_VÀO_ĐÂY";
+const SYNC_API_URL = "https://script.google.com/macros/s/AKfycbzkkTI2e6QrEO-I6c6poSj44oH8wTnhyqNbSVbAQwL9U5RwgdOGY-kikuV2yCuA6u3e6w/exec";
 const USER_PROFILE_ID = "minh_ielts_0702";
 const DICT_CACHE_KEY = "ielts_65_translate_cache_v1";
 let syncTimer = null;
