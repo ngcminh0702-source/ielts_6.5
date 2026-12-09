@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 6.5 Command Hub — Ban A Edition (v3 Modular)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-6">
+
+    <!-- ==================== 1. HERO MISSION CONTROL (120 PHÚT/NGÀY) ==================== -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-xl border border-indigo-500/30">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Left: Status & Progress -->
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+              <i class="fa-solid fa-shield-halved mr-1"></i>Kỷ luật 120 Phút / Ngày
+            </span>
+            <span id="hub-day-badge" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">
+              Hôm nay
+            </span>
+            <span id="hub-debt-pill" class="hidden text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-rose-600 text-white animate-pulse">
+              Nợ +0p từ hôm qua
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" id="hub-headline">
+              Mục tiêu hôm nay: 120 phút thực học
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1" id="hub-subline">
+              Hoàn thành tuần tự 4 Ca từ Từ vựng &rarr; Ngữ pháp/Đọc &rarr; Nghe &rarr; Viết/Nói. Rời tab hoặc đứng yên quá 60s đồng hồ tự dừng.
+            </p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="hub-progress-text" class="font-bold text-indigo-200">0 / 120 phút (0%)</span>
+              <span id="hub-remaining-clock" class="font-bold text-amber-300">Còn lại: 02:00:00</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div id="hub-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Primary Next-Mission Action Box -->
+        <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase text-amber-300 font-bold">
+              <i class="fa-solid fa-crosshairs mr-1"></i>Nhiệm vụ bắt buộc tiếp theo
+            </span>
+            <span id="hub-next-shift-tag" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/40 text-white">CA 1</span>
+          </div>
+          <div>
+            <h3 id="hub-next-title" class="text-base sm:text-lg font-extrabold text-white">Ca 1: Từ vựng SRS (20 phút)</h3>
+            <p id="hub-next-desc" class="text-xs text-slate-200 mt-1 leading-relaxed">Xử lý 100% thẻ SRS đến hạn + Cloze Test ≥ 80%</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <a id="hub-next-btn" href="vocab.html" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-play"></i>
+              <span>Vào học ngay</span>
+            </a>
+            <button onclick="toggleAiSidebar(true)" class="py-3 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-robot"></i>
+              <span>Gia sư AI</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PIPELINE 4 CA HỌC BẮT BUỘC HÔM NAY ==================== -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Pipeline Khóa Tuần Tự (Ca 1 &rarr; Ca 4)</span>
+          <h2 class="text-base sm:text-lg font-extrabold">4 Ca Thực Chiến Hôm Nay (Tổng 120 Phút)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="hub-strict-indicator" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 font-bold">
+            <i class="fa-solid fa-lock mr-1"></i>Chế độ Khóa tuần tự: BẬT
+          </span>
+        </div>
+      </div>
+
+      <div id="hub-shifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 3. THỐNG KÊ 6 KỸ NĂNG & LỊCH SỬ KỶ LUẬT 7 NGÀY ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- 6 Skill Modules -->
+      <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400">6 Web App Chuyên Biệt</span>
+            <h2 class="text-base sm:text-lg font-extrabold">Chỉ số Tiến độ Từng Kỹ năng</h2>
+          </div>
+          <button onclick="IELTS_CORE.openSettingsModal()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+            <i class="fa-solid fa-file-import mr-1"></i>Nạp gói JSON
+          </button>
+        </div>
+        <div id="hub-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 7-Day Discipline Log & Ban A Playbook -->
+      <div class="lg:col-span-4 space-y-5">
+        <!-- 7-day log -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-emerald-500"></i>Kỷ luật 7 ngày gần nhất
+            </h3>
+            <span id="hub-streak-badge" class="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-orange-50 dark:bg-orange-500/15 text-orange-600 dark:text-orange-400">
+              🔥 1 ngày
+            </span>
+          </div>
+          <div id="hub-7day-chart" class="grid grid-cols-7 gap-1.5 items-end h-28 pt-2"></div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Đạt đủ <strong>120p/ngày</strong> cột sẽ chuyển xanh lá và cộng Streak. Thiếu phút sẽ tự chuyển thành <strong>Nợ học tập</strong> vào ngày kế tiếp.
+          </p>
+        </div>
+
+        <!-- Quick Ban A Strategy Card -->
+        <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm group">
+          <summary class="cursor-pointer font-extrabold text-sm flex items-center justify-between select-none">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-atom text-indigo-500"></i>Phương pháp Ban A (Tóm tắt)
+            </span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p><strong class="text-indigo-600 dark:text-indigo-400 font-mono">1. Ngữ pháp:</strong> Giải câu như phương trình đại số <code>S + V + O + M</code>. Đạt &ge; 8/10 mới mở bài tiếp.</p>
+            <p><strong class="text-cyan-600 dark:text-cyan-400 font-mono">2. Reading:</strong> Đối chiếu mệnh đề logic Bool: <code>FALSE</code> (phủ định A &ne; B) vs <code>NOT GIVEN</code> (không giao nhau A &cap; B = &empty;).</p>
+            <p><strong class="text-amber-600 dark:text-amber-400 font-mono">3. Listening:</strong> Giải mã vật lý sóng âm (nối âm, nuốt âm, dạng yếu) qua Dictation đạt &ge; 85%.</p>
+            <p><strong class="text-emerald-600 dark:text-emerald-400 font-mono">4. Writing:</strong> Lắp ghép module chuẩn hóa — Task 1 khung 4 đoạn, Task 2 khung PEEL 4 câu/đoạn.</p>
+            <p><strong class="text-rose-600 dark:text-rose-400 font-mono">5. Speaking:</strong> Công thức phản xạ 3 bước <code>A-R-E</code> (Answer &rarr; Reason &rarr; Example).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LỘ TRÌNH 36 TUẦN (9 THÁNG — B1 ĐẾN IELTS 6.5+) ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Lộ trình 36 Tuần (6–9 Tháng • 14 giờ/tuần)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Bản đồ Chinh phục IELTS 6.5 Overall (Đồng bộ 21 sách NotebookLM)</h2>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-100 dark:bg-slate-850 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="text-[10px] text-slate-500">Hoàn thành toàn khóa</div>
+            <div id="roadmap-overall-pct" class="font-mono font-extrabold text-base text-indigo-600 dark:text-indigo-400">0%</div>
+          </div>
+          <div id="roadmap-overall-frac" class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-600 text-white">0/108</div>
+        </div>
+      </div>
+
+      <!-- 4 Phase Cards -->
+      <div id="roadmap-phase-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-sm">Chi tiết 36 Tuần (Tự động tick mốc KPI khi đạt Aim ở các Web con)</h3>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="filterPhase(0)" id="pbtn-0" class="pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tất cả (36)</button>
+          <button onclick="filterPhase(1)" id="pbtn-1" class="pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GĐ 1 (T1–8)</button>
+          <button onclick="filterPhase(2)" id="pbtn-2" class="pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GĐ 2 (T9–16)</button>
+          <button onclick="filterPhase(3)" id="pbtn-3" class="pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GĐ 3 (T17–24)</button>
+          <button onclick="filterPhase(4)" id="pbtn-4" class="pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GĐ 4 (T25–36)</button>
+        </div>
+      </div>
+
+      <!-- Weeks Accordion -->
+      <div id="roadmap-weeks-list" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GIA SƯ AI SIDEBAR ==================== -->
+  <div id="ai-sidebar" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[420px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h3 class="font-bold text-sm">Gia Sư AI — Điều Phối Ban A</h3>
+          <p class="text-[11px] text-emerald-100">Phân tích điểm yếu &amp; lập kế hoạch cày bù</p>
+        </div>
+      </div>
+      <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askAiDiagnosis()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📊 Chẩn đoán tiến độ của tôi</button>
+      <button onclick="sendQuickAi('Cho tôi lịch chia 120 phút học hôm nay tối ưu cho người khối A mục tiêu 6.5 (kéo L/R lên 7.0+).')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">⏱️ Chia lịch 120p</button>
+      <button onclick="sendQuickAi('Giải thích quy tắc logic phân biệt FALSE và NOT GIVEN trong IELTS Reading bằng ký hiệu tập hợp.')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🔍 Logic T/F/NG</button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+        <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
+          Chào bạn! Mình là Gia sư AI của hệ thống <strong>IELTS 6.5 Command Hub</strong>. Hãy bấm nút <strong>Chẩn đoán tiến độ</strong> để mình đọc điểm thực tế từ 6 web con và chỉ ra kỹ năng bạn cần cày bù ngay hôm nay!
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input type="text" id="ai-input" placeholder="Hỏi về lộ trình, ngữ pháp, chiến lược..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- CORE ENGINE -->
+  <script src="./core.js"></script>
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU LỘ TRÌNH 36 TUẦN (4 GIAI ĐOẠN — 6 ĐẾN 9 THÁNG)
+    // =========================================================================
+    const PHASES_4 = [
+      { id: 1, name: "GĐ 1: Khóa gốc Nền tảng", range: "Tuần 1 – 8 (Tháng 1–2)", band: "4.5 → 5.5", desc: "18 Ngữ pháp + 300–600 Từ SRS + 45 bài Dictation + Complete IELTS U1–5" },
+      { id: 2, name: "GĐ 2: Tăng tốc Đọc & Nghe", range: "Tuần 9 – 16 (Tháng 3–4)", band: "5.5 → 6.0", desc: "Complete IELTS U6–8 + Collins Reading & Collins Listening (Aim 26–28/40)" },
+      { id: 3, name: "GĐ 3: Chuẩn hóa Viết & Nói", range: "Tuần 17 – 24 (Tháng 5–6)", band: "6.0 → 6.5", desc: "IELTS Advantage Writing + Simon Ideas + Collins Speaking A-R-E (Aim 6.0)" },
+      { id: 4, name: "GĐ 4: Giải đề Cambridge 15–20", range: "Tuần 25 – 36 (Tháng 7–9)", band: "6.5 – 7.0+", desc: "Thực chiến bấm giờ Full Test Cam 15–20 (kéo L/R 7.0–7.5 gánh W/S 6.0+)" }
+    ];
+
+    const ROADMAP_36_WEEKS = [
+      // GĐ 1: Tuần 1 - 8
+      { w: 1, phase: 1, title: "Cấu trúc S-V-O, 6 Thì cốt lõi, Hòa hợp S-V & Nghe Số/Đánh vần", ref: "Grammar CĐ 1–3 • Vocab Ngày 1–7 • Dictation Bài 1–7", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 1, 2, 3 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 1–7 (≥ 25 từ trong SRS)", "Hoàn thành Dictation Bài 1–7 đạt ≥ 85% (Tự động tick)"] },
+      { w: 2, phase: 1, title: "Bị động, V-ing/To-V, Modal Verbs, So sánh & Âm cuối/Nối âm", ref: "Grammar CĐ 4–7 • Vocab Ngày 8–14 • Dictation Bài 8–15", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 4, 5, 6, 7 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 8–14 — Xu hướng Task 1 (≥ 55 từ)", "Hoàn thành Dictation Bài 8–15 đạt ≥ 85% (Tự động tick)"] },
+      { w: 3, phase: 1, title: "MĐ Quan hệ, Điều kiện, Liên từ, Mạo từ & Dạng yếu (Weak Forms)", ref: "Grammar CĐ 8–12 • Vocab Ngày 15–22 • Dictation Bài 16–23", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 8, 9, 10, 11, 12 (Tự động tick)", "Học & ôn SRS Từ vựng Ngày 15–22 — Giáo dục, Môi trường, Tech (≥ 90 từ)", "Hoàn thành Dictation Bài 16–23 đạt ≥ 85% (Tự động tick)"] },
+      { w: 4, phase: 1, title: "Đảo ngữ, Subjunctive, Used to, Participles & Phrasal Verbs", ref: "Grammar CĐ 13–18 • Vocab Ngày 23–30 • Dictation Bài 24–30", tasks: ["Đạt ≥ 8/10 Quiz Ngữ pháp Chuyên đề 13–18 (Tự động tick)", "Hoàn thành 150 từ Tháng 1 (Ngày 23–30) & Trộn đề Ngữ pháp ≥ 8/10", "Hoàn thành Dictation Bài 24–30 đạt ≥ 85% (Tự động tick)"] },
+      { w: 5, phase: 1, title: "Complete IELTS U1: Culture Shock, Scanning & Listening Sec 1", ref: "Reading Lab Bài 1 • Vocab Ngày 31–37 • Dictation Bài 31–34", tasks: ["Hoàn thành Reading Lab Bài 1 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 31–37 (Văn hóa & Du học)", "Hoàn thành Dictation Bài 31–34 (Section 1) + 2 chủ đề Speaking A-R-E"] },
+      { w: 6, phase: 1, title: "Complete IELTS U2: Organic Food, Matching & Listening Sec 2", ref: "Reading Lab Bài 2 • Vocab Ngày 38–45 • Dictation Bài 35–38", tasks: ["Hoàn thành Reading Lab Bài 2 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 38–45 (Sức khỏe & Nông nghiệp)", "Hoàn thành Dictation Bài 35–38 (Section 2) + 2 chủ đề Speaking A-R-E"] },
+      { w: 7, phase: 1, title: "Complete IELTS U3–4: Language, Web & Academic Listening Sec 3", ref: "Reading Lab Bài 3–4 • Vocab Ngày 46–52 • Dictation Bài 39–42", tasks: ["Hoàn thành Reading Lab Bài 3 & Bài 4 đạt ≥ 75% (Tự động tick)", "Học & Cloze Test Từ vựng Ngày 46–52 (Ngôn ngữ & Truyền thông)", "Hoàn thành Dictation Bài 39–42 (Section 3) + 2 bài Trộn đề Ngữ pháp"] },
+      { w: 8, phase: 1, title: "Chốt GĐ 1: Solar Energy, Family Structure & Kiểm tra 5.5", ref: "Reading Lab Bài 5–6 • Vocab Ngày 53–60 • Dictation Bài 43–45", tasks: ["Hoàn thành Reading Lab Bài 5 & Bài 6 đạt ≥ 75% (Tự động tick)", "Tổng kết 300 từ SRS 60 ngày & Dictation Bài 43–45 (Section 4)", "Thi thử Mini-Test L/R (Mục tiêu đạt 20–22/40 câu ≈ 5.5)"] },
+
+      // GĐ 2: Tuần 9 - 16
+      { w: 9, phase: 2, title: "Nạp Gói Tháng 3–4 & Collins Reading U1–2 (Matching Headings)", ref: "Collins Reading U1–2 • Collins Listening U1–2 • Gói JSON T3–4", tasks: ["Import gói dữ liệu JSON Tháng 3–4 từ NotebookLM vào hệ thống", "Giải 3 bài Reading dạng Matching Headings đạt ≥ 75%", "Luyện 3 bài Listening Section 1–2 phân tích bẫy đổi ý"] },
+      { w: 10, phase: 2, title: "Collins Reading U3–4 (T/F/NG, Y/N/NG) & Listening U3–4", ref: "Collins Reading U3–4 • Collins Listening U3–4 • Complete IELTS U6", tasks: ["Giải 3 bài Reading dạng T/F/NG áp dụng logic mệnh đề (≥ 75%)", "Luyện Listening Map Labelling & Multiple Choice (Section 2)", "Mở rộng thêm 70 từ học thuật & Collocations vào SRS"] },
+      { w: 11, phase: 2, title: "Collins Reading U5–6 (Summary & Completion) & Listening U5–6", ref: "Collins Reading U5–6 • Collins Listening U5–6 • Complete IELTS U7", tasks: ["Giải 3 bài Summary Completion khóa cứng từ loại trước khi điền", "Luyện Listening Section 3 (Thảo luận nhóm học thuật)", "Duy trì 20 phút SRS & 15 phút Dictation tốc độ 1.0x mỗi ngày"] },
+      { w: 12, phase: 2, title: "Collins Reading U7–8 (Matching Features) & Listening U7–8", ref: "Collins Reading U7–8 • Collins Listening U7–8 • Complete IELTS U8", tasks: ["Hoàn thành trọn bộ Complete IELTS 5.0–6.5 (Unit 8)", "Luyện bắt từ chuyển ý (Signposting) trong Listening Section 4", "Tổng hợp bảng Paraphrase Reading đạt ít nhất 100 cặp từ"] },
+      { w: 13, phase: 2, title: "Tăng tốc Đọc Passage 3 (Bấm giờ 20p/bài) & Collins U9–10", ref: "Collins Reading U9–10 • Collins Listening U9–10", tasks: ["Luyện 4 bài Passage 3 bấm giờ nghiêm ngặt 20 phút/bài", "Nghe chép chính tả 2 bài giảng khoa học tốc độ chuẩn", "Bổ sung 70 từ vựng chủ đề Khoa học & Kinh tế vào SRS"] },
+      { w: 14, phase: 2, title: "Hoàn tất bộ Collins Reading & Collins Listening (U11–12)", ref: "Collins Reading U11–12 • Collins Listening U11–12", tasks: ["Hoàn thành Practice Test cuối sách Collins Reading (≥ 26/40)", "Hoàn thành Practice Test cuối sách Collins Listening (≥ 26/40)", "Lập sổ Error Log phân loại 3 dạng câu sai nhiều nhất"] },
+      { w: 15, phase: 2, title: "The Official Cambridge Guide — Test 1 & Test 2 (Full L & R)", ref: "Official Cambridge Guide to IELTS (Test 1–2)", tasks: ["Giải Full Listening & Reading Test 1 bấm giờ 100%", "Giải Full Listening & Reading Test 2 bấm giờ 100%", "Rà soát 100% câu sai theo bảng Paraphrase và nối âm"] },
+      { w: 16, phase: 2, title: "Chốt GĐ 2: Official Guide Test 3–4 (Chạm mốc L/R 6.0–6.5)", ref: "Official Cambridge Guide to IELTS (Test 3–4)", tasks: ["Đạt ổn định Listening ≥ 26/40 (6.5) và Reading ≥ 26/40 (6.5)", "Hoàn thành ít nhất 600 từ vựng trong kho SRS", "Chuẩn bị chuyển trọng tâm sang GĐ 3: Writing & Speaking"] },
+
+      // GĐ 3: Tuần 17 - 24
+      { w: 17, phase: 3, title: "Writing Task 1: Khung 4 đoạn Line & Bar Chart (Xu hướng)", ref: "IELTS Advantage Writing Ch.7–8 • Web Writing", tasks: ["Thuộc khung 4 đoạn: Intro – Overview – Body 1 – Body 2", "Viết 3 bài Line/Bar Chart bấm giờ 20 phút & AI chấm ≥ 6.0", "Giữ nhịp 2 đề Full Reading/Listening mỗi tuần"] },
+      { w: 18, phase: 3, title: "Writing Task 1: Pie Chart, Table & So sánh số liệu", ref: "IELTS Advantage Writing Ch.8 • Official Guide Writing", tasks: ["Viết 3 bài Pie/Table dùng cấu trúc so sánh gấp bội & tỷ lệ", "Đạt AI chấm ≥ 6.0 cả 3 bài và sửa sạch lỗi giới từ by/to/of", "Luyện 4 chủ đề Speaking Part 1 theo công thức A-R-E"] },
+      { w: 19, phase: 3, title: "Writing Task 1: Maps & Process (Câu Bị động & Chuỗi bước)", ref: "IELTS Advantage Writing Ch.9 • Vocab Ngày 13–14", tasks: ["Viết 2 bài Maps & 2 bài Process đạt AI chấm ≥ 6.0", "Áp dụng thành thạo câu bị động Hiện tại đơn & Quá khứ đơn", "Luyện 3 đề Speaking Part 2 (bấm giờ 1p chuẩn bị / 2p nói)"] },
+      { w: 20, phase: 3, title: "Writing Task 2: Opinion & Discussion (Khung PEEL 4 câu)", ref: "IELTS Advantage Ch.1–2 • Simon Ideas (Education & Tech)", tasks: ["Đọc kho ý tưởng Simon chủ đề Education & Technology", "Viết 2 bài Task 2 (≥ 260 từ) bấm giờ 40p đạt AI chấm ≥ 6.0", "Giữ vững phong độ Listening & Reading ≥ 27/40"] },
+      { w: 21, phase: 3, title: "Writing Task 2: Problem–Solution & Advantages–Disadvantages", ref: "IELTS Advantage Ch.3–4 • Simon Ideas (Environment & Health)", tasks: ["Đọc kho ý tưởng Simon chủ đề Environment, Health & Cities", "Viết 2 bài Task 2 đạt AI chấm ≥ 6.0 (dùng 1 đảo ngữ + 1 câu chẻ)", "Luyện 4 đề Speaking Part 2 & Part 3 (thu âm AI chấm ≥ 6.0)"] },
+      { w: 22, phase: 3, title: "Writing Task 2: Two-Part Question & Vá lỗi Ngữ pháp", ref: "IELTS Advantage Ch.5–6 • Collins Speaking U1–6", tasks: ["Viết 2 bài Two-Part Question đạt AI chấm ≥ 6.0", "Tổng hợp bộ 10 lỗi ngữ pháp cá nhân hay mắc nhất khi viết", "Hoàn thành 6 chủ đề đầu của Collins Speaking đạt ≥ 6.0"] },
+      { w: 23, phase: 3, title: "Speaking Studio Chuyên sâu: Part 1–2–3 (Collins Speaking U7–11)", ref: "Collins Speaking U7–11 • Web Speaking", tasks: ["Ghi âm trọn bộ 6 đề Speaking Part 2 (2 phút liên tục không ngắt)", "Luyện phản xạ 20 câu hỏi mở rộng Part 3 với Gia sư AI", "Viết 1 Full Writing Test (Task 1 + Task 2 trong đúng 60 phút)"] },
+      { w: 24, phase: 3, title: "Chốt GĐ 3: Thi thử Full 4 Kỹ năng (Mục tiêu 6.0–6.5)", ref: "Official Cambridge Guide Test 5–6", tasks: ["Làm Full Test L + R + W (2h40p) & Speaking (14p)", "Đạt Writing ≥ 6.0 và Speaking ≥ 6.0 theo Rubrics AI", "Sẵn sàng nạp bộ đề thực chiến Cambridge IELTS 15–20"] },
+
+      // GĐ 4: Tuần 25 - 36 (Cambridge IELTS 15 - 20)
+      { w: 25, phase: 4, title: "Thực chiến Cambridge IELTS 15 (Test 1 & Test 2)", ref: "Cambridge IELTS 15 (Test 1–2) • Gói JSON Cam 15", tasks: ["Giải Full Listening & Reading Cam 15 Test 1–2 (Mục tiêu ≥ 28/40)", "Viết 1 Task 1 + 1 Task 2 từ Cam 15 đạt AI chấm ≥ 6.0", "Phân tích 100% câu sai vào Error Log & nạp từ mới vào SRS"] },
+      { w: 26, phase: 4, title: "Thực chiến Cambridge IELTS 15 (Test 3 & Test 4)", ref: "Cambridge IELTS 15 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 15 Test 3–4 (Mục tiêu ≥ 28/40)", "Luyện nói trọn bộ Speaking Cam 15 Test 1–4 với AI", "Nghe lại không transcript các đoạn sai trong Listening Part 3–4"] },
+      { w: 27, phase: 4, title: "Thực chiến Cambridge IELTS 16 (Test 1 & Test 2)", ref: "Cambridge IELTS 16 (Test 1–2) • Gói JSON Cam 16", tasks: ["Giải Full Listening & Reading Cam 16 Test 1–2 (Mục tiêu ≥ 29/40)", "Làm 1 Full Writing 60 phút từ Cam 16 đạt ≥ 6.0", "Ôn tập toàn bộ thẻ SRS đến hạn không để tồn đọng"] },
+      { w: 28, phase: 4, title: "Thực chiến Cambridge IELTS 16 (Test 3 & Test 4)", ref: "Cambridge IELTS 16 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 16 Test 3–4 (Mục tiêu ≥ 29/40)", "Luyện nói Full Speaking 14 phút (Cam 16 Test 3–4)", "Rà soát lỗi sai lặp lại trong Passage 3 Reading"] },
+      { w: 29, phase: 4, title: "Thực chiến Cambridge IELTS 17 (Test 1 & Test 2 — Kéo L/R 7.0)", ref: "Cambridge IELTS 17 (Test 1–2) • Gói JSON Cam 17", tasks: ["Giải Full Listening & Reading Cam 17 Test 1–2 (Mục tiêu ≥ 30/40 = 7.0)", "Viết 2 bài Task 2 bấm giờ 40p đạt AI chấm ≥ 6.5", "Luyện Shadowing 2 bài Listening Part 4 của Cam 17"] },
+      { w: 30, phase: 4, title: "Thực chiến Cambridge IELTS 17 (Test 3 & Test 4)", ref: "Cambridge IELTS 17 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 17 Test 3–4 (Mục tiêu ≥ 30/40)", "Làm 1 Full Writing Test 60p + 2 đề Speaking Full", "Cập nhật bảng từ vựng Paraphrase tủ cho Reading"] },
+      { w: 31, phase: 4, title: "Thực chiến Cambridge IELTS 18 (Test 1 & Test 2)", ref: "Cambridge IELTS 18 (Test 1–2) • Gói JSON Cam 18", tasks: ["Giải Full Listening & Reading Cam 18 Test 1–2 (Mục tiêu ≥ 30/40)", "Viết 1 Task 1 + 1 Task 2 từ Cam 18 & sửa triệt để lỗi câu", "Luyện phản xạ Speaking Part 3 tốc độ tự nhiên"] },
+      { w: 32, phase: 4, title: "Thực chiến Cambridge IELTS 18 (Test 3 & Test 4)", ref: "Cambridge IELTS 18 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 18 Test 3–4 (Mục tiêu ≥ 31/40)", "Thi thử mô phỏng áp lực phòng thi (L + R + W liền mạch)", "Tổng kết lỗi sai hay gặp nhất của bộ Cam 15–18"] },
+      { w: 33, phase: 4, title: "Sát đề mới nhất: Cambridge IELTS 19 (Test 1 & Test 2)", ref: "Cambridge IELTS 19 (Test 1–2) • Gói JSON Cam 19", tasks: ["Giải Full Listening & Reading Cam 19 Test 1–2 (Mục tiêu ≥ 31/40)", "Viết Full Writing 60p Cam 19 đạt AI chấm ≥ 6.5", "Luyện 4 đề Speaking Part 2 theo bộ đề dự đoán quý"] },
+      { w: 34, phase: 4, title: "Sát đề mới nhất: Cambridge IELTS 19 (Test 3 & Test 4)", ref: "Cambridge IELTS 19 (Test 3–4)", tasks: ["Giải Full Listening & Reading Cam 19 Test 3–4 (Mục tiêu ≥ 31/40)", "Thi thử Full 4 kỹ năng đạt ổn định Overall ≥ 6.5", "Vá sạch mọi lỗ hổng còn sót trong sổ Error Log"] },
+      { w: 35, phase: 4, title: "Tổng duyệt Đỉnh cao: Cambridge IELTS 20 (Test 1 & Test 2)", ref: "Cambridge IELTS 20 (Test 1–2) • Gói JSON Cam 20", tasks: ["Thi thử liền mạch 2h40p (Cam 20 Test 1): L ≥ 7.0, R ≥ 7.0, W ≥ 6.0", "Thi thử liền mạch 2h40p (Cam 20 Test 2): L ≥ 7.0, R ≥ 7.0, W ≥ 6.0", "Tổng ôn bộ khung Writing & 15 chủ đề Speaking tủ"] },
+      { w: 36, phase: 4, title: "Tuần về đích: Cambridge IELTS 20 (Test 3–4) & Thi thật 6.5+", ref: "Cambridge IELTS 20 (Test 3–4) • Error Log Cá nhân", tasks: ["Làm nhẹ Cam 20 Test 3–4 giữ nhịp phản xạ (không thức khuya)", "Đọc lại toàn bộ công thức Ban A & bảng Paraphrase", "Tự tin bước vào phòng thi và chinh phục IELTS 6.5+ Overall!"] }
+    ];
+
+    let activePhaseFilter = 0;
+
+    // =========================================================================
+    // 2. ĐỒNG BỘ TỰ ĐỘNG CÁC MỐC LỘ TRÌNH TỪ DỮ LIỆU 6 WEB CON
+    // =========================================================================
+    function syncAutoMilestones() {
+      const st = IELTS_CORE.getState();
+      const gs = st.grammarScores || {};
+      const ds = st.dictationScores || {};
+      const rs = st.readingScores || {};
+      const srsCount = Object.keys(st.vocabSrs || {}).length;
+
+      // Tuần 1–4: Ngữ pháp (≥ 8/10)
+      if (gs.g1 >= 8 && gs.g2 >= 8 && gs.g3 >= 8) st.roadmapCompleted["w1_t0"] = true;
+      if (gs.g4 >= 8 && gs.g5 >= 8 && gs.g6 >= 8 && gs.g7 >= 8) st.roadmapCompleted["w2_t0"] = true;
+      if (gs.g8 >= 8 && gs.g9 >= 8 && gs.g10 >= 8 && gs.g11 >= 8 && gs.g12 >= 8) st.roadmapCompleted["w3_t0"] = true;
+      if (gs.g13 >= 8 && gs.g14 >= 8 && gs.g15 >= 8 && gs.g16 >= 8 && gs.g17 >= 8 && gs.g18 >= 8) st.roadmapCompleted["w4_t0"] = true;
+
+      // Tuần 1–4: Từ vựng SRS
+      if (srsCount >= 25) st.roadmapCompleted["w1_t1"] = true;
+      if (srsCount >= 55) st.roadmapCompleted["w2_t1"] = true;
+      if (srsCount >= 90) st.roadmapCompleted["w3_t1"] = true;
+      if (srsCount >= 140) st.roadmapCompleted["w4_t1"] = true;
+
+      // Tuần 1–4: Dictation (≥ 85%)
+      if ([1,2,3,4,5,6,7].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w1_t2"] = true;
+      if ([8,9,10,11,12,13,14,15].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w2_t2"] = true;
+      if ([16,17,18,19,20,21,22,23].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w3_t2"] = true;
+      if ([24,25,26,27,28,29,30].every(id => (ds[id] || 0) >= 85)) st.roadmapCompleted["w4_t2"] = true;
+
+      // Tuần 5–8: Reading Lab (≥ 75%)
+      const rPass = id => {
+        const rec = rs[id];
+        if (!rec) return false;
+        return typeof rec === "number" ? rec >= 3 : (rec.pct || 0) >= 75;
+      };
+      if (rPass("r1")) st.roadmapCompleted["w5_t0"] = true;
+      if (rPass("r2")) st.roadmapCompleted["w6_t0"] = true;
+      if (rPass("r3") && rPass("r4")) st.roadmapCompleted["w7_t0"] = true;
+      if (rPass("r5") && rPass("r6")) st.roadmapCompleted["w8_t0"] = true;
+
+      IELTS_CORE.saveState();
+    }
+
+    // =========================================================================
+    // 3. RENDER HERO, 4 CA HỌC, 6 KỸ NĂNG & BIỂU ĐỒ 7 NGÀY
+    // =========================================================================
+    function formatHHMMSS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateHeroLive(summary) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const todayType = IELTS_CORE.isEvenDay() ? "Ngày chẵn (Ưu tiên Writing)" : "Ngày lẻ (Ưu tiên Speaking)";
+      document.getElementById("hub-day-badge").innerText = `${IELTS_CORE.getTodayStr()} • ${todayType}`;
+
+      const debtPill = document.getElementById("hub-debt-pill");
+      if (s.debtMin > 0) {
+        debtPill.classList.remove("hidden");
+        debtPill.innerText = `⚠️ Nợ +${s.debtMin}p từ hôm qua`;
+      } else {
+        debtPill.classList.add("hidden");
+      }
+
+      document.getElementById("hub-headline").innerText =
+        s.doneMin >= s.totalReqMin
+          ? `Xuất sắc! Đã đạt KPI ${s.totalReqMin} phút hôm nay`
+          : `Mục tiêu hôm nay: ${s.totalReqMin} phút thực học`;
+
+      document.getElementById("hub-progress-text").innerText = `${s.doneMin} / ${s.totalReqMin} phút (${s.pct}%)`;
+      document.getElementById("hub-remaining-clock").innerText = s.remSec > 0 ? `Còn lại: ${formatHHMMSS(s.remSec)}` : "Đã hoàn thành đủ giờ!";
+      document.getElementById("hub-progress-bar").style.width = `${s.pct}%`;
+
+      // Next Mission Card
+      const nextShift = IELTS_CORE.DAILY_SHIFTS[s.nextShiftId - 1];
+      const nextUrl = IELTS_CORE.getShiftTargetUrl(s.nextShiftId);
+      const nextBtn = document.getElementById("hub-next-btn");
+
+      if (s.allShiftsPassed && s.doneMin >= s.totalReqMin) {
+        document.getElementById("hub-next-shift-tag").innerText = "HOÀN THÀNH";
+        document.getElementById("hub-next-title").innerText = "Trọn vẹn 4/4 Ca & Đủ 120 phút!";
+        document.getElementById("hub-next-desc").innerText = "Bạn có thể ôn thêm SRS hoặc giải thêm 1 bài Reading/Dictation để bứt tốc lên 7.0.";
+        nextBtn.href = "vocab.html";
+        nextBtn.innerHTML = `<i class="fa-solid fa-star"></i><span>Ôn thêm Từ vựng SRS</span>`;
+      } else {
+        document.getElementById("hub-next-shift-tag").innerText = nextShift.code;
+        document.getElementById("hub-next-title").innerText = `${nextShift.code}: ${nextShift.name} (${nextShift.targetMin} phút)`;
+        document.getElementById("hub-next-desc").innerText = nextShift.aimText;
+        nextBtn.href = nextUrl;
+        nextBtn.innerHTML = `<i class="fa-solid fa-play"></i><span>Bắt đầu ${nextShift.code} ngay</span>`;
+      }
+
+      // Strict Mode Indicator
+      const st = IELTS_CORE.getState();
+      const strictEl = document.getElementById("hub-strict-indicator");
+      if (st.strictMode) {
+        strictEl.className = "text-[11px] font-mono px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 font-bold";
+        strictEl.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Khóa tuần tự: BẬT`;
+      } else {
+        strictEl.className = "text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700 font-bold";
+        strictEl.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i>Khóa tuần tự: TẮT`;
+      }
+    }
+
+    function renderShiftsGrid() {
+      const s = IELTS_CORE.getStudySummary();
+      const html = IELTS_CORE.DAILY_SHIFTS.map(sh => {
+        const doneMin = Math.floor((s.shiftSeconds[sh.id] || 0) / 60);
+        const passed = !!s.shiftKpiPassed[sh.id];
+        const gate = IELTS_CORE.checkShiftGate(sh.id);
+        const locked = !gate.allowed;
+        const pct = Math.min(100, Math.round((doneMin / sh.targetMin) * 100));
+        const primaryUrl = IELTS_CORE.getShiftTargetUrl(sh.id);
+
+        let statusBadge = `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Đang mở</span>`;
+        let cardBorder = "border-indigo-400/60 dark:border-indigo-500/50 bg-white dark:bg-slate-900";
+        if (passed) {
+          statusBadge = `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Đạt Aim</span>`;
+          cardBorder = "border-emerald-500/50 bg-emerald-50/30 dark:bg-emerald-950/20";
+        } else if (locked) {
+          statusBadge = `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500"><i class="fa-solid fa-lock mr-1"></i>Đang khóa</span>`;
+          cardBorder = "border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 opacity-75";
+        }
+
+        // Nút mở phụ cho Ca 2 (Grammar/Reading) và Ca 4 (Writing/Speaking)
+        let actionBtns = "";
+        if (locked) {
+          actionBtns = `<div class="w-full py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 font-bold text-xs text-center cursor-not-allowed"><i class="fa-solid fa-lock mr-1"></i>Xong Ca ${sh.id - 1} để mở</div>`;
+        } else if (sh.id === 2) {
+          actionBtns = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="grammar.html" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] text-center transition">Ngữ pháp</a>
+              <a href="reading.html" class="py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] text-center transition">Reading</a>
+            </div>`;
+        } else if (sh.id === 4) {
+          actionBtns = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="writing.html" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] text-center transition">Writing</a>
+              <a href="speaking.html" class="py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-[11px] text-center transition">Speaking</a>
+            </div>`;
+        } else {
+          actionBtns = `<a href="${primaryUrl}" class="block w-full py-2 rounded-xl ${passed ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-indigo-600 hover:bg-indigo-500'} text-white font-bold text-xs text-center transition">${passed ? 'Luyện thêm' : 'Vào học ngay &rarr;'}</a>`;
+        }
+
+        return `
+          <div class="rounded-2xl border ${cardBorder} p-4 shadow-sm flex flex-col justify-between space-y-3 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400">${sh.code} &bull; ${sh.targetMin}p</span>
+                ${statusBadge}
+              </div>
+              <h3 class="font-extrabold text-sm flex items-center gap-2">
+                <i class="fa-solid ${sh.icon} text-indigo-500"></i>${sh.name}
+              </h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${sh.aimText}</p>
+            </div>
+            <div class="space-y-2.5">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-mono text-slate-500">
+                  <span>Thực học ca này</span>
+                  <span class="font-bold">${doneMin}/${sh.targetMin}p</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full ${passed ? 'bg-emerald-500' : 'bg-indigo-500'} rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+              ${actionBtns}
+            </div>
+          </div>`;
+      }).join("");
+      document.getElementById("hub-shifts-grid").innerHTML = html;
+    }
+
+    function renderSkillsGrid() {
+      const st = IELTS_CORE.getState();
+      const srsTotal = Object.keys(st.vocabSrs || {}).length;
+      const srsDue = IELTS_CORE.getDueSrsWords().length;
+      const grammarPassed = Object.values(st.grammarScores || {}).filter(v => v >= 8).length;
+      const dictPassed = Object.values(st.dictationScores || {}).filter(v => v >= 85).length;
+      const readPassed = Object.values(st.readingScores || {}).filter(r => (typeof r === "number" ? r >= 3 : (r.pct || 0) >= 75)).length;
+      const writeList = st.writingHistory || [];
+      const speakList = st.speakingHistory || [];
+
+      const avgBand = arr => {
+        if (!arr.length) return "—";
+        const sum = arr.reduce((a, b) => a + (parseFloat(b.band) || 0), 0);
+        return (sum / arr.length).toFixed(1);
+      };
+
+      const cards = [
+        { href: "vocab.html", icon: "fa-layer-group", color: "indigo", title: "1. Từ vựng SRS", stat: `${srsTotal} từ`, sub: `${srsDue} thẻ đến hạn ôn`, aim: "Aim: 100% SRS + ≥80% Cloze" },
+        { href: "grammar.html", icon: "fa-square-root-variable", color: "cyan", title: "2. Ngữ pháp Ban A", stat: `${grammarPassed}/18`, sub: "Chuyên đề đạt chuẩn", aim: "Aim: ≥ 8/10 điểm/CĐ" },
+        { href: "reading.html", icon: "fa-book-open-reader", color: "sky", title: "3. Reading Lab", stat: `${readPassed} bài`, sub: "Bài đọc đạt chuẩn", aim: "Aim: ≥ 75% (≈ 7.0 IELTS)" },
+        { href: "listening.html", icon: "fa-headphones", color: "amber", title: "4. Nghe Dictation", stat: `${dictPassed}/45`, sub: "Bài Dictation đạt Aim", aim: "Aim: ≥ 85% chính xác" },
+        { href: "writing.html", icon: "fa-pen-nib", color: "emerald", title: "5. Writing Lab", stat: `${writeList.length} bài`, sub: `Band TB: ${avgBand(writeList)}`, aim: "Aim: ≥ Band 6.0 (AI chấm)" },
+        { href: "speaking.html", icon: "fa-microphone-lines", color: "rose", title: "6. Speaking Studio", stat: `${speakList.length} bài`, sub: `Band TB: ${avgBand(speakList)}`, aim: "Aim: ≥ Band 6.0 (A-R-E)" }
+      ];
+
+      document.getElementById("hub-skills-grid").innerHTML = cards.map(c => `
+        <a href="${c.href}" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 hover:border-indigo-500/60 p-4 transition flex flex-col justify-between space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <i class="fa-solid ${c.icon}"></i>
+            </div>
+            <span class="font-mono font-extrabold text-sm text-slate-900 dark:text-white">${c.stat}</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-xs sm:text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${c.title}</h3>
+            <p class="text-[11px] text-slate-500">${c.sub}</p>
+          </div>
+          <div class="text-[10px] font-mono text-slate-400 pt-1.5 border-t border-slate-200/70 dark:border-slate-800">${c.aim}</div>
+        </a>`).join("");
+    }
+
+    function render7DayChart() {
+      const st = IELTS_CORE.getState();
+      const log = st.studyLog || {};
+      const s = IELTS_CORE.getStudySummary();
+      document.getElementById("hub-streak-badge").innerText = `🔥 ${s.streak} ngày`;
+
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const label = `${d.getDate()}/${d.getMonth() + 1}`;
+        const isToday = i === 0;
+        const mins = isToday ? s.doneMin : (log[key]?.minutes || 0);
+        const req = isToday ? s.totalReqMin : (log[key]?.required || 120);
+        const passed = mins >= req;
+        const hPct = Math.max(8, Math.min(100, Math.round((mins / req) * 100)));
+        days.push({ label, mins, passed, isToday, hPct });
+      }
+
+      document.getElementById("hub-7day-chart").innerHTML = days.map(d => `
+        <div class="flex flex-col items-center justify-end h-full gap-1">
+          <span class="text-[9px] font-mono font-bold text-slate-400">${d.mins}p</span>
+          <div class="w-full flex-1 flex items-end bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden p-0.5">
+            <div class="w-full rounded-md transition-all ${d.passed ? 'bg-emerald-500' : (d.isToday ? 'bg-indigo-500' : (d.mins > 0 ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'))}" style="height:${d.hPct}%"></div>
+          </div>
+          <span class="text-[9px] font-mono ${d.isToday ? 'font-extrabold text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}">${d.label}</span>
+        </div>`).join("");
+    }
+
+    // =========================================================================
+    // 4. RENDER LỘ TRÌNH 36 TUẦN
+    // =========================================================================
+    function filterPhase(pId) {
+      activePhaseFilter = pId;
+      document.querySelectorAll(".pfilter-btn").forEach(btn => {
+        btn.className = "pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+      });
+      const active = document.getElementById(`pbtn-${pId}`);
+      if (active) active.className = "pfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white";
+      renderRoadmap();
+    }
+
+    function toggleRoadmapTask(key) {
+      const st = IELTS_CORE.getState();
+      st.roadmapCompleted[key] = !st.roadmapCompleted[key];
+      IELTS_CORE.saveState();
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      syncAutoMilestones();
+      const st = IELTS_CORE.getState();
+      let totalT = 0, doneT = 0;
+
+      ROADMAP_36_WEEKS.forEach(wk => {
+        wk.tasks.forEach((_, idx) => {
+          totalT++;
+          if (st.roadmapCompleted[`w${wk.w}_t${idx}`]) doneT++;
+        });
+      });
+
+      const pctAll = Math.round((doneT / totalT) * 100);
+      document.getElementById("roadmap-overall-pct").innerText = `${pctAll}%`;
+      document.getElementById("roadmap-overall-frac").innerText = `${doneT}/${totalT}`;
+
+      // 4 Phase Summary Cards
+      document.getElementById("roadmap-phase-cards").innerHTML = PHASES_4.map(p => {
+        const wks = ROADMAP_36_WEEKS.filter(w => w.phase === p.id);
+        let pT = 0, pD = 0;
+        wks.forEach(wk => wk.tasks.forEach((_, idx) => { pT++; if (st.roadmapCompleted[`w${wk.w}_t${idx}`]) pD++; }));
+        const pct = Math.round((pD / pT) * 100);
+        return `
+          <div onclick="filterPhase(${p.id})" class="cursor-pointer rounded-xl border ${activePhaseFilter === p.id ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-slate-200 dark:border-slate-800'} bg-slate-50/70 dark:bg-slate-850 p-3.5 hover:border-indigo-500/60 transition space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>${p.range}</span>
+              <span class="font-extrabold text-indigo-600 dark:text-indigo-400">${pct}%</span>
+            </div>
+            <h4 class="font-extrabold text-xs sm:text-sm">${p.name}</h4>
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">Aim: ${p.band}</div>
+            <p class="text-[11px] text-slate-500 leading-snug">${p.desc}</p>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden pt-0">
+              <div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      // Filtered Weeks List
+      const list = activePhaseFilter === 0 ? ROADMAP_36_WEEKS : ROADMAP_36_WEEKS.filter(w => w.phase === activePhaseFilter);
+      document.getElementById("roadmap-weeks-list").innerHTML = list.map(wk => {
+        const wDone = wk.tasks.filter((_, idx) => st.roadmapCompleted[`w${wk.w}_t${idx}`]).length;
+        const complete = wDone === wk.tasks.length;
+        const openByDefault = wk.w <= 4;
+        return `
+          <details ${openByDefault ? "open" : ""} class="group rounded-xl border ${complete ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850/60'} overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 flex flex-wrap items-center justify-between gap-2 select-none hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${complete ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}">T.${wk.w}</span>
+                <div>
+                  <h4 class="font-bold text-xs sm:text-sm">${wk.title}</h4>
+                  <p class="text-[11px] text-slate-500">${wk.ref}</p>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold ${complete ? 'text-emerald-600' : 'text-slate-500'}">${wDone}/${wk.tasks.length}</span>
+            </summary>
+            <div class="px-4 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5 bg-white dark:bg-slate-900">
+              ${wk.tasks.map((t, idx) => {
+                const key = `w${wk.w}_t${idx}`;
+                const checked = !!st.roadmapCompleted[key];
+                return `
+                  <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-850">
+                    <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleRoadmapTask('${key}')" class="mt-0.5 w-4 h-4 rounded text-indigo-600 cursor-pointer" />
+                    <span class="${checked ? 'line-through text-slate-400' : ''}">${t}</span>
+                  </label>`;
+              }).join("")}
+            </div>
+          </details>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. GIA SƯ AI SIDEBAR LOGIC
+    // =========================================================================
+    function toggleAiSidebar(forceOpen = null) {
+      const sb = document.getElementById("ai-sidebar");
+      if (forceOpen === true) sb.classList.remove("translate-x-full");
+      else if (forceOpen === false) sb.classList.add("translate-x-full");
+      else sb.classList.toggle("translate-x-full");
+    }
+
+    function appendAiMsg(role, html) {
+      const box = document.getElementById("ai-chat-messages");
+      const div = document.createElement("div");
+      if (role === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        div.className = "flex gap-2.5";
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+          <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 max-w-[88%] leading-relaxed border border-slate-200 dark:border-slate-800">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleAiSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMsg("user", q.replace(/</g, "&lt;"));
+
+      const btn = document.getElementById("ai-send-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      const res = await IELTS_CORE.callGemini(q);
+      appendAiMsg("ai", IELTS_CORE.formatMarkdown(res.text));
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    function sendQuickAi(prompt) {
+      toggleAiSidebar(true);
+      document.getElementById("ai-input").value = prompt;
+      handleAiSubmit();
+    }
+
+    function askAiDiagnosis() {
+      const st = IELTS_CORE.getState();
+      const s = IELTS_CORE.getStudySummary();
+      const grammarDone = Object.values(st.grammarScores || {}).filter(v => v >= 8).length;
+      const dictDone = Object.values(st.dictationScores || {}).filter(v => v >= 85).length;
+      const srsTotal = Object.keys(st.vocabSrs || {}).length;
+      const prompt = `Đây là dữ liệu học tập IELTS 6.5 hiện tại của tôi (tư duy Ban A, mục tiêu 120 phút/ngày):
+- Hôm nay đã học: ${s.doneMin}/${s.totalReqMin} phút (Nợ hôm qua: ${s.debtMin}p, Streak: ${s.streak} ngày)
+- Số từ vựng trong SRS: ${srsTotal} từ (Đang đến hạn ôn: ${s.dueSrsCount})
+- Ngữ pháp đạt ≥ 8/10: ${grammarDone}/18 chuyên đề
+- Nghe Dictation đạt ≥ 85%: ${dictDone}/45 bài
+- Writing đã chấm: ${(st.writingHistory || []).length} bài | Speaking đã chấm: ${(st.speakingHistory || []).length} bài
+Hãy chẩn đoán ngắn gọn điểm yếu lớn nhất hiện tại và chỉ định rõ 3 việc tôi cần làm ngay trong hôm nay để không bị tụt tiến độ.`;
+      sendQuickAi(prompt);
+    }
+
+    // =========================================================================
+    // 6. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "IELTS 6.5 Command Hub",
+        shiftId: 0,
+        activePage: "index.html"
+      });
+
+      updateHeroLive();
+      renderShiftsGrid();
+      renderSkillsGrid();
+      render7DayChart();
+      renderRoadmap();
+
+      // Đăng ký cập nhật live mỗi giây trên Hub
+      IELTS_CORE.startActiveTracker(0, (summary) => {
+        updateHeroLive(summary);
+      });
+    });
+  </script>
+</body>
+</html>
