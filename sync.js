@@ -1,6 +1,6 @@
 const SYNC_API_URL = "DÁN_URL_WEB_APP_CỦA_BẠN_VÀO_ĐÂY";
 const USER_PROFILE_ID = "minh_ielts_0702";
-const DICT_CACHE_KEY = "gemini_ielts_dict_cache";
+const DICT_CACHE_KEY = "ielts_65_translate_cache_v1";
 let syncTimer = null;
 
 // 1. Kéo đồng thời Tiến độ học (UserData) & Từ điển AI (Dict) từ Google Sheets về máy
