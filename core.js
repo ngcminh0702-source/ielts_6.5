@@ -1,9 +1,13 @@
 /**
  * ============================================================================
- * IELTS 6.5 COMMAND CENTER — BAN A EDITION (MODULAR CORE ENGINE v3.0)
+ * IELTS 6.5 COMMAND CENTER — BAN A EDITION (MODULAR CORE ENGINE v3.1)
  * Repo: ngcminh0702-source/ielts_6.5
  * ============================================================================
- * Bộ não dùng chung cho toàn bộ 7 trang HTML trên GitHub Pages:
+ * Cập nhật v3.1:
+ *   + Bôi đen bất kỳ từ / cụm từ / câu nào trên MỌI trang -> Dịch nghĩa tức thì (AI + Cache + Lưu SRS)
+ *   + Tích hợp trang mới: phrasal.html (7. Phrasal Verbs theo sách English Phrasal Verbs in Use)
+ *
+ * Bộ não dùng chung cho toàn bộ 8 trang HTML trên GitHub Pages:
  *   0. index.html      (Command Hub & Lộ trình 36 tuần)
  *   1. vocab.html      (Ca 1: 20p — Từ vựng SRS + Cloze Test)
  *   2. grammar.html    (Ca 2: 30p — 18 Chuyên đề Ngữ pháp Ban A, Aim >= 8/10)
@@ -11,24 +15,27 @@
  *   4. listening.html  (Ca 3: 40p — Dictation >= 85% & Đề Listening)
  *   5. writing.html    (Ca 4: 30p — Writing Task 1/2, AI chấm >= 6.0)
  *   6. speaking.html   (Ca 4: 30p — Speaking A-R-E, AI chấm >= 6.0)
+ *   7. phrasal.html    (Ca 1: Phrasal Verbs theo English Phrasal Verbs in Use)
  */
 
 window.IELTS_CORE = (() => {
   "use strict";
 
   const STORAGE_KEY = "ielts_65_ban_a_modular_v3";
+  const TRANS_CACHE_KEY = "ielts_65_translate_cache_v1";
 
   // 4 Ca học cưỡng chế mỗi ngày (Tổng chuẩn = 120 phút/ngày)
   const DAILY_SHIFTS = [
     {
       id: 1,
       code: "CA 1",
-      name: "Từ vựng SRS",
+      name: "Từ vựng SRS & Phrasal",
       targetMin: 20,
       page: "vocab.html",
+      altPage: "phrasal.html",
       icon: "fa-layer-group",
       color: "indigo",
-      aimText: "Xử lý 100% thẻ SRS đến hạn + Cloze Test ≥ 80%"
+      aimText: "Xử lý 100% thẻ SRS đến hạn + Cloze Test ≥ 80% (hoặc Phrasal Verbs ≥ 8/10)"
     },
     {
       id: 2,
@@ -90,7 +97,7 @@ window.IELTS_CORE = (() => {
   ];
 
   // =========================================================================
-  // 1. STATE & PERSISTENCE (LOCALSTORAGE DÙNG CHUNG 7 TRANG)
+  // 1. STATE & PERSISTENCE (LOCALSTORAGE DÙNG CHUNG 8 TRANG)
   // =========================================================================
   function getTodayStr() {
     const d = new Date();
@@ -106,13 +113,14 @@ window.IELTS_CORE = (() => {
 
   function getDefaultState() {
     return {
-      version: 3,
+      version: 3.1,
       theme: "light",
       accent: "en-GB",
       apiKey: "",
       geminiModel: "gemini-4-hydrogen",
       customModel: "",
       strictMode: true,
+      enableSelectionTranslate: true,
       streak: 1,
       lastDate: getTodayStr(),
       // Hệ thống ép học 120 phút/ngày + Nợ phút
@@ -121,19 +129,20 @@ window.IELTS_CORE = (() => {
       todaySeconds: 0,
       shiftSeconds: { 1: 0, 2: 0, 3: 0, 4: 0 },
       shiftKpiPassed: { 1: false, 2: false, 3: false, 4: false },
-      studyLog: {}, // { "2026-12-09": { minutes: 120, passed: true } }
+      studyLog: {},
       // Tiến độ học tập từng kỹ năng
-      roadmapCompleted: {},   // "w1_t0": true
-      grammarScores: {},      // "g1": 9 (thang 10)
-      vocabSrs: {},           // "word": { interval: 2, due: ts, reps: 1, meaning, ipa, pos, example }
+      roadmapCompleted: {},
+      grammarScores: {},
+      phrasalScores: {},      // "pv1": 9 (thang 10)
+      vocabSrs: {},
       customVocab: [],
-      dictationScores: {},    // "1": 92 (thang 100%)
-      readingScores: {},      // "r1": { correct: 4, total: 4, pct: 100 }
-      writingHistory: [],     // [{ id, date, taskType, topic, wordCount, band, feedback }]
-      speakingHistory: [],    // [{ id, date, topic, part, band, feedback }]
-      // Gói dữ liệu mở rộng nạp từ NotebookLM (Tháng 3-9 & Cam 15-20)
+      dictationScores: {},
+      readingScores: {},
+      writingHistory: [],
+      speakingHistory: [],
       customPacks: {
         grammar: [],
+        phrasal: [],
         reading: [],
         dictation: [],
         writing: [],
@@ -158,6 +167,7 @@ window.IELTS_CORE = (() => {
         shiftSeconds: { ...def.shiftSeconds, ...(parsed.shiftSeconds || {}) },
         shiftKpiPassed: { ...def.shiftKpiPassed, ...(parsed.shiftKpiPassed || {}) },
         customPacks: { ...def.customPacks, ...(parsed.customPacks || {}) },
+        phrasalScores: { ...(parsed.phrasalScores || {}) },
         studyLog: { ...(parsed.studyLog || {}) }
       };
     } catch (e) {
@@ -173,7 +183,6 @@ window.IELTS_CORE = (() => {
     }
   }
 
-  // Đồng bộ tự động nếu mở nhiều tab
   window.addEventListener("storage", (e) => {
     if (e.key === STORAGE_KEY) {
       state = loadState();
@@ -181,7 +190,6 @@ window.IELTS_CORE = (() => {
     }
   });
 
-  // Kiểm tra sang ngày mới -> Ghi lịch sử + Tính phạt nợ phút (Debt Penalty)
   function checkNewDayRollover() {
     const today = getTodayStr();
     if (state.lastDate !== today) {
@@ -198,7 +206,6 @@ window.IELTS_CORE = (() => {
       };
 
       if (deficit > 0) {
-        // Phạt nợ tối đa 120p để vẫn khả thi cày bù
         state.debtMinutes = Math.min(120, deficit);
         state.streak = 0;
       } else {
@@ -246,7 +253,6 @@ window.IELTS_CORE = (() => {
     const isIdle = (Date.now() - lastInteractionTs) > 60000;
     const isCounting = document.visibilityState === "visible" && !isIdle && !isLockdownOpen();
 
-    // Tìm Ca tiếp theo chưa đạt KPI
     let nextShiftId = 4;
     let allShiftsPassed = true;
     for (let i = 1; i <= 4; i++) {
@@ -295,7 +301,6 @@ window.IELTS_CORE = (() => {
           state.shiftSeconds[currentShiftId] = (state.shiftSeconds[currentShiftId] || 0) + 1;
         }
 
-        // Cập nhật log hôm nay
         const today = getTodayStr();
         const doneMin = Math.floor(state.todaySeconds / 60);
         const totalReq = (state.dailyTargetMinutes || 120) + (state.debtMinutes || 0);
@@ -305,7 +310,6 @@ window.IELTS_CORE = (() => {
           passed: doneMin >= totalReq
         };
 
-        // Đếm ngược Pop-up Lockdown mỗi 45 phút
         state.lockdownSecondsLeft = (state.lockdownSecondsLeft || 45 * 60) - 1;
         if (state.lockdownSecondsLeft <= 0) {
           state.lockdownSecondsLeft = (state.lockdownIntervalMin || 45) * 60;
@@ -330,7 +334,6 @@ window.IELTS_CORE = (() => {
   function getShiftTargetUrl(shiftId) {
     if (shiftId === 1) return "vocab.html";
     if (shiftId === 2) {
-      // Nếu đã xong ít nhất 12/18 chuyên đề ngữ pháp -> gợi ý Reading, còn lại ưu tiên Grammar
       const grammarDone = Object.values(state.grammarScores || {}).filter((s) => s >= 8).length;
       return grammarDone >= 12 ? "reading.html" : "grammar.html";
     }
@@ -463,25 +466,23 @@ window.IELTS_CORE = (() => {
   function addVocabToSrs(vocabObj) {
     if (!vocabObj || !vocabObj.word) return;
     const lower = vocabObj.word.trim().toLowerCase();
-    const exists = (state.customVocab || []).some((v) => v.word.toLowerCase() === lower);
-    if (!exists) {
-      state.customVocab.push({
-        day: vocabObj.day || 60,
-        word: lower,
-        ipa: vocabObj.ipa || "/—/",
-        pos: vocabObj.pos || "vocab",
-        meaning: vocabObj.meaning || "Từ lưu từ Reading/Listening",
-        family: vocabObj.family || "—",
-        collocation: vocabObj.collocation || "—",
-        example: vocabObj.example || ""
-      });
-    }
-    recordSrs(lower, 1, {
+    const existingIdx = (state.customVocab || []).findIndex((v) => v.word.toLowerCase() === lower);
+    const entry = {
+      day: vocabObj.day || 60,
+      word: lower,
       ipa: vocabObj.ipa || "/—/",
       pos: vocabObj.pos || "vocab",
       meaning: vocabObj.meaning || "Từ đã lưu",
+      family: vocabObj.family || "—",
+      collocation: vocabObj.collocation || "—",
       example: vocabObj.example || ""
-    });
+    };
+    if (existingIdx === -1) {
+      state.customVocab.push(entry);
+    } else if (vocabObj.meaning && vocabObj.meaning !== "Từ đã lưu") {
+      state.customVocab[existingIdx] = { ...state.customVocab[existingIdx], ...entry };
+    }
+    recordSrs(lower, 1, entry);
   }
 
   function getDueSrsWords() {
@@ -504,15 +505,12 @@ window.IELTS_CORE = (() => {
 
   function buildLockdownPool() {
     const pool = [];
-    // Ưu tiên từ SRS đã học hoặc đến hạn
     Object.values(state.vocabSrs || {}).forEach((v) => {
       if (v && v.word && v.meaning) pool.push(v);
     });
-    // Thêm từ customVocab
     (state.customVocab || []).forEach((v) => {
       if (v && v.word && !pool.some((p) => p.word === v.word)) pool.push(v);
     });
-    // Thêm từ biến toàn cục nếu trang có load data_vocab
     if (Array.isArray(window.VOCAB_DATA_POOL)) {
       window.VOCAB_DATA_POOL.forEach((v) => {
         if (v && v.word && !pool.some((p) => p.word === v.word)) pool.push(v);
@@ -579,7 +577,262 @@ window.IELTS_CORE = (() => {
   }
 
   // =========================================================================
-  // 6. GEMINI API ENGINE (HỖ TRỢ MODEL 2026 + RETRY + JSON MODE)
+  // 6. HIGHLIGHT-TO-TRANSLATE ENGINE (BÔI ĐEN DỊCH TỨC THÌ TRÊN MỌI TRANG)
+  // =========================================================================
+  let selectedTextBuf = "";
+  let lastTranslatedResult = null;
+  let selectionDebounce = null;
+
+  function loadTransCache() {
+    try {
+      return JSON.parse(localStorage.getItem(TRANS_CACHE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveTransCache(cache) {
+    try {
+      const keys = Object.keys(cache);
+      if (keys.length > 250) {
+        keys.slice(0, keys.length - 250).forEach((k) => delete cache[k]);
+      }
+      localStorage.setItem(TRANS_CACHE_KEY, JSON.stringify(cache));
+    } catch (e) {}
+  }
+
+  function lookupLocalDictionary(text) {
+    const clean = text.trim().toLowerCase();
+    // 1. Check SRS / customVocab
+    const srsHit = state.vocabSrs[clean];
+    if (srsHit && srsHit.meaning && !srsHit.meaning.startsWith("Từ lưu từ")) {
+      return {
+        source: "Kho SRS cục bộ",
+        translation: srsHit.meaning,
+        ipa: srsHit.ipa || "",
+        pos: srsHit.pos || "",
+        collocation: srsHit.collocation || "",
+        note: srsHit.example || ""
+      };
+    }
+    // 2. Check VOCAB_DATA_POOL if loaded
+    if (Array.isArray(window.VOCAB_DATA_POOL)) {
+      const vHit = window.VOCAB_DATA_POOL.find((v) => v.word.toLowerCase() === clean);
+      if (vHit) {
+        return {
+          source: "Từ điển IELTS 60 Ngày",
+          translation: vHit.meaning,
+          ipa: vHit.ipa || "",
+          pos: vHit.pos || "",
+          collocation: vHit.collocation || "",
+          note: vHit.example || ""
+        };
+      }
+    }
+    // 3. Check PHRASAL_VERBS_DATA if loaded
+    if (Array.isArray(window.PHRASAL_VERBS_DATA)) {
+      for (const mod of window.PHRASAL_VERBS_DATA) {
+        const pvHit = (mod.items || []).find((it) => it.pv.toLowerCase() === clean);
+        if (pvHit) {
+          return {
+            source: "English Phrasal Verbs in Use",
+            translation: pvHit.meaning,
+            ipa: pvHit.grammar || "",
+            pos: "phrasal verb",
+            collocation: pvHit.formalEq ? `Đồng nghĩa học thuật: ${pvHit.formalEq}` : "",
+            note: pvHit.example || ""
+          };
+        }
+      }
+    }
+    // 4. Check translation cache
+    const cache = loadTransCache();
+    if (cache[clean]) {
+      return { ...cache[clean], source: "Bộ nhớ đệm (0ms)" };
+    }
+    return null;
+  }
+
+  function hideSelectionBar() {
+    const bar = document.getElementById("core-sel-bar");
+    if (bar) bar.classList.add("hidden");
+  }
+
+  function closeTranslatePopup() {
+    const pop = document.getElementById("core-trans-popup");
+    if (pop) pop.classList.add("hidden");
+  }
+
+  function positionFloatingEl(el, rect) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const elW = el.offsetWidth || 220;
+    const elH = el.offsetHeight || 44;
+
+    let left = rect.left + (rect.width / 2) - (elW / 2);
+    left = Math.max(10, Math.min(vw - elW - 10, left));
+
+    let top = rect.top - elH - 10;
+    if (top < 64) {
+      top = Math.min(vh - elH - 10, rect.bottom + 10);
+    }
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+  }
+
+  function handleTextSelectionEvent(evt) {
+    if (state.enableSelectionTranslate === false) return;
+    if (evt && evt.target && evt.target.closest && (evt.target.closest("#core-sel-bar") || evt.target.closest("#core-trans-popup"))) {
+      return;
+    }
+
+    clearTimeout(selectionDebounce);
+    selectionDebounce = setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) {
+        hideSelectionBar();
+        return;
+      }
+
+      const raw = sel.toString().replace(/\s+/g, " ").trim();
+      // Chỉ bật khi bôi đen đoạn có ít nhất 2 ký tự chữ cái và dưới 450 ký tự
+      if (raw.length < 2 || raw.length > 450 || !/[a-zA-Z]/.test(raw)) {
+        hideSelectionBar();
+        return;
+      }
+
+      let rect = null;
+      try {
+        const range = sel.getRangeAt(0);
+        rect = range.getBoundingClientRect();
+      } catch (e) {
+        return;
+      }
+      if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+      selectedTextBuf = raw;
+      ensureSharedModals();
+      const bar = document.getElementById("core-sel-bar");
+      bar.classList.remove("hidden");
+      positionFloatingEl(bar, rect);
+    }, 180);
+  }
+
+  async function translateSelectionNow() {
+    const text = selectedTextBuf.trim();
+    if (!text) return;
+    hideSelectionBar();
+    ensureSharedModals();
+
+    const pop = document.getElementById("core-trans-popup");
+    const body = document.getElementById("core-trans-body");
+    const origEl = document.getElementById("core-trans-orig");
+    const saveBtn = document.getElementById("core-trans-save-btn");
+
+    origEl.innerText = text.length > 140 ? text.slice(0, 140) + "..." : text;
+    pop.classList.remove("hidden");
+
+    // 1. Tra cứu tức thì ở kho cục bộ & Cache trước (0ms, không tốn token)
+    const localHit = lookupLocalDictionary(text);
+    if (localHit) {
+      lastTranslatedResult = { word: text, ...localHit };
+      renderTranslateResult(localHit);
+      if (saveBtn) saveBtn.classList.toggle("hidden", text.split(/\s+/).length > 5);
+      return;
+    }
+
+    // 2. Gọi Gemini API dịch sát ngữ cảnh
+    body.innerHTML = `
+      <div class="flex items-center gap-2 py-3 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Đang dịch nghĩa chuẩn IELTS bằng Gemini AI...</span>
+      </div>`;
+
+    const isSingleOrPhrase = text.split(/\s+/).length <= 5;
+    const prompt = isSingleOrPhrase
+      ? `Dịch từ/cụm từ tiếng Anh sau sang tiếng Việt chuẩn học thuật IELTS: "${text}".
+Trả về DUY NHẤT 1 JSON object thuần túy:
+{"translation":"nghĩa tiếng Việt chính xác, ngắn gọn","ipa":"/phiên âm IPA nếu là từ hoặc cụm ngắn/","pos":"từ loại (n/v/adj/adv/phrasal verb/idiom)","collocation":"1 collocation hoặc từ đồng nghĩa Paraphrase đắt giá","note":"1 câu ví dụ ngắn hoặc lưu ý cách dùng"}`
+      : `Dịch câu/đoạn tiếng Anh sau sang tiếng Việt tự nhiên, rõ nghĩa, chính xác từng thuật ngữ: "${text}".
+Trả về DUY NHẤT 1 JSON object thuần túy:
+{"translation":"bản dịch tiếng Việt đầy đủ, mượt mà","ipa":"","pos":"Câu / Đoạn","collocation":"1-2 cụm từ khóa quan trọng trong câu + nghĩa","note":"Phân tích cực ngắn cấu trúc ngữ pháp đáng chú ý (nếu có)"}`;
+
+    const res = await callGemini(prompt, {
+      expectJson: true,
+      systemInstruction: "Bạn là từ điển Anh-Việt chuyên IELTS. Trả về DUY NHẤT 1 JSON object hợp lệ."
+    });
+
+    if (res.ok && res.json && res.json.translation) {
+      const data = {
+        source: "Gemini AI Dịch nhanh",
+        translation: res.json.translation,
+        ipa: res.json.ipa || "",
+        pos: res.json.pos || "",
+        collocation: res.json.collocation || "",
+        note: res.json.note || ""
+      };
+      // Lưu vào cache cục bộ
+      const cache = loadTransCache();
+      cache[text.toLowerCase()] = data;
+      saveTransCache(cache);
+
+      lastTranslatedResult = { word: text, ...data };
+      renderTranslateResult(data);
+      if (saveBtn) saveBtn.classList.toggle("hidden", text.split(/\s+/).length > 6);
+    } else {
+      body.innerHTML = `<p class="text-xs text-rose-600 dark:text-rose-400 leading-relaxed">${formatMarkdown(res.text || "Không dịch được. Hãy kiểm tra Gemini API Key trong phần Cài đặt!")}</p>`;
+    }
+  }
+
+  function renderTranslateResult(data) {
+    const body = document.getElementById("core-trans-body");
+    body.innerHTML = `
+      <div class="space-y-2 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${data.pos ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">${data.pos}</span>` : ""}
+          ${data.ipa ? `<span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">${data.ipa}</span>` : ""}
+          <span class="ml-auto text-[10px] font-mono text-slate-400">${data.source || "AI"}</span>
+        </div>
+        <p class="font-bold text-slate-900 dark:text-white leading-relaxed">${data.translation}</p>
+        ${data.collocation ? `<p class="text-xs text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-link mr-1"></i>${data.collocation}</p>` : ""}
+        ${data.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">${data.note}</p>` : ""}
+      </div>`;
+  }
+
+  function speakSelectedText() {
+    if (selectedTextBuf) speak(selectedTextBuf, 0.9);
+  }
+
+  function saveSelectedToSrs() {
+    const text = (lastTranslatedResult && lastTranslatedResult.word) || selectedTextBuf;
+    if (!text) return;
+    if (text.split(/\s+/).length > 6) {
+      return showToast("Chỉ nên lưu từ hoặc cụm từ ngắn (≤ 6 từ) vào thẻ SRS!", "info");
+    }
+    addVocabToSrs({
+      day: 60,
+      word: text,
+      ipa: (lastTranslatedResult && lastTranslatedResult.ipa) || "/saved/",
+      pos: (lastTranslatedResult && lastTranslatedResult.pos) || "phrase",
+      meaning: (lastTranslatedResult && lastTranslatedResult.translation) || "Cụm từ bôi đen lưu nhanh",
+      collocation: (lastTranslatedResult && lastTranslatedResult.collocation) || text,
+      example: (lastTranslatedResult && lastTranslatedResult.note) || ""
+    });
+    hideSelectionBar();
+    showToast(`Đã lưu "${text}" kèm nghĩa vào kho SRS!`, "success");
+  }
+
+  function initSelectionTranslator() {
+    document.addEventListener("mouseup", handleTextSelectionEvent);
+    document.addEventListener("touchend", handleTextSelectionEvent);
+    document.addEventListener("selectionchange", () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) hideSelectionBar();
+    });
+  }
+
+  // =========================================================================
+  // 7. GEMINI API ENGINE (HỖ TRỢ MODEL 2026 + RETRY + JSON MODE)
   // =========================================================================
   async function callGemini(promptText, options = {}) {
     const apiKey = (state.apiKey || "").trim();
@@ -660,7 +913,7 @@ window.IELTS_CORE = (() => {
   }
 
   // =========================================================================
-  // 7. SPEECH SYNTHESIS (UK / US) & TOAST & THEME
+  // 8. SPEECH SYNTHESIS (UK / US) & TOAST & THEME
   // =========================================================================
   function speak(text, rate = 0.9) {
     if (!text || !("speechSynthesis" in window)) return;
@@ -715,7 +968,7 @@ window.IELTS_CORE = (() => {
   }
 
   // =========================================================================
-  // 8. SAO LƯU & NẠP GÓI DỮ LIỆU JSON / CSV (THÁNG 3-9 & CAM 15-20)
+  // 9. SAO LƯU & NẠP GÓI DỮ LIỆU JSON / CSV (THÁNG 3-9 & CAM 15-20)
   // =========================================================================
   function exportBackup() {
     const payload = {
@@ -741,7 +994,6 @@ window.IELTS_CORE = (() => {
       if (raw.startsWith("{") || raw.startsWith("[")) {
         const parsed = JSON.parse(raw);
 
-        // Trường hợp 1: Khôi phục full backup
         if (parsed.backupType === "ielts_65_full_state" && parsed.data) {
           state = { ...getDefaultState(), ...parsed.data };
           saveState();
@@ -750,7 +1002,6 @@ window.IELTS_CORE = (() => {
           return true;
         }
 
-        // Trường hợp 2: Nạp gói bài học mở rộng (Data Pack Tháng 3-9 / Cam 15-20)
         let addedTotal = 0;
         if (Array.isArray(parsed)) {
           parsed.forEach((v) => {
@@ -768,7 +1019,7 @@ window.IELTS_CORE = (() => {
               }
             });
           }
-          ["grammar", "reading", "dictation", "writing", "speaking"].forEach((key) => {
+          ["grammar", "phrasal", "reading", "dictation", "listening", "writing", "speaking"].forEach((key) => {
             if (Array.isArray(parsed[key])) {
               state.customPacks[key] = state.customPacks[key] || [];
               parsed[key].forEach((item) => {
@@ -787,7 +1038,6 @@ window.IELTS_CORE = (() => {
         setTimeout(() => location.reload(), 900);
         return true;
       } else {
-        // Trường hợp 3: CSV từ vựng (day, word, ipa, pos, meaning, family, collocation, example)
         const lines = raw.split(/\r?\n/).filter(Boolean);
         let added = 0;
         lines.forEach((line) => {
@@ -821,7 +1071,7 @@ window.IELTS_CORE = (() => {
   }
 
   // =========================================================================
-  // 9. GIAO DIỆN DÙNG CHUNG (TOP COMMAND BAR + SETTINGS + LOCKDOWN MODAL)
+  // 10. GIAO DIỆN DÙNG CHUNG (TOP COMMAND BAR + MODALS + TRANSLATE POPUP)
   // =========================================================================
   function formatTimeMMSS(totalSec) {
     const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
@@ -837,11 +1087,12 @@ window.IELTS_CORE = (() => {
     const navLinks = [
       { href: "index.html", label: "Hub", icon: "fa-house" },
       { href: "vocab.html", label: "1. Từ vựng", icon: "fa-layer-group" },
-      { href: "grammar.html", label: "2. Ngữ pháp", icon: "fa-square-root-variable" },
-      { href: "reading.html", label: "3. Đọc", icon: "fa-book-open-reader" },
-      { href: "listening.html", label: "4. Nghe", icon: "fa-headphones" },
-      { href: "writing.html", label: "5. Viết", icon: "fa-pen-nib" },
-      { href: "speaking.html", label: "6. Nói", icon: "fa-microphone-lines" }
+      { href: "phrasal.html", label: "2. Phrasal Verbs", icon: "fa-bolt-lightning" },
+      { href: "grammar.html", label: "3. Ngữ pháp", icon: "fa-square-root-variable" },
+      { href: "reading.html", label: "4. Đọc", icon: "fa-book-open-reader" },
+      { href: "listening.html", label: "5. Nghe", icon: "fa-headphones" },
+      { href: "writing.html", label: "6. Viết", icon: "fa-pen-nib" },
+      { href: "speaking.html", label: "7. Nói", icon: "fa-microphone-lines" }
     ];
 
     const headerHtml = `
@@ -856,50 +1107,44 @@ window.IELTS_CORE = (() => {
               <div class="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 dark:text-slate-400">
                 <span id="core-live-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span id="core-live-status">Đang tính giờ thực học</span>
+                <span class="hidden sm:inline text-indigo-500">&bull; Bôi đen chữ bất kỳ để dịch</span>
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <!-- Đồng hồ 120p + Nợ -->
             <div class="flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1.5 rounded-xl" title="Thời gian thực học hôm nay / Mục tiêu ngày">
               <i class="fa-solid fa-clock text-indigo-600 dark:text-indigo-400 text-xs"></i>
               <span id="core-daily-clock" class="font-mono font-extrabold text-xs text-indigo-700 dark:text-indigo-300">0p / 120p</span>
               <span id="core-debt-badge" class="hidden text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white"></span>
             </div>
 
-            <!-- Lockdown Countdown -->
-            <button onclick="IELTS_CORE.triggerLockdown()" class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold hover:bg-amber-100 transition" title="Đếm ngược Lockdown cưỡng chế (bấm để test ngay)">
+            <button onclick="IELTS_CORE.triggerLockdown()" class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold hover:bg-amber-100 transition" title="Đếm ngược Lockdown cưỡng chế">
               <i class="fa-solid fa-bolt text-[11px]"></i>
               <span id="core-lockdown-clock">45:00</span>
             </button>
 
-            <!-- SRS Due -->
             <a href="vocab.html?mode=srs" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 transition" title="Số thẻ từ vựng đến hạn ôn">
               <i class="fa-solid fa-brain text-[11px]"></i>
               <span id="core-srs-badge" class="font-mono">0</span>
             </a>
 
-            <!-- Streak -->
             <div class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 text-orange-600 dark:text-orange-400 font-mono font-bold text-xs" title="Chuỗi ngày đạt 120 phút liên tiếp">
               <i class="fa-solid fa-fire text-[11px]"></i>
               <span id="core-streak-val">1</span>
             </div>
 
-            <!-- Settings -->
             <button onclick="IELTS_CORE.openSettingsModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition relative" title="Cài đặt Gemini API Key, Model & Nạp gói dữ liệu">
               <i class="fa-solid fa-gear text-xs sm:text-sm"></i>
               <span id="core-api-dot" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span>
             </button>
 
-            <!-- Theme -->
             <button onclick="IELTS_CORE.toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Đổi giao diện Sáng / Tối">
               <i id="core-theme-icon" class="fa-solid fa-moon text-xs sm:text-sm"></i>
             </button>
           </div>
         </div>
 
-        <!-- Thanh điều hướng 7 Web App -->
         <nav class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70">
           <div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             ${navLinks.map((lnk) => {
@@ -919,24 +1164,21 @@ window.IELTS_CORE = (() => {
       </header>`;
 
     const mount = document.getElementById("core-header-mount");
-    if (mount) {
-      mount.innerHTML = headerHtml;
-    } else {
-      document.body.insertAdjacentHTML("afterbegin", headerHtml);
-    }
+    if (mount) mount.innerHTML = headerHtml;
+    else document.body.insertAdjacentHTML("afterbegin", headerHtml);
 
     ensureSharedModals();
     applyTheme();
     updateHeaderWidgets();
+    initSelectionTranslator();
     startActiveTracker(shiftId);
   }
 
   function updateHeaderWidgets(summary = null) {
     const s = summary || getStudySummary();
     const clockEl = document.getElementById("core-daily-clock");
-    if (clockEl) {
-      clockEl.innerText = `${s.doneMin}p / ${s.totalReqMin}p (${s.pct}%)`;
-    }
+    if (clockEl) clockEl.innerText = `${s.doneMin}p / ${s.totalReqMin}p (${s.pct}%)`;
+
     const debtEl = document.getElementById("core-debt-badge");
     if (debtEl) {
       if (s.debtMin > 0) {
@@ -980,6 +1222,41 @@ window.IELTS_CORE = (() => {
 
     const modalsHtml = `
       <div id="core-toast-container" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+      <!-- FLOATING SELECTION ACTION BAR (BÔI ĐEN DỊCH TỨC THÌ) -->
+      <div id="core-sel-bar" class="fixed z-50 hidden bg-slate-900 dark:bg-slate-800 text-white rounded-xl shadow-2xl border border-indigo-500/50 p-1 flex items-center gap-1 select-none">
+        <button type="button" onmousedown="event.preventDefault()" onclick="IELTS_CORE.translateSelectionNow()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-language"></i><span>Dịch nghĩa</span>
+        </button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="IELTS_CORE.speakSelectedText()" class="px-2 py-1.5 rounded-lg hover:bg-white/15 text-xs font-bold transition" title="Nghe phát âm">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button type="button" onmousedown="event.preventDefault()" onclick="IELTS_CORE.saveSelectedToSrs()" class="px-2 py-1.5 rounded-lg hover:bg-emerald-600/80 text-emerald-300 hover:text-white text-xs font-bold transition" title="Lưu nhanh vào SRS">
+          +SRS
+        </button>
+      </div>
+
+      <!-- FLOATING TRANSLATION RESULT CARD -->
+      <div id="core-trans-popup" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:w-[390px] z-50 hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/60 shadow-2xl overflow-hidden">
+        <div class="px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-language text-sm shrink-0"></i>
+            <span id="core-trans-orig" class="text-xs font-extrabold truncate">word</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="IELTS_CORE.speakSelectedText()" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-xs" title="Nghe lại">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button type="button" id="core-trans-save-btn" onclick="IELTS_CORE.saveSelectedToSrs()" class="px-2 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[10px] font-extrabold" title="Lưu vào SRS kèm nghĩa">
+              + Lưu SRS
+            </button>
+            <button type="button" onclick="IELTS_CORE.closeTranslatePopup()" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div id="core-trans-body" class="p-4 max-h-[45vh] overflow-y-auto"></div>
+      </div>
 
       <!-- LOCKDOWN MODAL -->
       <div id="core-lockdown-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
@@ -1031,7 +1308,6 @@ window.IELTS_CORE = (() => {
             </button>
           </div>
 
-          <!-- 1. Gemini API -->
           <div class="space-y-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">1. Gemini API Key &amp; Model (2026)</span>
@@ -1047,9 +1323,8 @@ window.IELTS_CORE = (() => {
             </div>
           </div>
 
-          <!-- 2. Kỷ luật 120p & Lockdown -->
           <div class="space-y-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">2. Kỷ luật Cưỡng chế &amp; Giọng đọc</span>
+            <span class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">2. Kỷ luật Cưỡng chế, Dịch bôi đen &amp; Giọng đọc</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               <div>
                 <label class="block text-[11px] text-slate-500 mb-1">KPI phút/ngày</label>
@@ -1075,12 +1350,15 @@ window.IELTS_CORE = (() => {
               <input type="checkbox" id="core-set-strict" class="w-4 h-4 rounded text-indigo-600" />
               <span>Bật Cổng Khóa Tuần Tự (Bắt buộc xong Ca 1 mới mở Ca 2 &rarr; Ca 3 &rarr; Ca 4)</span>
             </label>
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+              <input type="checkbox" id="core-set-seltrans" class="w-4 h-4 rounded text-indigo-600" />
+              <span>Bật Bôi đen Dịch nghĩa Tức thì trên toàn bộ 8 trang web</span>
+            </label>
             <button onclick="IELTS_CORE.saveSettingsFromModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition">
               Lưu toàn bộ cấu hình
             </button>
           </div>
 
-          <!-- 3. Nạp gói JSON / CSV & Sao lưu -->
           <div class="space-y-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <span class="text-xs font-extrabold uppercase text-amber-600 dark:text-amber-400">3. Nạp Gói Dữ Liệu (Tháng 3–9 / Cam 15–20) &amp; Sao lưu</span>
             <p class="text-[11px] text-slate-500">Dán gói JSON trích xuất từ NotebookLM, file sao lưu tiến độ, hoặc danh sách CSV từ vựng:</p>
@@ -1109,6 +1387,7 @@ window.IELTS_CORE = (() => {
     document.getElementById("core-set-lockdown").value = String(state.lockdownIntervalMin || 45);
     document.getElementById("core-set-accent").value = state.accent || "en-GB";
     document.getElementById("core-set-strict").checked = !!state.strictMode;
+    document.getElementById("core-set-seltrans").checked = state.enableSelectionTranslate !== false;
     document.getElementById("core-settings-modal").classList.remove("hidden");
   }
 
@@ -1130,13 +1409,13 @@ window.IELTS_CORE = (() => {
     }
     state.accent = document.getElementById("core-set-accent").value;
     state.strictMode = document.getElementById("core-set-strict").checked;
+    state.enableSelectionTranslate = document.getElementById("core-set-seltrans").checked;
     saveState();
     updateHeaderWidgets();
     closeSettingsModal();
     showToast("Đã lưu cấu hình thành công!", "success");
   }
 
-  // Utility định dạng Markdown đơn giản cho phản hồi AI
   function formatMarkdown(text) {
     return String(text || "")
       .replace(/&/g, "&amp;")
@@ -1147,7 +1426,6 @@ window.IELTS_CORE = (() => {
       .replace(/\n/g, "<br>");
   }
 
-  // Public API cho toàn bộ 7 trang HTML
   return {
     DAILY_SHIFTS,
     GEMINI_MODELS,
@@ -1167,6 +1445,10 @@ window.IELTS_CORE = (() => {
     getDueSrsWords,
     triggerLockdown,
     submitLockdownAnswer,
+    translateSelectionNow,
+    closeTranslatePopup,
+    speakSelectedText,
+    saveSelectedToSrs,
     callGemini,
     speak,
     applyTheme,
