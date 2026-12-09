@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Phrasal Verbs (English Phrasal Verbs in Use) — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js v3.1) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. MISSION BAR & 8 PARTICLE VECTORS (BAN A) ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+              CA 1 • English Phrasal Verbs in Use (Intermediate)
+            </span>
+            <span id="pv-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim mở khóa bài tiếp: ≥ 8/10 điểm Quiz
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Hệ thống 100 Phrasal Verbs Cốt Lõi &amp; Giải Mã 8 Vector Tiểu Từ</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Hoàn thành: <strong id="pv-passed-count" class="text-emerald-600 dark:text-emerald-400">0/10 CĐ</strong>
+          </div>
+          <button onclick="startMixedPvQuiz()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>Trộn đề 10 câu</span>
+          </button>
+          <button onclick="toggleAiSidebar(true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-robot"></i>
+            <span>Gia sư AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible 8 Particle Vector Rules -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-compass-drafting text-indigo-600 dark:text-indigo-400"></i>
+            Bản đồ 8 Vector Tiểu từ (Học 1 quy luật đoán nghĩa 10 cụm — Tư duy Ban A)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div id="pv-vectors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs"></div>
+      </details>
+    </section>
+
+    <!-- ==================== 2. TWO-COLUMN WORKSPACE ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- LEFT SIDEBAR: 10 MODULES + SEARCH -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm h-fit lg:sticky lg:top-[116px] space-y-3">
+        <div class="space-y-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <input type="text" id="pv-search-input" oninput="renderSearchOrModule()" placeholder="Tìm nhanh Phrasal Verb hoặc nghĩa..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-indigo-500" />
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="pv-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Mẹo: Bôi đen bất kỳ từ hoặc câu ví dụ nào để dịch nghĩa tức thì.</p>
+        </div>
+
+        <div id="pv-sidebar-list" class="space-y-1.5 max-h-[56vh] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- RIGHT PANEL: STUDY CARDS + QUIZ ARENA -->
+      <div class="lg:col-span-8">
+        <div id="pv-main-panel" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== GIA SƯ AI SIDEBAR ==================== -->
+  <div id="ai-sidebar" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h3 class="font-bold text-sm">Gia Sư AI — Phrasal Verbs</h3>
+          <p class="text-[11px] text-emerald-100">Phân biệt sắc thái &amp; ứng dụng Speaking/Writing</p>
+        </div>
+      </div>
+      <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askAiParaphraseMap()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🔄 Phrasal Verb vs Academic</button>
+      <button onclick="askAiSpeakingStory()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🎤 Lồng ghép vào Speaking Part 2</button>
+      <button onclick="sendQuickAi('Giải thích ngắn gọn quy tắc đặt đại từ (it/them) với Phrasal Verbs tách được và không tách được kèm 4 ví dụ.')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📐 Quy tắc Tách/Không tách</button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+        <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
+          Chào bạn! Toàn bộ 100 cụm động từ ở đây được hệ thống từ cuốn <strong>English Phrasal Verbs in Use (Intermediate)</strong>. Hỏi mình bất kỳ cặp Phrasal Verb nào dễ nhầm (như <code>put off</code> vs <code>call off</code>, <code>turn down</code> vs <code>turn out</code>) nhé!
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input type="text" id="ai-input" placeholder="Hỏi cách dùng hoặc phân biệt Phrasal Verbs..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="./core.js"></script>
+  <script src="./data_phrasal.js"></script>
+  <script>
+    let activeModId = "pv1";
+    let panelMode = "study"; // "study" | "quiz" | "mixed"
+    let currentQuizList = [];
+    let userQuizAnswers = {};
+
+    // =========================================================================
+    // 1. DATA & UNLOCK GATEKEEPER (>= 8/10)
+    // =========================================================================
+    function getAllPvModules() {
+      const st = IELTS_CORE.getState();
+      const extra = (st.customPacks && Array.isArray(st.customPacks.phrasal)) ? st.customPacks.phrasal : [];
+      return [...(window.PHRASAL_VERBS_DATA || []), ...extra];
+    }
+
+    function isPvUnlocked(idx, list) {
+      const st = IELTS_CORE.getState();
+      if (!st.strictMode) return true;
+      if (idx === 0) return true;
+      const prev = list[idx - 1];
+      if (!prev) return true;
+      return ((st.phrasalScores || {})[prev.id] || 0) >= 8;
+    }
+
+    function renderVectorsGrid() {
+      const vecs = window.PHRASAL_VECTORS_BAN_A || [];
+      document.getElementById("pv-vectors-grid").innerHTML = vecs.map(v => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1">
+          <div class="font-mono text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${v.particle}</div>
+          <div class="font-bold text-[11px] text-slate-900 dark:text-white">${v.vector}</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${v.examples}</p>
+        </div>`).join("");
+    }
+
+    function renderSidebar() {
+      const mods = getAllPvModules();
+      const st = IELTS_CORE.getState();
+      const scores = st.phrasalScores || {};
+      const passedCount = mods.filter(m => (scores[m.id] || 0) >= 8).length;
+      const pct = Math.round((passedCount / Math.max(1, mods.length)) * 100);
+
+      document.getElementById("pv-passed-count").innerText = `${passedCount}/${mods.length} CĐ`;
+      document.getElementById("pv-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("pv-sidebar-list").innerHTML = mods.map((m, idx) => {
+        const unlocked = isPvUnlocked(idx, mods);
+        const sc = scores[m.id];
+        const active = panelMode !== "mixed" && m.id === activeModId;
+
+        if (!unlocked) {
+          return `
+            <button onclick="IELTS_CORE.showToast('Chuyên đề ${m.num} đang khóa! Hãy đạt ≥ 8/10 ở Chuyên đề ${m.num - 1} trước.', 'error')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2 bg-slate-100/70 dark:bg-slate-850/60 text-slate-400 cursor-not-allowed">
+              <span class="truncate"><i class="fa-solid fa-lock mr-1.5 text-[10px]"></i><span class="font-mono mr-1">${m.num}.</span>${m.title}</span>
+              <span class="shrink-0 text-[10px] font-mono">Khóa</span>
+            </button>`;
+        }
+
+        let badge = `<span class="shrink-0 text-[10px] font-mono opacity-60">${(m.items || []).length} cụm</span>`;
+        if (sc !== undefined) {
+          badge = `<span class="shrink-0 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+            active
+              ? "bg-white/20 text-white"
+              : sc >= 8
+                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                : "bg-amber-500/15 text-amber-600"
+          }">${sc}/10</span>`;
+        }
+
+        return `
+          <button onclick="selectPvModule('${m.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-center justify-between gap-2 ${
+            active
+              ? "bg-indigo-600 text-white font-bold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate"><span class="font-mono mr-1">${m.num}.</span>${m.title}</span>
+            ${badge}
+          </button>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 2. STUDY VIEW & GLOBAL SEARCH
+    // =========================================================================
+    function selectPvModule(id) {
+      const mods = getAllPvModules();
+      const idx = mods.findIndex(m => m.id === id);
+      if (idx === -1) return;
+      if (!isPvUnlocked(idx, mods)) {
+        return IELTS_CORE.showToast(`Hãy đạt ≥ 8/10 ở Chuyên đề ${idx} để mở khóa!`, "error");
+      }
+      activeModId = id;
+      panelMode = "study";
+      document.getElementById("pv-search-input").value = "";
+      renderSidebar();
+      renderStudyModule(mods[idx]);
+    }
+
+    function renderSearchOrModule() {
+      const q = (document.getElementById("pv-search-input").value || "").trim().toLowerCase();
+      if (!q) {
+        const m = getAllPvModules().find(x => x.id === activeModId) || getAllPvModules()[0];
+        if (m) renderStudyModule(m);
+        return;
+      }
+      const hits = [];
+      getAllPvModules().forEach(m => {
+        (m.items || []).forEach(it => {
+          if (
+            it.pv.toLowerCase().includes(q) ||
+            it.meaning.toLowerCase().includes(q) ||
+            (it.formalEq && it.formalEq.toLowerCase().includes(q))
+          ) {
+            hits.push({ ...it, modTitle: `CĐ ${m.num}` });
+          }
+        });
+      });
+
+      const panel = document.getElementById("pv-main-panel");
+      panel.innerHTML = `
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center justify-between">
+          <h3 class="font-extrabold text-base">Kết quả tra cứu nhanh: "${q}" (${hits.length} cụm)</h3>
+          <button onclick="document.getElementById('pv-search-input').value=''; renderSearchOrModule();" class="text-xs font-bold text-indigo-600 hover:underline">Đóng tìm kiếm</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${hits.length ? hits.map(it => renderPvCardHtml(it)).join("") : `<p class="text-xs text-slate-500 col-span-2 py-6 text-center">Không tìm thấy cụm động từ nào phù hợp.</p>`}
+        </div>`;
+    }
+
+    function renderPvCardHtml(it) {
+      const st = IELTS_CORE.getState();
+      const inSrs = !!(st.vocabSrs || {})[it.pv.toLowerCase()];
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-2.5 hover:border-indigo-500/40 transition">
+          <div class="space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">${it.pv}</h4>
+                <span class="inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold mt-0.5">${it.grammar}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="IELTS_CORE.speak('${it.pv.replace(/'/g, "\\'")}', 0.9)" class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 flex items-center justify-center" title="Nghe phát âm">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+                <button type="button" onclick="savePvToSrs('${it.pv.replace(/'/g, "\\'")}')" class="px-2 py-1.5 rounded-lg text-[10px] font-mono font-bold ${inSrs ? 'bg-emerald-500/15 text-emerald-600' : 'bg-indigo-600 text-white hover:bg-indigo-500'}">
+                  ${inSrs ? '✓ SRS' : '+SRS'}
+                </button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${it.meaning}</p>
+            <p class="text-[11px] font-mono text-amber-700 dark:text-amber-400">
+              <i class="fa-solid fa-arrows-left-right mr-1"></i>Paraphrase Writing: <strong>${it.formalEq}</strong>
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+            <p class="text-xs italic text-slate-600 dark:text-slate-300 leading-relaxed">"${it.example}"</p>
+            <button type="button" onclick="IELTS_CORE.speak('${it.example.replace(/'/g, "\\'")}', 0.9)" class="shrink-0 text-slate-400 hover:text-indigo-500" title="Nghe câu ví dụ">
+              <i class="fa-solid fa-play text-[10px]"></i>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderStudyModule(m) {
+      const panel = document.getElementById("pv-main-panel");
+      const sc = (IELTS_CORE.getState().phrasalScores || {})[m.id];
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                Chuyên đề ${m.num} &bull; ${m.badge}
+              </span>
+              ${sc !== undefined ? `<span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${sc >= 8 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">Kỷ lục: ${sc}/10</span>` : ""}
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">${m.title}</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="enrollModuleToSrs('${m.id}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-plus-circle text-indigo-500 mr-1"></i>Nạp 10 cụm vào SRS
+            </button>
+            <button onclick="startModuleQuiz('${m.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm transition">
+              <i class="fa-solid fa-pen-to-square mr-1"></i>Làm Quiz Mở khóa (10 câu)
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/50 text-xs sm:text-sm leading-relaxed">
+          <strong class="text-indigo-700 dark:text-indigo-300"><i class="fa-solid fa-atom mr-1"></i>Quy luật Vector Ban A:</strong> ${m.logicNote}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${(m.items || []).map(it => renderPvCardHtml(it)).join("")}
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <button id="btn-ai-more-pv" onclick="aiGenerateMorePv('${m.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Sinh thêm 5 Phrasal Verbs cho CĐ này</span>
+          </button>
+          <button onclick="startModuleQuiz('${m.id}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-md transition">
+            Vào làm Quiz đạt ≥ 8/10 &rarr;
+          </button>
+        </div>`;
+    }
+
+    function savePvToSrs(pvText) {
+      let found = null;
+      for (const m of getAllPvModules()) {
+        const hit = (m.items || []).find(it => it.pv.toLowerCase() === pvText.toLowerCase());
+        if (hit) { found = hit; break; }
+      }
+      if (!found) return;
+      IELTS_CORE.addVocabToSrs({
+        day: 60,
+        word: found.pv,
+        ipa: found.grammar,
+        pos: "phrasal verb",
+        meaning: `${found.meaning} (= ${found.formalEq})`,
+        collocation: found.formalEq,
+        example: found.example
+      });
+      renderSearchOrModule();
+      IELTS_CORE.showToast(`Đã lưu "${found.pv}" vào lịch ôn SRS!`, "success");
+    }
+
+    function enrollModuleToSrs(modId) {
+      const m = getAllPvModules().find(x => x.id === modId);
+      if (!m) return;
+      (m.items || []).forEach(it => {
+        IELTS_CORE.addVocabToSrs({
+          day: 60,
+          word: it.pv,
+          ipa: it.grammar,
+          pos: "phrasal verb",
+          meaning: `${it.meaning} (= ${it.formalEq})`,
+          collocation: it.formalEq,
+          example: it.example
+        });
+      });
+      renderStudyModule(m);
+      IELTS_CORE.showToast(`Đã nạp toàn bộ ${(m.items || []).length} Phrasal Verbs vào kho SRS!`, "success");
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE QUIZ ENGINE (CLOZE + MULTIPLE CHOICE, AIM >= 8/10)
+    // =========================================================================
+    function buildQuestionsFromItems(items, allPool) {
+      return items.map((it, idx) => {
+        // Mask the phrasal verb inside the example sentence (handles simple inflection)
+        const baseVerb = it.pv.split(" ")[0];
+        const restPart = it.pv.split(" ").slice(1).join(" ");
+        const regex = new RegExp(`\\b${baseVerb}\\w*\\s+${restPart.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+        const masked = regex.test(it.example)
+          ? it.example.replace(regex, "__________")
+          : `${it.example}  [Nghĩa: ${it.meaning}]`;
+
+        // Build 3 distractors from other phrasal verbs
+        const distractors = allPool
+          .filter(x => x.pv !== it.pv)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3)
+          .map(x => x.pv);
+        const options = [it.pv, ...distractors].sort(() => 0.5 - Math.random());
+
+        return {
+          q: masked,
+          hint: `${it.meaning} (Đồng nghĩa học thuật: ${it.formalEq})`,
+          options,
+          ans: it.pv,
+          exp: `"${it.pv}" (${it.grammar}) = ${it.meaning}. Câu chuẩn: "${it.example}"`
+        };
+      });
+    }
+
+    function startModuleQuiz(modId) {
+      const mods = getAllPvModules();
+      const m = mods.find(x => x.id === modId);
+      if (!m) return;
+      panelMode = "quiz";
+      userQuizAnswers = {};
+      const allItems = mods.flatMap(x => x.items || []);
+      currentQuizList = buildQuestionsFromItems((m.items || []).slice(0, 10), allItems);
+      renderQuizPanel(`Quiz Chuyên đề ${m.num}: ${m.title}`, modId);
+    }
+
+    function startMixedPvQuiz() {
+      const mods = getAllPvModules();
+      panelMode = "mixed";
+      userQuizAnswers = {};
+      const unlockedItems = [];
+      mods.forEach((m, idx) => {
+        if (isPvUnlocked(idx, mods)) unlockedItems.push(...(m.items || []));
+      });
+      const sample = unlockedItems.sort(() => 0.5 - Math.random()).slice(0, 10);
+      currentQuizList = buildQuestionsFromItems(sample, unlockedItems);
+      renderSidebar();
+      renderQuizPanel("Trộn đề Phrasal Verbs Ngẫu nhiên (10 Câu)", null);
+    }
+
+    function renderQuizPanel(title, modId) {
+      const panel = document.getElementById("pv-main-panel");
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600">
+              Aim mở khóa: ≥ 8/10 điểm
+            </span>
+            <h3 class="text-lg font-extrabold mt-1">${title}</h3>
+          </div>
+          <div class="flex gap-2">
+            ${modId ? `<button onclick="selectPvModule('${modId}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">&larr; Xem lại lý thuyết</button>` : ""}
+            <button onclick="gradePvQuiz(${modId ? `'${modId}'` : 'null'})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm">
+              <i class="fa-solid fa-check-double mr-1"></i>Chấm điểm
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${currentQuizList.map((q, idx) => `
+            <div id="pvq-card-${idx}" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <p class="text-xs sm:text-sm font-semibold leading-relaxed">
+                <span class="font-mono text-indigo-600 dark:text-indigo-400 font-bold mr-1">Câu ${idx + 1}:</span>${q.q}
+              </p>
+              <p class="text-[11px] text-slate-500 italic">Gợi ý: ${q.hint}</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${q.options.map(opt => `
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-indigo-500 text-xs sm:text-sm font-mono font-bold">
+                    <input type="radio" name="pvq_${idx}" value="${opt}" onchange="userQuizAnswers[${idx}] = '${opt.replace(/'/g, "\\'")}'" class="text-indigo-600" />
+                    <span>${opt}</span>
+                  </label>`).join("")}
+              </div>
+              <div id="pvq-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg bg-indigo-500/10 text-indigo-900 dark:text-indigo-200"></div>
+            </div>`).join("")}
+        </div>
+
+        <div id="pv-quiz-result" class="hidden p-4 rounded-2xl space-y-2.5"></div>`;
+    }
+
+    function gradePvQuiz(modId) {
+      let correct = 0;
+      currentQuizList.forEach((q, idx) => {
+        const u = userQuizAnswers[idx];
+        const card = document.getElementById(`pvq-card-${idx}`);
+        const exp = document.getElementById(`pvq-exp-${idx}`);
+        exp.classList.remove("hidden");
+        if (u === q.ans) {
+          correct++;
+          card.className = "p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Chính xác (${q.ans})!</strong> ${q.exp}`;
+        } else {
+          card.className = "p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2.5";
+          exp.innerHTML = `<strong>Đáp án đúng: ${q.ans}.</strong> ${q.exp}`;
+        }
+      });
+
+      const normScore = Math.round((correct / Math.max(1, currentQuizList.length)) * 10);
+      const mods = getAllPvModules();
+      if (modId) {
+        const st = IELTS_CORE.getState();
+        st.phrasalScores = st.phrasalScores || {};
+        st.phrasalScores[modId] = Math.max(st.phrasalScores[modId] || 0, normScore);
+        IELTS_CORE.saveState();
+      }
+      renderSidebar();
+
+      const resBox = document.getElementById("pv-quiz-result");
+      resBox.classList.remove("hidden");
+
+      if (normScore >= 8) {
+        const idx = modId ? mods.findIndex(m => m.id === modId) : -1;
+        const nextMod = idx >= 0 ? mods[idx + 1] : null;
+        resBox.className = "p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-3";
+        resBox.innerHTML = `
+          <div>
+            <div class="text-xs font-mono font-extrabold uppercase text-emerald-600">ĐẠT AIM (${normScore}/10 ĐIỂM)</div>
+            <p class="text-sm font-bold">Chính xác ${correct}/${currentQuizList.length} câu! ${nextMod ? `Đã mở khóa Chuyên đề ${nextMod.num}.` : ""}</p>
+          </div>
+          ${nextMod ? `<button onclick="selectPvModule('${nextMod.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">Sang Chuyên đề ${nextMod.num} &rarr;</button>` : ""}`;
+
+        if (IELTS_CORE.getDueSrsWords().length === 0) {
+          IELTS_CORE.markShiftKpiPassed(1, `Hoàn thành Phrasal Verbs (${normScore}/10) & sạch thẻ SRS! Đã mở khóa Ca 2.`);
+        }
+      } else {
+        resBox.className = "p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold text-xs sm:text-sm";
+        resBox.innerText = `Kết quả: ${correct}/${currentQuizList.length} (${normScore}/10 — Cần ≥ 8/10 để mở khóa). Xem kỹ giải thích màu đỏ và làm lại nhé!`;
+      }
+    }
+
+    // =========================================================================
+    // 4. GEMINI AI PHRASAL VERB GENERATOR & TUTOR
+    // =========================================================================
+    async function aiGenerateMorePv(modId) {
+      const m = getAllPvModules().find(x => x.id === modId);
+      if (!m) return;
+      const btn = document.getElementById("btn-ai-more-pv");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang sinh thêm cụm...</span>`;
+
+      const existing = (m.items || []).map(x => x.pv).join(", ");
+      const prompt = `Dựa theo chuẩn sách Cambridge "English Phrasal Verbs in Use (Intermediate)", tạo thêm 5 Phrasal Verbs IELTS 6.5+ cho chuyên đề "${m.title}" (KHÔNG trùng với: ${existing}).
+Trả về DUY NHẤT 1 mảng JSON thuần túy:
+[{"pv":"cụm động từ","grammar":"Tách được (Sep) / Không tách (Insep) / 3 thành phần","meaning":"nghĩa tiếng Việt ngắn gọn","formalEq":"từ đồng nghĩa học thuật IELTS","example":"1 câu ví dụ chuẩn IELTS chứa cụm này"}]`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia IELTS. Chỉ trả về mảng JSON thuần túy."
+      });
+
+      if (res.ok && Array.isArray(res.json) && res.json.length > 0) {
+        m.items.push(...res.json);
+        renderStudyModule(m);
+        IELTS_CORE.showToast(`AI đã bổ sung ${res.json.length} Phrasal Verbs mới!`, "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được. Kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      const b2 = document.getElementById("btn-ai-more-pv");
+      if (b2) {
+        b2.disabled = false;
+        b2.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Sinh thêm 5 Phrasal Verbs cho CĐ này</span>`;
+      }
+    }
+
+    function toggleAiSidebar(forceOpen = null) {
+      const sb = document.getElementById("ai-sidebar");
+      if (forceOpen === true) sb.classList.remove("translate-x-full");
+      else if (forceOpen === false) sb.classList.add("translate-x-full");
+      else sb.classList.toggle("translate-x-full");
+    }
+
+    function appendAiMsg(role, html) {
+      const box = document.getElementById("ai-chat-messages");
+      const div = document.createElement("div");
+      if (role === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        div.className = "flex gap-2.5";
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+          <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 max-w-[88%] leading-relaxed border border-slate-200 dark:border-slate-800">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleAiSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMsg("user", q.replace(/</g, "&lt;"));
+
+      const btn = document.getElementById("ai-send-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      const res = await IELTS_CORE.callGemini(q);
+      appendAiMsg("ai", IELTS_CORE.formatMarkdown(res.text));
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    function sendQuickAi(prompt) {
+      toggleAiSidebar(true);
+      document.getElementById("ai-input").value = prompt;
+      handleAiSubmit();
+    }
+
+    function askAiParaphraseMap() {
+      const m = getAllPvModules().find(x => x.id === activeModId) || getAllPvModules()[0];
+      const list = (m.items || []).map(x => x.pv).join(", ");
+      sendQuickAi(`Hãy chỉ rõ cụm nào trong danh sách sau dùng tốt cho IELTS Speaking (tự nhiên) và cụm nào dùng được cho cả Writing Task 2 (hoặc cần đổi sang động từ học thuật nào): ${list}`);
+    }
+
+    function askAiSpeakingStory() {
+      const m = getAllPvModules().find(x => x.id === activeModId) || getAllPvModules()[0];
+      const list = (m.items || []).slice(0, 6).map(x => x.pv).join(", ");
+      sendQuickAi(`Viết 1 đoạn trả lời mẫu IELTS Speaking Part 2 (khoảng 110 từ) lồng ghép tự nhiên 6 Phrasal Verbs sau (in đậm chúng và dịch nghĩa bên dưới): ${list}`);
+    }
+
+    // =========================================================================
+    // 5. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "2. Phrasal Verbs (In Use)",
+        shiftId: 1,
+        activePage: "phrasal.html"
+      });
+
+      renderVectorsGrid();
+      const mods = getAllPvModules();
+      const scores = IELTS_CORE.getState().phrasalScores || {};
+      let startIdx = 0;
+      for (let i = 0; i < mods.length; i++) {
+        if (isPvUnlocked(i, mods) && (scores[mods[i].id] || 0) < 8) {
+          startIdx = i;
+          break;
+        }
+      }
+      if (mods[startIdx]) selectPvModule(mods[startIdx].id);
+    });
+  </script>
+</body>
+</html>
