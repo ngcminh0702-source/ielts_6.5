@@ -776,6 +776,11 @@ Trả về DUY NHẤT 1 JSON object thuần túy:
       cache[text.toLowerCase()] = data;
       saveTransCache(cache);
 
+      // Đẩy từ mới dịch lên sheet Dict trên Google Sheets
+      if (typeof window.saveDictToCloud === "function") {
+        window.saveDictToCloud(text, data);
+      }
+
       lastTranslatedResult = { word: text, ...data };
       renderTranslateResult(data);
       if (saveBtn) saveBtn.classList.toggle("hidden", text.split(/\s+/).length > 6);
