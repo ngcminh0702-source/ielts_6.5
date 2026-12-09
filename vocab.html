@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Kho Từ vựng SRS 60 Ngày — IELTS 6.5 Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: { 850: '#141c2f', 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- TOP COMMAND BAR (Rendered by core.js) -->
+  <div id="core-header-mount"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-5">
+
+    <!-- ==================== 1. CA 1 MISSION & SRS KPI STATUS ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+              CA 1 • Mục tiêu 20 Phút/Ngày
+            </span>
+            <span id="ca1-kpi-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Aim: 100% thẻ SRS đến hạn + Cloze Test ≥ 80%
+            </span>
+          </div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-1">Kho Từ vựng 60 Ngày &amp; Lặp lại Ngắt quãng (SRS)</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Ca 1: <strong id="ca1-live-min" class="text-indigo-600 dark:text-indigo-400">0/20p</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            Kho SRS: <strong id="ca1-srs-total" class="text-emerald-600 dark:text-emerald-400">0 từ</strong>
+          </div>
+          <button onclick="toggleAiSidebar(true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-robot"></i>
+            <span>Gia sư AI Từ vựng</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Checklist Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div id="kpi-box-srs" class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between">
+          <span><strong>1. Thẻ SRS đến hạn:</strong> <span id="kpi-due-text" class="font-mono">0 thẻ</span></span>
+          <span id="kpi-due-status" class="font-mono font-bold text-emerald-600">Sạch thẻ</span>
+        </div>
+        <div id="kpi-box-cloze" class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between">
+          <span><strong>2. Cloze Test ngày:</strong> <span id="kpi-cloze-text" class="font-mono">0%</span></span>
+          <span id="kpi-cloze-status" class="font-mono font-bold text-amber-600">Cần ≥ 80%</span>
+        </div>
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between">
+          <span><strong>3. Mở khóa Ca 2:</strong></span>
+          <a id="ca1-to-ca2-link" href="grammar.html" class="font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Sang Ca 2 &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Collapsible 4-Step Ban A Vocab Playbook -->
+      <details class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/50 p-3.5 group">
+        <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 flex items-center justify-between select-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-dna text-indigo-600 dark:text-indigo-400"></i>
+            Phương pháp Nạp Từ vựng Hệ thống 4 Bước (Tư duy Khối A)
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition"></i>
+        </summary>
+        <div id="vocab-playbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-indigo-200/60 dark:border-indigo-800/40 text-xs"></div>
+      </details>
+    </section>
+
+    <!-- ==================== 2. NAVIGATION BAR: MONTH / DAY / MODES / SEARCH ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+      <!-- Top Mode Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setMode('list')" id="mode-btn-list" class="vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">
+            <i class="fa-solid fa-list-ul mr-1"></i>Danh sách
+          </button>
+          <button onclick="setMode('srs')" id="mode-btn-srs" class="vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
+            <i class="fa-solid fa-brain mr-1"></i>Ôn thẻ đến hạn (<span id="mode-due-count">0</span>)
+          </button>
+          <button onclick="setMode('flashcard')" id="mode-btn-flashcard" class="vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-clone mr-1"></i>Flashcard
+          </button>
+          <button onclick="setMode('cloze')" id="mode-btn-cloze" class="vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-pen-to-square mr-1"></i>Cloze Test (Aim)
+          </button>
+          <button onclick="setMode('spelling')" id="mode-btn-spelling" class="vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-keyboard mr-1"></i>Gõ chính tả
+          </button>
+        </div>
+
+        <input type="text" id="vocab-search" oninput="renderActiveView()" placeholder="Tìm từ tiếng Anh hoặc nghĩa..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-indigo-500" />
+      </div>
+
+      <!-- Month Filter + Day Pills -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex gap-1.5 shrink-0">
+          <button onclick="selectMonth(1)" id="mbtn-1" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tháng 1 (1–30)</button>
+          <button onclick="selectMonth(2)" id="mbtn-2" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tháng 2 (31–60)</button>
+          <button onclick="selectMonth(3)" id="mbtn-3" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Mở rộng (<span id="custom-vocab-count">0</span>)</button>
+        </div>
+        <div id="day-pills-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar flex-1"></div>
+      </div>
+
+      <!-- Current Day Header Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-850 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div>
+          <span id="day-phase-tag" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-bold">Tháng 1 • Tuần 1</span>
+          <h3 id="day-theme-title" class="text-sm sm:text-base font-extrabold mt-0.5">Ngày 1: Thuê nhà, chỗ ở &amp; Tiện nghi</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="enrollAllDayWordsToSrs()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-plus-circle"></i>
+            <span>Nạp cả ngày vào SRS</span>
+          </button>
+          <button id="btn-ai-gen-vocab" onclick="aiGenerateMoreWordsForDay()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI Sinh thêm 5 từ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DYNAMIC PRACTICE VIEWPORT ==================== -->
+    <section id="vocab-viewport"></section>
+
+    <!-- ==================== 4. CHẶNG OUTPUT CUỐI CA 1: ĐẶT 3 CÂU THỰC CHIẾN ==================== -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">Output Active Recall • Chống học vẹt</span>
+          <h3 class="font-extrabold text-sm sm:text-base">Đặt 3 câu tiếng Anh dùng từ vựng hôm nay để Gia sư AI chấm</h3>
+        </div>
+        <button onclick="gradeThreeSentencesWithAi()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>AI Chấm &amp; Nâng cấp Band 6.5+</span>
+        </button>
+      </div>
+
+      <!-- Quick Word Chips for Today -->
+      <div class="flex flex-wrap items-center gap-1.5" id="today-word-chips"></div>
+
+      <textarea id="three-sentences-input" rows="3" placeholder="Bấm vào các thẻ từ phía trên để chèn nhanh, sau đó viết 3 câu hoàn chỉnh của bạn..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 p-3.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500"></textarea>
+    </section>
+
+  </main>
+
+  <!-- ==================== GIA SƯ AI SIDEBAR ==================== -->
+  <div id="ai-sidebar" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[430px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h3 class="font-bold text-sm">Gia Sư AI — Từ Vựng &amp; Collocation</h3>
+          <p class="text-[11px] text-emerald-100">Phân tích gốc từ, ngữ cảnh &amp; chấm câu</p>
+        </div>
+      </div>
+      <button onclick="toggleAiSidebar(false)" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askAiContextStory()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">📖 Tạo đoạn văn chứa từ hôm nay</button>
+      <button onclick="askAiWordFamilies()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">🧬 Phân tích gốc từ &amp; Word Family</button>
+      <button onclick="gradeThreeSentencesWithAi()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">✍️ Chấm 3 câu vừa viết</button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+        <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 leading-relaxed border border-slate-200 dark:border-slate-800">
+          Chào bạn! Để đạt Aim Ca 1 hôm nay, hãy xử lý hết thẻ <strong>Ôn thẻ đến hạn</strong> và hoàn thành <strong>Cloze Test ≥ 80%</strong>. Sau đó viết 3 câu ở khung bên dưới để mình chấm sửa lỗi ngữ pháp và Collocation nhé!
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiSubmit(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input type="text" id="ai-input" placeholder="Hỏi cách dùng từ, phân biệt từ đồng nghĩa..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500" />
+      <button type="submit" id="ai-send-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="./core.js"></script>
+  <script src="./data_vocab_m1_2.js"></script>
+  <script>
+    let currentMonth = 1;
+    let currentDay = 1;
+    let activeMode = "list"; // "list" | "srs" | "flashcard" | "cloze" | "spelling"
+
+    // Interactive Drill States
+    let fcIdx = 0;
+    let fcFlipped = false;
+    let srsIdx = 0;
+    let srsRevealed = false;
+    let clozeIdx = 0;
+    let clozeScoreMap = {}; // { "word": true/false }
+    let spellIdx = 0;
+
+    // =========================================================================
+    // 1. UNIFIED DATA ACCESS & ROADMAP SYNC
+    // =========================================================================
+    function getUnifiedVocab() {
+      const st = IELTS_CORE.getState();
+      const base = window.VOCAB_DATA_POOL || [];
+      const custom = st.customVocab || [];
+      return [...base, ...custom];
+    }
+
+    function getDayWords() {
+      const q = (document.getElementById("vocab-search")?.value || "").trim().toLowerCase();
+      const all = getUnifiedVocab();
+      if (q) {
+        return all.filter(v =>
+          v.word.toLowerCase().includes(q) ||
+          (v.meaning && v.meaning.toLowerCase().includes(q)) ||
+          (v.collocation && v.collocation.toLowerCase().includes(q))
+        );
+      }
+      if (currentMonth === 3) {
+        return (IELTS_CORE.getState().customVocab || []);
+      }
+      return all.filter(v => v.day === currentDay);
+    }
+
+    function syncRoadmapVocabMilestones() {
+      const st = IELTS_CORE.getState();
+      const totalSrs = Object.keys(st.vocabSrs || {}).length;
+      if (totalSrs >= 25) st.roadmapCompleted["w1_t1"] = true;
+      if (totalSrs >= 55) st.roadmapCompleted["w2_t1"] = true;
+      if (totalSrs >= 90) st.roadmapCompleted["w3_t1"] = true;
+      if (totalSrs >= 140) st.roadmapCompleted["w4_t1"] = true;
+      IELTS_CORE.saveState();
+    }
+
+    function evaluateCa1Kpi() {
+      const dueList = IELTS_CORE.getDueSrsWords();
+      const words = getDayWords();
+      const totalDay = Math.max(1, words.length);
+      const correctCount = words.filter(w => clozeScoreMap[w.word.toLowerCase()] === true).length;
+      const clozePct = Math.round((correctCount / totalDay) * 100);
+
+      // Update UI KPI Strips
+      document.getElementById("kpi-due-text").innerText = `${dueList.length} thẻ`;
+      document.getElementById("mode-due-count").innerText = dueList.length;
+      const dueStatus = document.getElementById("kpi-due-status");
+      if (dueList.length === 0) {
+        dueStatus.className = "font-mono font-bold text-emerald-600";
+        dueStatus.innerText = "✓ Đã sạch thẻ";
+      } else {
+        dueStatus.className = "font-mono font-bold text-rose-600";
+        dueStatus.innerText = `Còn ${dueList.length} thẻ`;
+      }
+
+      document.getElementById("kpi-cloze-text").innerText = `${clozePct}% (${correctCount}/${words.length})`;
+      const clozeStatus = document.getElementById("kpi-cloze-status");
+      if (clozePct >= 80 && words.length > 0) {
+        clozeStatus.className = "font-mono font-bold text-emerald-600";
+        clozeStatus.innerText = "✓ Đạt ≥ 80%";
+      } else {
+        clozeStatus.className = "font-mono font-bold text-amber-600";
+        clozeStatus.innerText = "Cần ≥ 80%";
+      }
+
+      // Check full Ca 1 Pass condition
+      if (dueList.length === 0 && clozePct >= 80 && words.length > 0) {
+        IELTS_CORE.markShiftKpiPassed(1, `Hoàn thành 100% thẻ SRS & đạt ${clozePct}% Cloze Test! Đã mở khóa Ca 2.`);
+      }
+      updateCa1Banner();
+    }
+
+    function updateCa1Banner(summary = null) {
+      const s = summary || IELTS_CORE.getStudySummary();
+      const st = IELTS_CORE.getState();
+      const ca1Min = Math.floor((s.shiftSeconds[1] || 0) / 60);
+      document.getElementById("ca1-live-min").innerText = `${ca1Min}/20p`;
+      document.getElementById("ca1-srs-total").innerText = `${Object.keys(st.vocabSrs || {}).length} từ`;
+      document.getElementById("custom-vocab-count").innerText = (st.customVocab || []).length;
+      document.getElementById("ca1-to-ca2-link").href = IELTS_CORE.getShiftTargetUrl(2);
+
+      const pill = document.getElementById("ca1-kpi-pill");
+      if (s.shiftKpiPassed[1]) {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        pill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Đã đạt Aim Ca 1 hôm nay!`;
+      } else {
+        pill.className = "text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        pill.innerText = "Aim: 100% thẻ SRS đến hạn + Cloze Test ≥ 80%";
+      }
+    }
+
+    // =========================================================================
+    // 2. MONTH & DAY & MODE SELECTORS
+    // =========================================================================
+    function renderPlaybook() {
+      const steps = window.VOCAB_PLAYBOOK_BAN_A || [];
+      document.getElementById("vocab-playbook-grid").innerHTML = steps.map(s => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">${s.step}</div>
+          <div class="font-bold text-xs text-slate-900 dark:text-white">${s.title}</div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+        </div>`).join("");
+    }
+
+    function selectMonth(m) {
+      currentMonth = m;
+      if (m === 1 && (currentDay < 1 || currentDay > 30)) currentDay = 1;
+      if (m === 2 && (currentDay < 31 || currentDay > 60)) currentDay = 31;
+
+      [1, 2, 3].forEach(idx => {
+        const btn = document.getElementById(`mbtn-${idx}`);
+        btn.className = idx === m
+          ? "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+          : "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+      });
+
+      renderDayPills();
+      resetDrillIndexes();
+      renderActiveView();
+    }
+
+    function renderDayPills() {
+      const strip = document.getElementById("day-pills-strip");
+      if (currentMonth === 3) {
+        strip.innerHTML = `<span class="text-xs text-slate-500 italic px-2">Hiển thị toàn bộ từ vựng lưu từ Reading Lab, AI sinh thêm hoặc gói dữ liệu Tháng 3–9.</span>`;
+        return;
+      }
+      const st = IELTS_CORE.getState();
+      const all = getUnifiedVocab();
+      const themes = (window.VOCAB_DAY_THEMES_60 || []).filter(d => d.month === currentMonth);
+
+      strip.innerHTML = themes.map(d => {
+        const active = d.day === currentDay;
+        const dayWords = all.filter(v => v.day === d.day);
+        const allEnrolled = dayWords.length > 0 && dayWords.every(w => !!st.vocabSrs[w.word.toLowerCase()]);
+        return `
+          <button onclick="selectDay(${d.day})" class="shrink-0 px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold transition flex items-center gap-1 ${
+            active
+              ? "bg-indigo-600 text-white shadow-sm"
+              : allEnrolled
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+          }">
+            <span>N.${d.day}</span>
+            ${allEnrolled ? `<i class="fa-solid fa-check text-[9px]"></i>` : ""}
+          </button>`;
+      }).join("");
+    }
+
+    function selectDay(day) {
+      currentDay = day;
+      resetDrillIndexes();
+      renderDayPills();
+      renderActiveView();
+    }
+
+    function resetDrillIndexes() {
+      fcIdx = 0;
+      fcFlipped = false;
+      clozeIdx = 0;
+      clozeScoreMap = {};
+      spellIdx = 0;
+    }
+
+    function setMode(mode) {
+      activeMode = mode;
+      ["list", "srs", "flashcard", "cloze", "spelling"].forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = "vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm";
+        } else if (m === "srs") {
+          btn.className = "vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30";
+        } else {
+          btn.className = "vmode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        }
+      });
+      renderActiveView();
+    }
+
+    function enrollAllDayWordsToSrs() {
+      const words = getDayWords();
+      if (!words.length) return;
+      words.forEach(w => {
+        if (!IELTS_CORE.getState().vocabSrs[w.word.toLowerCase()]) {
+          IELTS_CORE.recordSrs(w.word, 1, w);
+        }
+      });
+      syncRoadmapVocabMilestones();
+      renderDayPills();
+      renderActiveView();
+      IELTS_CORE.showToast(`Đã nạp toàn bộ ${words.length} từ vào hệ thống ôn tập SRS!`, "success");
+    }
+
+    // =========================================================================
+    // 3. RENDER ACTIVE VIEW (LIST / SRS / FLASHCARD / CLOZE / SPELLING)
+    // =========================================================================
+    function renderActiveView() {
+      // Update Day Header Metadata
+      if (currentMonth === 3) {
+        document.getElementById("day-phase-tag").innerText = "Kho Mở Rộng & Reading Lab";
+        document.getElementById("day-theme-title").innerText = `Từ vựng Tích lũy Mở rộng (${getDayWords().length} từ)`;
+      } else {
+        const meta = (window.VOCAB_DAY_THEMES_60 || []).find(d => d.day === currentDay) || { phase: "IELTS 6.5", title: `Ngày ${currentDay}` };
+        document.getElementById("day-phase-tag").innerText = meta.phase;
+        document.getElementById("day-theme-title").innerText = `Ngày ${currentDay}: ${meta.title}`;
+      }
+
+      // Render Quick Word Chips for Output Section
+      const words = getDayWords();
+      document.getElementById("today-word-chips").innerHTML = words.slice(0, 8).map(w => `
+        <button type="button" onclick="insertWordToSentenceBox('${w.word.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold border border-indigo-200 dark:border-indigo-500/30 transition">
+          + ${w.word}
+        </button>`).join("");
+
+      evaluateCa1Kpi();
+
+      if (activeMode === "list") renderListMode(words);
+      else if (activeMode === "srs") renderSrsQueueMode();
+      else if (activeMode === "flashcard") renderFlashcardMode(words);
+      else if (activeMode === "cloze") renderClozeMode(words);
+      else if (activeMode === "spelling") renderSpellingMode(words);
+    }
+
+    function insertWordToSentenceBox(word) {
+      const box = document.getElementById("three-sentences-input");
+      box.value = (box.value ? box.value + " " : "") + word + " ";
+      box.focus();
+    }
+
+    // --- MODE 1: LIST ---
+    function renderListMode(words) {
+      const vp = document.getElementById("vocab-viewport");
+      if (!words.length) {
+        vp.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-xs sm:text-sm text-slate-500">Không tìm thấy từ vựng nào khớp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+      const st = IELTS_CORE.getState();
+      vp.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">` + words.map(v => {
+        const srs = st.vocabSrs[v.word.toLowerCase()];
+        const srsBadge = srs
+          ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">SRS: +${srs.interval}d</span>`
+          : `<button onclick="enrollSingleWord('${v.word.replace(/'/g, "\\'")}')" class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 font-bold">+ Nạp SRS</button>`;
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between space-y-3 hover:border-indigo-500/40 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono text-indigo-500 font-bold">Ngày ${v.day} &bull; (${v.pos})</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${v.word}</h3>
+                  <p class="font-mono text-xs text-cyan-600 dark:text-cyan-400">${v.ipa}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${srsBadge}
+                  <button onclick="IELTS_CORE.speak('${v.word.replace(/'/g, "\\'")}', 0.9)" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center" title="Nghe từ">
+                    <i class="fa-solid fa-volume-high text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-bold mt-2 text-slate-800 dark:text-slate-100">${v.meaning}</p>
+
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 space-y-1 bg-slate-50 dark:bg-slate-850 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                <p><strong class="text-slate-700 dark:text-slate-300">Word Family:</strong> <span class="font-mono">${v.family || "—"}</span></p>
+                <p><strong class="text-slate-700 dark:text-slate-300">Collocation:</strong> <span class="font-mono text-amber-600 dark:text-amber-400">${v.collocation || "—"}</span></p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <p class="text-xs italic text-slate-600 dark:text-slate-300 leading-relaxed">"${v.example}"</p>
+              <button onclick="IELTS_CORE.speak('${(v.example || "").replace(/'/g, "\\'")}', 0.9)" class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-500 flex items-center justify-center" title="Nghe cả câu ví dụ">
+                <i class="fa-solid fa-play text-[10px]"></i>
+              </button>
+            </div>
+          </div>`;
+      }).join("") + `</div>`;
+    }
+
+    function enrollSingleWord(word) {
+      const item = getUnifiedVocab().find(v => v.word.toLowerCase() === word.toLowerCase());
+      if (!item) return;
+      IELTS_CORE.recordSrs(item.word, 1, item);
+      syncRoadmapVocabMilestones();
+      renderDayPills();
+      renderActiveView();
+      IELTS_CORE.showToast(`Đã thêm "${item.word}" vào lịch ôn SRS (1 ngày)!`, "success");
+    }
+
+    // --- MODE 2: DUE SRS QUEUE ---
+    function renderSrsQueueMode() {
+      const vp = document.getElementById("vocab-viewport");
+      const dueRaw = IELTS_CORE.getDueSrsWords();
+      const all = getUnifiedVocab();
+      const queue = dueRaw.map(d => {
+        const full = all.find(v => v.word.toLowerCase() === d.word.toLowerCase());
+        return full ? { ...full, ...d } : d;
+      });
+
+      if (queue.length === 0) {
+        vp.innerHTML = `
+          <div class="max-w-lg mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-emerald-500/40 p-6 sm:p-8 text-center shadow-sm space-y-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-lg font-extrabold">Đã xử lý sạch 100% thẻ SRS đến hạn!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              Không còn thẻ từ vựng nào quá hạn hôm nay. Hãy chuyển sang tab <strong>Cloze Test (Aim)</strong> và đạt ≥ 80% để hoàn thành trọn vẹn Ca 1!
+            </p>
+            <button onclick="setMode('cloze')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm">
+              Làm Cloze Test ngay &rarr;
+            </button>
+          </div>`;
+        return;
+      }
+
+      if (srsIdx >= queue.length) srsIdx = 0;
+      const item = queue[srsIdx];
+
+      vp.innerHTML = `
+        <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border-2 border-rose-500/40 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="font-bold text-rose-600">HÀNG ĐỢI ÔN TẬP SRS • Còn ${queue.length} thẻ</span>
+            <span class="text-slate-400">Chu kỳ hiện tại: +${item.interval || 1}d</span>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">${item.word}</h3>
+            <p class="font-mono text-xs sm:text-sm text-cyan-600">${item.ipa || ""}</p>
+            <button onclick="IELTS_CORE.speak('${item.word.replace(/'/g, "\\'")}', 0.9)" class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
+              <i class="fa-solid fa-volume-high mr-1"></i>Nghe phát âm
+            </button>
+
+            <div id="srs-answer-box" class="${srsRevealed ? '' : 'hidden'} pt-4 border-t border-slate-200 dark:border-slate-700 text-left text-xs sm:text-sm space-y-1.5">
+              <p><strong>Nghĩa:</strong> ${item.pos ? `(${item.pos}) ` : ""}${item.meaning || ""}</p>
+              ${item.collocation ? `<p><strong>Collocation:</strong> <span class="font-mono text-amber-600">${item.collocation}</span></p>` : ""}
+              ${item.example ? `<p class="italic text-slate-500">"${item.example}"</p>` : ""}
+            </div>
+
+            ${!srsRevealed ? `
+              <button onclick="srsRevealed = true; renderSrsQueueMode();" class="block mx-auto mt-3 px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:bg-slate-300">
+                Hiện nghĩa &amp; kiểm tra trí nhớ
+              </button>` : ""}
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="gradeDueCard('${item.word.replace(/'/g, "\\'")}', 1)" class="py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 font-bold text-xs">Quên (1d)</button>
+            <button onclick="gradeDueCard('${item.word.replace(/'/g, "\\'")}', 2)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-600 font-bold text-xs">Khó (2d)</button>
+            <button onclick="gradeDueCard('${item.word.replace(/'/g, "\\'")}', 4)" class="py-2.5 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 text-sky-600 font-bold text-xs">Nhớ (4d)</button>
+            <button onclick="gradeDueCard('${item.word.replace(/'/g, "\\'")}', 8)" class="py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 font-bold text-xs">Thuộc (8d+)</button>
+          </div>
+        </div>`;
+    }
+
+    function gradeDueCard(word, days) {
+      IELTS_CORE.recordSrs(word, days);
+      srsRevealed = false;
+      evaluateCa1Kpi();
+      renderSrsQueueMode();
+    }
+
+    // --- MODE 3: FLASHCARD ---
+    function renderFlashcardMode(words) {
+      const vp = document.getElementById("vocab-viewport");
+      if (!words.length) return;
+      if (fcIdx >= words.length) fcIdx = 0;
+      const v = words[fcIdx];
+      const srs = IELTS_CORE.getState().vocabSrs[v.word.toLowerCase()];
+
+      vp.innerHTML = `
+        <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span class="font-mono font-bold">Thẻ ${fcIdx + 1} / ${words.length}</span>
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">${srs ? `Chu kỳ SRS: +${srs.interval}d` : "Chưa nạp SRS"}</span>
+          </div>
+
+          <div onclick="fcFlipped = !fcFlipped; document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcFlipped);" class="perspective-1000 cursor-pointer h-72 w-full select-none">
+            <div id="fc-card-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-800 to-slate-950 text-white rounded-2xl border border-slate-700 p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                <span class="text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-300 mb-3">Ngày ${v.day}</span>
+                <h3 class="text-3xl font-extrabold mb-1.5">${v.word}</h3>
+                <p class="font-mono text-sm text-cyan-400 mb-4">${v.ipa}</p>
+                <button type="button" onclick="event.stopPropagation(); IELTS_CORE.speak('${v.word.replace(/'/g, "\\'")}', 0.9)" class="px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold">
+                  <i class="fa-solid fa-volume-high mr-1"></i> Nghe phát âm
+                </button>
+                <span class="text-[11px] text-slate-400 mt-4">Chạm vào thẻ để lật mặt sau</span>
+              </div>
+
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-50 dark:bg-slate-850 rounded-2xl border-2 border-indigo-500/50 p-5 flex flex-col justify-between shadow-lg overflow-y-auto">
+                <div class="space-y-2 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <span class="font-extrabold text-base text-indigo-600 dark:text-indigo-400">${v.word}</span>
+                    <span class="font-mono text-xs text-slate-400">(${v.pos})</span>
+                  </div>
+                  <p class="font-bold">${v.meaning}</p>
+                  <p class="text-xs"><strong class="text-cyan-600 dark:text-cyan-400">Word Family:</strong> <span class="font-mono">${v.family || "—"}</span></p>
+                  <p class="text-xs"><strong class="text-amber-600 dark:text-amber-400">Collocation:</strong> <span class="font-mono">${v.collocation || "—"}</span></p>
+                  <p class="text-xs italic bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">"${v.example}"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="rateFc(1)" class="py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-600 font-bold text-xs">Quên (1d)</button>
+            <button onclick="rateFc(2)" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-600 font-bold text-xs">Khó (2d)</button>
+            <button onclick="rateFc(4)" class="py-2.5 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 text-sky-600 font-bold text-xs">Nhớ (4d)</button>
+            <button onclick="rateFc(8)" class="py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 font-bold text-xs">Thuộc (8d+)</button>
+          </div>
+        </div>`;
+    }
+
+    function rateFc(days) {
+      const words = getDayWords();
+      if (!words.length) return;
+      const item = words[fcIdx];
+      IELTS_CORE.recordSrs(item.word, days, item);
+      syncRoadmapVocabMilestones();
+      fcFlipped = false;
+      fcIdx = (fcIdx + 1) % words.length;
+      renderDayPills();
+      evaluateCa1Kpi();
+      renderFlashcardMode(words);
+    }
+
+    // --- MODE 4: CLOZE TEST (AIM KPI >= 80%) ---
+    function renderClozeMode(words) {
+      const vp = document.getElementById("vocab-viewport");
+      if (!words.length) return;
+      if (clozeIdx >= words.length) clozeIdx = 0;
+      const v = words[clozeIdx];
+      const escaped = v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+      const maskedSentence = (v.example || `Please use ${v.word} in a sentence.`).replace(
+        regex,
+        `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-mono font-extrabold">______ (${v.word[0]}... • ${v.word.length} ký tự)</span>`
+      );
+
+      const correctCount = words.filter(w => clozeScoreMap[w.word.toLowerCase()] === true).length;
+      const pct = Math.round((correctCount / words.length) * 100);
+
+      vp.innerHTML = `
+        <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-extrabold text-indigo-600 dark:text-indigo-400 uppercase">Điền từ vào ngữ cảnh (Cloze Test)</span>
+            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg ${pct >= 80 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-600'}">
+              Câu ${clozeIdx + 1}/${words.length} &bull; Điểm: ${pct}%
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <p class="text-xs text-slate-500">Nghĩa tiếng Việt: <strong class="text-slate-900 dark:text-white">(${v.pos}) ${v.meaning}</strong></p>
+            <p class="text-sm sm:text-base font-medium leading-relaxed">${maskedSentence}</p>
+            <p class="text-xs font-mono text-amber-600 dark:text-amber-400">Collocation gợi ý: ${v.collocation || "—"}</p>
+          </div>
+
+          <form onsubmit="submitClozeAnswer(event)" class="flex gap-2">
+            <input type="text" id="cloze-ans-input" autocomplete="off" placeholder="Gõ chính xác từ còn thiếu..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-sm focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Kiểm tra</button>
+          </form>
+
+          <div id="cloze-fb-box" class="hidden p-3.5 rounded-xl text-xs font-semibold leading-relaxed"></div>
+        </div>`;
+
+      setTimeout(() => {
+        const inp = document.getElementById("cloze-ans-input");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function submitClozeAnswer(e) {
+      e.preventDefault();
+      const words = getDayWords();
+      const v = words[clozeIdx];
+      const inp = document.getElementById("cloze-ans-input");
+      const fb = document.getElementById("cloze-fb-box");
+      const user = (inp.value || "").trim().toLowerCase();
+      fb.classList.remove("hidden");
+
+      if (user === v.word.toLowerCase()) {
+        clozeScoreMap[v.word.toLowerCase()] = true;
+        IELTS_CORE.recordSrs(v.word, 4, v);
+        syncRoadmapVocabMilestones();
+        renderDayPills();
+        evaluateCa1Kpi();
+
+        fb.className = "p-3.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Chính xác! "${v.example}"`;
+        IELTS_CORE.speak(v.example || v.word, 0.9);
+        setTimeout(() => {
+          clozeIdx = (clozeIdx + 1) % words.length;
+          renderClozeMode(words);
+        }, 1500);
+      } else {
+        clozeScoreMap[v.word.toLowerCase()] = false;
+        IELTS_CORE.recordSrs(v.word, 1, v);
+        evaluateCa1Kpi();
+        fb.className = "p-3.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300";
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>Chưa đúng! Đáp án chính xác là: <strong class="font-mono underline">${v.word}</strong>. Hãy gõ lại từ đúng để qua câu tiếp theo!`;
+      }
+    }
+
+    // --- MODE 5: SPELLING DRILL ---
+    function renderSpellingMode(words) {
+      const vp = document.getElementById("vocab-viewport");
+      if (!words.length) return;
+      if (spellIdx >= words.length) spellIdx = 0;
+      const v = words[spellIdx];
+
+      vp.innerHTML = `
+        <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-extrabold text-cyan-600 dark:text-cyan-400 uppercase">Luyện Nghe &amp; Gõ Chính Tả</span>
+            <span class="text-xs font-mono text-slate-400">Từ ${spellIdx + 1} / ${words.length}</span>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
+            <h3 class="text-lg font-extrabold">(${v.pos}) ${v.meaning}</h3>
+            <p class="font-mono text-xs text-indigo-500">${v.ipa} &bull; ${v.word.length} ký tự (bắt đầu bằng '${v.word[0].toUpperCase()}')</p>
+            <button type="button" onclick="IELTS_CORE.speak('${v.word.replace(/'/g, "\\'")}', 0.85)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm">
+              <i class="fa-solid fa-volume-high mr-1"></i> Nghe phát âm
+            </button>
+          </div>
+
+          <form onsubmit="submitSpellingAnswer(event)" class="flex gap-2">
+            <input type="text" id="spell-ans-input" autocomplete="off" placeholder="Gõ chính xác từ tiếng Anh..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-sm focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Kiểm tra</button>
+          </form>
+
+          <div id="spell-fb-box" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
+        </div>`;
+
+      IELTS_CORE.speak(v.word, 0.85);
+      setTimeout(() => {
+        const inp = document.getElementById("spell-ans-input");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function submitSpellingAnswer(e) {
+      e.preventDefault();
+      const words = getDayWords();
+      const v = words[spellIdx];
+      const user = (document.getElementById("spell-ans-input").value || "").trim().toLowerCase();
+      const fb = document.getElementById("spell-fb-box");
+      fb.classList.remove("hidden");
+
+      if (user === v.word.toLowerCase()) {
+        IELTS_CORE.recordSrs(v.word, 4, v);
+        syncRoadmapVocabMilestones();
+        renderDayPills();
+        evaluateCa1Kpi();
+        fb.className = "p-3.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        fb.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Chuẩn chính tả: <strong>${v.word}</strong>!`;
+        setTimeout(() => {
+          spellIdx = (spellIdx + 1) % words.length;
+          renderSpellingMode(words);
+        }, 1100);
+      } else {
+        fb.className = "p-3.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300";
+        fb.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i>Sai chính tả! Từ đúng là: <strong class="font-mono">${v.word}</strong>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. GEMINI AI VOCABULARY GENERATOR & SENTENCE GRADER
+    // =========================================================================
+    async function aiGenerateMoreWordsForDay() {
+      const meta = (window.VOCAB_DAY_THEMES_60 || []).find(d => d.day === currentDay) || { title: "IELTS Academic Vocabulary" };
+      const btn = document.getElementById("btn-ai-gen-vocab");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Đang sinh từ...</span>`;
+
+      const targetDay = currentMonth === 3 ? 61 : currentDay;
+      const prompt = `Tạo đúng 5 từ vựng học thuật IELTS Band 6.5+ thuộc chủ đề "${meta.title}" (Ngày ${targetDay}).
+Trả về DUY NHẤT một mảng JSON thuần túy theo cấu trúc:
+[{"day":${targetDay},"word":"từ tiếng Anh","ipa":"/phiên âm IPA/","pos":"n/v/adj/adv","meaning":"nghĩa tiếng Việt ngắn gọn","family":"họ từ liên quan","collocation":"cụm Collocation hay dùng","example":"1 câu ví dụ chuẩn IELTS chứa từ này"}]`;
+
+      const res = await IELTS_CORE.callGemini(prompt, {
+        expectJson: true,
+        systemInstruction: "Bạn là chuyên gia từ vựng IELTS. Chỉ trả về mảng JSON thuần túy đúng cấu trúc yêu cầu."
+      });
+
+      if (res.ok && Array.isArray(res.json) && res.json.length > 0) {
+        const st = IELTS_CORE.getState();
+        res.json.forEach(item => {
+          if (item.word && !getUnifiedVocab().some(x => x.word.toLowerCase() === item.word.toLowerCase())) {
+            st.customVocab.push(item);
+          }
+        });
+        IELTS_CORE.saveState();
+        renderActiveView();
+        IELTS_CORE.showToast(`AI đã bổ sung thêm ${res.json.length} từ vựng mới!`, "success");
+      } else {
+        IELTS_CORE.showToast(res.text || "Không tạo được từ mới. Hãy kiểm tra API Key trong Cài đặt!", "error");
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Sinh thêm 5 từ</span>`;
+    }
+
+    function toggleAiSidebar(forceOpen = null) {
+      const sb = document.getElementById("ai-sidebar");
+      if (forceOpen === true) sb.classList.remove("translate-x-full");
+      else if (forceOpen === false) sb.classList.add("translate-x-full");
+      else sb.classList.toggle("translate-x-full");
+    }
+
+    function appendAiMsg(role, html) {
+      const box = document.getElementById("ai-chat-messages");
+      const div = document.createElement("div");
+      if (role === "user") {
+        div.className = "flex justify-end";
+        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        div.className = "flex gap-2.5";
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-xs"></i></div>
+          <div class="bg-slate-100 dark:bg-slate-850 rounded-2xl rounded-tl-none p-3.5 max-w-[88%] leading-relaxed border border-slate-200 dark:border-slate-800">${html}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function handleAiSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMsg("user", q.replace(/</g, "&lt;"));
+
+      const btn = document.getElementById("ai-send-btn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      const res = await IELTS_CORE.callGemini(q);
+      appendAiMsg("ai", IELTS_CORE.formatMarkdown(res.text));
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+    }
+
+    function sendQuickAi(prompt) {
+      toggleAiSidebar(true);
+      document.getElementById("ai-input").value = prompt;
+      handleAiSubmit();
+    }
+
+    function gradeThreeSentencesWithAi() {
+      const txt = document.getElementById("three-sentences-input").value.trim();
+      if (!txt) {
+        return IELTS_CORE.showToast("Hãy viết ít nhất 1–3 câu tiếng Anh vào ô bên dưới trước!", "error");
+      }
+      const words = getDayWords().map(w => w.word).join(", ");
+      sendQuickAi(`Hãy chấm điểm ngữ pháp, độ tự nhiên của Collocation và viết lại phiên bản nâng cấp chuẩn IELTS Band 6.5–7.0 cho các câu sau (tôi đang luyện bộ từ: ${words}):\n\n${txt}`);
+    }
+
+    function askAiContextStory() {
+      const words = getDayWords().map(w => w.word).join(", ");
+      sendQuickAi(`Hãy viết một đoạn văn ngắn khoảng 100 từ theo văn phong IELTS Reading/Writing Task 2 sử dụng tự nhiên toàn bộ các từ sau (in đậm các từ đó và kèm bản dịch tiếng Việt bên dưới): ${words}`);
+    }
+
+    function askAiWordFamilies() {
+      const words = getDayWords().map(w => w.word).join(", ");
+      sendQuickAi(`Phân tích gốc từ (root), tiền tố/hậu tố và liệt kê bảng biến thể từ loại (Noun, Verb, Adjective, Adverb) kèm 1 collocation đắt giá nhất cho nhóm từ sau: ${words}`);
+    }
+
+    // =========================================================================
+    // 5. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      IELTS_CORE.renderTopBar({
+        title: "1. Kho Từ vựng SRS 60 Ngày",
+        shiftId: 1,
+        activePage: "vocab.html"
+      });
+
+      renderPlaybook();
+      updateCa1Banner();
+
+      // Mở đúng ngày đầu tiên chưa nạp hết vào SRS
+      const st = IELTS_CORE.getState();
+      const all = getUnifiedVocab();
+      let recommendedDay = 1;
+      for (let d = 1; d <= 60; d++) {
+        const dw = all.filter(v => v.day === d);
+        if (dw.length > 0 && !dw.every(w => !!st.vocabSrs[w.word.toLowerCase()])) {
+          recommendedDay = d;
+          break;
+        }
+      }
+      currentDay = recommendedDay;
+      currentMonth = recommendedDay <= 30 ? 1 : 2;
+      selectMonth(currentMonth);
+
+      // Nếu URL có ?mode=srs -> mở thẳng hàng đợi thẻ đến hạn
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "srs") {
+        setMode("srs");
+      }
+
+      IELTS_CORE.startActiveTracker(1, (summary) => {
+        updateCa1Banner(summary);
+      });
+    });
+  </script>
+</body>
+</html>
